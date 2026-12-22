@@ -309,8 +309,8 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   if(n){$("hello").textContent=`${n}, join the SLD step race`;$("meName").textContent=n;document.title=`${n}: join the SLD step race`}
   if(c){$("code").textContent=c;$("codeBtn").hidden=false}};
  use(q.get("n"),q.get("c"));
- /* group link: #g=Name.code_Name.code */
- const g=(q.get("g")||"").split("_").map(x=>x.split(".")).filter(x=>x.length===2&&x[0]&&x[1]);
+ /* group link: #g=Name~code,Name~code,ok */
+ const g=(q.get("g")||"").split(",").map(x=>x.split("~")).filter(x=>x.length===2&&x[0]&&x[1]);
  if(g.length){
   $("pick").hidden=false;
   let me=null;try{me=localStorage.getItem("joinName")}catch(e){}
