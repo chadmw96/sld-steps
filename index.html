@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Step race">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SLD step race</title>
+<meta name="claude:search" content="A shared step-count race for a group of five friends, in the style of a wearable fitness app. Whoever has the fewest steps since the last group trip pays for dinner. A dinner hero with a gap ladder, a zoomable season chart with trip, month and all-time views, standings, today's running lanes, a week grid, stats such as dinner odds, head-to-head, rank bump charts, a calendar heatmap and records, and a trip log. Dark and light modes. Also known as a step challenge, walking competition or fitness leaderboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== SLD step race: "trail map at dusk" ===== */
+:root{
+ --font-display:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;
+ --font-body:Barlow,system-ui,sans-serif;
+ --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:18px;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+ --ease-out:cubic-bezier(.2,.75,.15,1);--dur-1:160ms;--dur-2:320ms;--dur-3:1100ms;
+ --topo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 480'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M783 106Q786 110 785 114Q784 119 779 121Q775 124 770 125Q765 127 760 127Q755 126 750 125Q745 124 740 121Q736 119 736 114Q737 110 738 106Q739 103 742 99Q744 95 749 94Q755 92 760 92Q766 92 770 94Q775 96 777 100Q780 103 783 106Z'/%3E%3Cpath d='M817 101Q826 110 822 120Q818 131 807 137Q796 143 784 147Q773 151 760 150Q748 150 735 148Q722 146 711 138Q701 131 703 121Q705 110 707 101Q709 92 715 83Q721 74 734 70Q747 66 760 66Q774 66 784 72Q794 78 801 86Q808 93 817 101Z'/%3E%3Cpath d='M853 96Q868 110 860 126Q852 143 834 153Q817 163 798 169Q780 175 760 174Q741 173 719 171Q697 169 682 156Q668 143 672 126Q676 110 676 95Q677 80 687 66Q697 51 718 45Q738 40 760 40Q782 40 797 51Q812 62 825 72Q837 82 853 96Z'/%3E%3Cpath d='M890 91Q912 110 897 132Q883 154 860 168Q838 182 813 191Q787 199 760 198Q733 197 702 195Q671 193 654 173Q638 154 643 132Q648 110 645 89Q642 68 657 48Q672 29 701 20Q730 12 760 13Q789 15 808 31Q828 47 848 59Q869 71 890 91Z'/%3E%3Cpath d='M929 84Q955 110 933 137Q912 164 886 183Q860 203 827 212Q795 222 760 223Q725 223 684 221Q644 218 628 190Q613 163 617 136Q622 110 614 82Q605 55 627 30Q648 6 684 -6Q721 -17 759 -13Q797 -9 819 12Q842 34 873 46Q904 59 929 84Z'/%3E%3Cpath d='M969 77Q995 110 967 142Q939 174 910 198Q882 223 842 234Q802 245 759 249Q716 252 666 248Q616 244 605 207Q593 170 594 140Q594 110 581 76Q567 41 595 12Q623 -17 667 -32Q711 -47 757 -39Q803 -31 829 -5Q856 21 899 33Q943 45 969 77Z'/%3E%3Cpath d='M1008 70Q1031 110 997 146Q964 183 934 213Q904 244 856 256Q809 268 757 277Q706 286 648 277Q590 268 584 221Q578 175 571 142Q564 110 546 69Q528 27 564 -6Q599 -40 650 -59Q702 -79 755 -64Q809 -49 840 -21Q871 7 929 18Q986 29 1008 70Z'/%3E%3Cpath d='M1047 61Q1060 110 1024 151Q988 191 957 228Q926 264 871 278Q816 292 755 309Q694 325 630 308Q566 290 567 234Q568 179 549 144Q529 110 510 62Q490 14 532 -25Q574 -63 633 -87Q692 -111 753 -87Q813 -64 852 -37Q890 -11 961 1Q1033 13 1047 61Z'/%3E%3Cpath d='M1082 53Q1083 110 1048 155Q1013 200 979 241Q946 283 885 301Q824 319 752 344Q680 369 613 338Q546 308 553 245Q559 182 525 146Q490 110 472 56Q455 1 501 -43Q548 -87 615 -114Q683 -141 750 -108Q817 -75 865 -54Q914 -33 998 -19Q1082 -5 1082 53Z'/%3E%3Cpath d='M174 356Q175 360 173 364Q171 368 168 371Q165 374 160 376Q155 377 150 378Q144 379 139 377Q134 375 132 371Q131 367 129 363Q127 360 127 356Q127 352 131 349Q134 345 139 343Q144 341 150 342Q155 344 159 345Q164 347 169 349Q173 352 174 356Z'/%3E%3Cpath d='M209 350Q210 360 206 369Q201 378 194 386Q186 394 175 398Q163 402 149 405Q135 407 123 402Q111 396 108 386Q104 376 99 368Q93 360 93 350Q94 340 102 332Q111 324 123 319Q136 314 149 318Q162 321 173 324Q184 328 196 334Q208 339 209 350Z'/%3E%3Cpath d='M243 343Q242 360 237 374Q231 389 219 401Q207 413 189 421Q171 428 148 433Q126 438 108 427Q90 415 85 400Q79 385 68 373Q58 360 59 344Q61 328 74 315Q87 301 107 295Q128 288 148 294Q169 300 188 303Q207 307 226 317Q244 326 243 343Z'/%3E%3Cpath d='M277 337Q273 360 266 380Q260 399 244 415Q227 432 203 444Q180 456 148 463Q116 470 94 452Q71 433 62 414Q53 394 37 377Q21 360 25 338Q29 317 46 298Q63 279 91 271Q120 263 147 271Q175 279 203 282Q232 284 256 299Q281 313 277 337Z'/%3E%3Cpath d='M308 331Q301 360 295 385Q289 409 267 429Q246 449 218 468Q189 487 147 495Q106 503 80 476Q54 449 40 426Q26 404 5 382Q-17 360 -10 333Q-3 305 18 281Q38 256 76 248Q113 241 147 249Q181 258 221 258Q260 258 288 279Q315 301 308 331Z'/%3E%3Cpath d='M338 325Q329 360 322 390Q316 419 290 443Q265 466 232 493Q199 520 148 527Q96 534 68 498Q40 462 18 439Q-4 415 -30 388Q-55 360 -45 327Q-35 294 -10 264Q14 233 61 228Q107 222 148 229Q188 235 240 232Q292 228 320 259Q348 289 338 325Z'/%3E%3Cpath d='M367 320Q357 360 350 394Q342 428 312 456Q283 484 247 520Q211 557 149 560Q88 562 57 518Q26 475 -6 451Q-39 428 -66 394Q-93 360 -80 321Q-67 283 -38 247Q-9 212 47 209Q103 207 150 208Q197 209 261 203Q325 197 351 238Q377 279 367 320Z'/%3E%3Cpath d='M395 315Q387 360 376 398Q366 437 334 469Q303 502 263 549Q223 596 152 591Q81 585 47 536Q13 487 -33 465Q-79 442 -105 401Q-131 360 -116 315Q-100 271 -65 232Q-30 193 35 194Q99 196 153 186Q206 177 283 171Q360 165 382 217Q403 270 395 315Z'/%3E%3Cpath d='M542 466Q543 470 542 474Q541 477 538 481Q535 484 530 487Q526 489 520 489Q514 488 510 485Q506 483 502 480Q498 478 497 474Q495 470 496 466Q498 462 501 459Q505 456 510 455Q515 454 520 453Q526 452 531 453Q537 454 539 458Q542 462 542 466Z'/%3E%3Cpath d='M575 461Q577 470 573 479Q569 488 563 496Q557 504 546 511Q535 518 521 515Q507 512 496 507Q486 502 475 496Q465 490 462 480Q459 470 462 460Q465 450 474 443Q484 437 496 434Q508 432 521 429Q534 425 548 428Q562 431 567 441Q573 451 575 461Z'/%3E%3Cpath d='M607 455Q610 470 604 484Q597 498 589 512Q580 526 562 536Q544 547 522 541Q500 534 483 528Q465 521 447 512Q430 502 426 486Q423 470 427 454Q432 438 448 429Q465 419 483 415Q502 411 522 403Q543 395 565 402Q586 408 595 424Q603 440 607 455Z'/%3E%3Cpath d='M639 450Q644 470 635 489Q625 508 615 528Q605 549 579 562Q552 574 523 564Q494 554 469 548Q443 541 419 528Q394 515 390 492Q385 470 391 448Q398 426 423 415Q448 403 472 396Q495 389 524 376Q553 364 581 375Q610 387 621 408Q633 430 639 450Z'/%3E%3C/g%3E%3C/svg%3E");
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root,[data-theme=dark]{
+ color-scheme:dark;
+ --bg-0:#13171b;--bg-1:#1a1f24;--bg-2:#222930;--bg-3:#2b333b;
+ --ink-1:#ece8df;--ink-2:#b5bbb8;--ink-3:#8d969b;
+ --line-1:#283038;--line-2:#38424b;
+ --dusk:#5d7f9c;--ember:#b88563;
+ --topo-ink:#c9d6df;--topo-alpha:.07;--grain-alpha:.06;
+ --focus:#9cc0e4;
+ --p-chad:#d98467;--p-david:#86a6d8;--p-gabe:#8fd9bf;--p-luke:#a77fae;--p-stephen:#eec170;
+ --t-chad:var(--p-chad);--t-david:var(--p-david);--t-gabe:var(--p-gabe);--t-luke:var(--p-luke);--t-stephen:var(--p-stephen);
+ --p-x1:#c9a0a8;--p-x2:#9fb7a0;--p-x3:#b0a6d8;--p-x4:#c7b38a;--p-x5:#8fb6c9;
+ --shadow-1:inset 0 1px 0 rgb(255 255 255 / .04);
+ --shadow-2:inset 0 1px 0 rgb(255 255 255 / .05),0 24px 48px -28px rgb(0 0 0 / .7);
+ --sky:linear-gradient(180deg,color-mix(in srgb,var(--dusk) 14%,var(--bg-0)) 0,var(--bg-0) 420px);
+ --afterglow:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--ember) 18%,transparent),transparent 70%),radial-gradient(60% 80% at 0% 0%,color-mix(in srgb,var(--dusk) 16%,transparent),transparent 70%);
+ --panel:linear-gradient(180deg,color-mix(in srgb,var(--bg-1) 92%,#fff) 0,var(--bg-1) 120px);
+ --win:color-mix(in srgb,var(--dusk) 55%,var(--bg-1));--lose:color-mix(in srgb,var(--ember) 55%,var(--bg-1));
+}
+[data-theme=light]{
+ color-scheme:light;
+ --bg-0:#e8ebe6;--bg-1:#f7f8f5;--bg-2:#eef1ec;--bg-3:#e2e7e1;
+ --ink-1:#1a2226;--ink-2:#3f4b52;--ink-3:#5a666d;
+ --line-1:#dde2dc;--line-2:#c6cec7;
+ --dusk:#8fa9bf;--ember:#d4b294;
+ --topo-ink:#3d5466;--topo-alpha:.09;--grain-alpha:.045;
+ --focus:#2c5d8a;
+ --p-chad:#a6504a;--p-david:#2c6694;--p-gabe:#2f9481;--p-luke:#5f3866;--p-stephen:#9a7a14;
+ --t-chad:#a6504a;--t-david:#2c6694;--t-gabe:#23705f;--t-luke:#5f3866;--t-stephen:#7a600c;
+ --p-x1:#8e4552;--p-x2:#4f6b50;--p-x3:#5a4f9a;--p-x4:#6e5a2a;--p-x5:#356a80;
+ --shadow-1:inset 0 1px 0 rgb(255 255 255 / .8),0 1px 2px rgb(26 34 38 / .05);
+ --shadow-2:inset 0 1px 0 rgb(255 255 255 / .9),0 1px 2px rgb(26 34 38 / .06),0 24px 40px -28px rgb(26 34 38 / .35);
+ --sky:linear-gradient(180deg,color-mix(in srgb,var(--dusk) 22%,var(--bg-0)) 0,var(--bg-0) 420px);
+ --afterglow:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--ember) 30%,transparent),transparent 70%),radial-gradient(60% 80% at 0% 0%,color-mix(in srgb,var(--dusk) 22%,transparent),transparent 70%);
+ --panel:linear-gradient(180deg,#fff 0,var(--bg-1) 120px);
+ --win:color-mix(in srgb,var(--dusk) 70%,var(--bg-1));--lose:color-mix(in srgb,var(--ember) 75%,var(--bg-1));
+}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+ color-scheme:light;
+ --bg-0:#e8ebe6;--bg-1:#f7f8f5;--bg-2:#eef1ec;--bg-3:#e2e7e1;
+ --ink-1:#1a2226;--ink-2:#3f4b52;--ink-3:#5a666d;
+ --line-1:#dde2dc;--line-2:#c6cec7;
+ --dusk:#8fa9bf;--ember:#d4b294;
+ --topo-ink:#3d5466;--topo-alpha:.09;--grain-alpha:.045;
+ --focus:#2c5d8a;
+ --p-chad:#a6504a;--p-david:#2c6694;--p-gabe:#2f9481;--p-luke:#5f3866;--p-stephen:#9a7a14;
+ --t-chad:#a6504a;--t-david:#2c6694;--t-gabe:#23705f;--t-luke:#5f3866;--t-stephen:#7a600c;
+ --p-x1:#8e4552;--p-x2:#4f6b50;--p-x3:#5a4f9a;--p-x4:#6e5a2a;--p-x5:#356a80;
+ --shadow-1:inset 0 1px 0 rgb(255 255 255 / .8),0 1px 2px rgb(26 34 38 / .05);
+ --shadow-2:inset 0 1px 0 rgb(255 255 255 / .9),0 1px 2px rgb(26 34 38 / .06),0 24px 40px -28px rgb(26 34 38 / .35);
+ --sky:linear-gradient(180deg,color-mix(in srgb,var(--dusk) 22%,var(--bg-0)) 0,var(--bg-0) 420px);
+ --afterglow:radial-gradient(70% 90% at 100% 100%,color-mix(in srgb,var(--ember) 30%,transparent),transparent 70%),radial-gradient(60% 80% at 0% 0%,color-mix(in srgb,var(--dusk) 22%,transparent),transparent 70%);
+ --panel:linear-gradient(180deg,#fff 0,var(--bg-1) 120px);
+ --win:color-mix(in srgb,var(--dusk) 70%,var(--bg-1));--lose:color-mix(in srgb,var(--ember) 75%,var(--bg-1));
+}}
+/* names the chart component reads */
+:root{--ink:var(--ink-1);--mute:var(--ink-3);--line:var(--line-1);--well:var(--bg-2);--raise:var(--bg-1);--bg:var(--bg-0)}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--sky),var(--bg-0);background-attachment:fixed;color:var(--ink-1);font:16px/1.5 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;background-image:var(--grain);opacity:var(--grain-alpha);pointer-events:none;z-index:50;mix-blend-mode:overlay}
+.num{font-family:var(--font-display);font-variant-numeric:tabular-nums lining-nums}
+svg text{font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{margin:0}
+h2{font:600 26px/1.1 var(--font-display);letter-spacing:-.01em}
+h3{font:600 19px/1.15 var(--font-display)}
+:where(button,input,select,a,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);background:color-mix(in srgb,var(--bg-0) 80%,transparent);border-bottom:1px solid var(--line-1)}
+.bar-in{max-width:1160px;margin:0 auto;padding:0 max(16px,3.5vw);min-height:60px;display:flex;align-items:center;gap:var(--s4)}
+.mark{font:700 20px/1 var(--font-display);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink-1)}
+.mark svg{width:24px;height:24px;flex:none}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line-1);border-radius:var(--r-sm);padding:3px;gap:2px}
+.seg button{white-space:nowrap;font:600 14px/1 var(--font-body);color:var(--ink-3);background:none;border:0;border-radius:calc(var(--r-sm) - 3px);min-height:36px;padding:0 13px;cursor:pointer;transition:color var(--dur-1),background-color var(--dur-1)}
+.seg button:hover{color:var(--ink-1)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--bg-1);color:var(--ink-1);box-shadow:var(--shadow-1),0 0 0 1px var(--line-2)}
+.nav{margin-left:auto}
+.scope button{min-height:36px}
+.scope button[aria-pressed=true]{background:var(--ink-1);color:var(--bg-1);box-shadow:none}
+.theme button{padding:0 10px}
+.theme-foot{display:none}
+@media(max-width:860px){
+ .bar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px 10px;min-height:0}
+ .nav{order:3;margin:0;width:100%}.nav button{flex:1;padding:0 4px;min-height:40px}
+ .scope{margin-left:auto}.scope button{padding:0 10px;min-height:40px}
+ .bar .theme{display:none}
+ .theme-foot{display:inline-flex}
+}
+@media(max-width:350px){.mark span{display:none}.mark svg{width:28px;height:28px}}
+
+main{max-width:1160px;margin:0 auto;padding:var(--s4) max(16px,3.5vw) var(--s8)}
+.meta{font-size:13px;color:var(--ink-3);display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;min-height:32px}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--p-gabe);box-shadow:0 0 0 3px color-mix(in srgb,var(--p-gabe) 25%,transparent)}
+.chip{font:500 12px/1 var(--font-body);padding:5px 8px;border-radius:var(--r-xs);background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line-1)}
+.meta .theme-foot{margin-left:auto}
+
+.view{display:none}
+.view.on{display:block}
+.panel{margin-top:var(--s5);border-radius:var(--r-md);background:var(--panel);border:1px solid var(--line-1);box-shadow:var(--shadow-1);padding:clamp(16px,2.4vw,28px)}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3) var(--s4);flex-wrap:wrap;margin-bottom:var(--s4)}
+.ph p,.cap{margin:4px 0 0;font-size:14px;color:var(--ink-3);max-width:62ch}
+.cap b,.ph p b{color:var(--ink-1);font-weight:600}
+.ctrls{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font-body);min-height:40px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg-1);color:var(--ink-1);cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--bg-3)}
+.btn.primary{background:var(--ink-1);color:var(--bg-1);border-color:var(--ink-1)}
+.btn.primary:hover{background:var(--ink-2)}
+.btn.quiet{background:transparent;color:var(--ink-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;margin-top:var(--s2);border-radius:var(--r-lg);padding:clamp(20px,3vw,36px);background:var(--afterglow),var(--panel);border:1px solid var(--line-1);box-shadow:var(--shadow-2);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--topo-ink);opacity:var(--topo-alpha);-webkit-mask:var(--topo) right -60px top -40px/960px auto no-repeat;mask:var(--topo) right -60px top -40px/960px auto no-repeat}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.kick{font-size:15px;color:var(--ink-2);margin:0}
+.kick b{color:var(--ink-1);font-weight:600}
+.hero h1{text-wrap:balance;font:700 clamp(40px,6.4vw,68px)/.95 var(--font-display);letter-spacing:-.02em;margin:8px 0 12px}
+.sub{font-size:17px;color:var(--ink-2);margin:0 0 var(--s5);max-width:48ch}
+.sub b{color:var(--ink-1);font-weight:600}
+.ladder{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4.4em;gap:2px 14px;align-items:center}
+.ladder .nm{font:600 18px/1 var(--font-display);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ladder .gap{font:600 17px/1 var(--font-display);text-align:right;font-variant-numeric:tabular-nums}
+.ladder .tr{position:relative;height:32px}
+.ladder .tr::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-2)}
+.ladder .tr .t{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c));width:var(--w);transition:width var(--dur-3) var(--ease-out)}
+.ladder .tr .d{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg-1),0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent);left:var(--w);transition:left var(--dur-3) var(--ease-out)}
+.ladder.pre .t{width:0}.ladder.pre .d{left:0}
+.pays{font:600 11px/1 var(--font-body);padding:4px 6px;border-radius:var(--r-xs);background:var(--ink-1);color:var(--bg-1)}
+.ladder .dl{position:absolute;top:-6px;bottom:-6px;left:0;border-left:2px dashed var(--ink-3)}
+.lscale{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);padding-top:6px}
+.facts{display:grid;gap:var(--s5);align-content:start;border-left:1px solid var(--line-1);padding-left:clamp(20px,3vw,40px)}
+.fact .v{font:600 34px/1 var(--font-display);font-variant-numeric:tabular-nums lining-nums}
+.fact .v small{font:500 15px var(--font-body);color:var(--ink-3);margin-left:4px}
+.fact p{margin:6px 0 0;font-size:14px;color:var(--ink-2);line-height:1.4}
+.hero-act{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s2)}
+
+/* season chart */
+.season .chart{margin-top:var(--s2)}
+.season .sc-bar{margin-bottom:8px}
+.scale-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.keyline{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:var(--s3);font-size:13px;color:var(--ink-3);align-items:center}
+.keyline span{display:inline-flex;align-items:center;gap:6px}
+.keyline i{width:16px;height:0;border-top:2px solid var(--ink-3)}
+.keyline i.dash{border-top-style:dashed}
+.season .sc-legend{margin-top:var(--s2)}
+
+/* standings */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font:500 13px/1.2 var(--font-body);color:var(--ink-3);text-align:right;padding:0 0 8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl th:first-child{text-align:left}
+.tbl th button{font:inherit;color:inherit;background:none;border:0;padding:8px 4px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.tbl th[aria-sort] button{color:var(--ink-1);font-weight:600}
+.tbl th button svg{width:10px;height:10px;opacity:.7}
+.tbl td{padding:12px 0;border-bottom:1px solid var(--line-1);text-align:right;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .nm{text-align:left;font:600 19px/1 var(--font-display);white-space:nowrap}
+.tbl .nm i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px}
+.tbl .n{font:700 26px/1 var(--font-display);font-variant-numeric:tabular-nums lining-nums}
+.tbl .n small{display:block;font:400 12px var(--font-body);color:var(--ink-3);margin-top:4px}
+.tbl .tot{width:42%;padding-left:clamp(12px,3vw,32px)}
+.tbl .tot div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.tbl .tot b{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 25%,transparent),var(--c))}
+.tbl .tot .n{font-size:21px;text-align:right}
+.tbl .tot .bh{display:block;font:500 12px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.tbl .tot b{transition:width .3s}
+.scalenote{font-size:12px;color:var(--mute);margin:10px 0 0}
+@media(max-width:600px){.tbl .n{font-size:22px}.tbl .tot{width:auto}.tbl .tot div{grid-template-columns:minmax(0,1fr)}.tbl .tot b{order:2;height:5px}.tbl .tot .n{font-size:17px}.tbl .nm{font-size:17px}.tbl .nm i{display:none}.tbl .n small{font-size:11px}}
+
+/* today */
+.combined{font-size:14px;color:var(--ink-3);text-align:right}
+@media(max-width:600px){.combined{text-align:left}}
+.combined .n{display:block;font:700 30px/1 var(--font-display);color:var(--ink-1)}
+.ln{display:grid;grid-template-columns:minmax(6em,11em) minmax(0,1fr) minmax(4.8em,6.2em);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-1)}
+.ln:last-of-type{border-bottom:0}
+.who b{display:block;font:600 19px/1.1 var(--font-display)}
+.who span{display:block;font-size:13px;color:var(--ink-3)}
+.who .ago.old{color:var(--ink-2)}
+.who .ago.old::before{content:"";display:inline-block;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;margin-right:5px;vertical-align:0}
+.rail{position:relative;height:36px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line-2)}
+.rail .tk{position:absolute;top:32%;bottom:32%;width:1px;background:var(--line-2)}
+.rail .fin{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink-3);opacity:.7}
+.rail .trail{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 0%,transparent),color-mix(in srgb,var(--c) 85%,transparent));transition:width var(--dur-3) var(--ease-out)}
+.rail .dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--bg-1),0 0 0 5px color-mix(in srgb,var(--c) 26%,transparent);transition:left var(--dur-3) var(--ease-out)}
+.ln .v{font:700 26px/1 var(--font-display);text-align:right;font-variant-numeric:tabular-nums}
+.ln .v small{display:block;font:500 12px var(--font-body);color:var(--ink-3);margin-top:4px}
+.pb{font:600 11px/1 var(--font-body);padding:3px 5px;border-radius:var(--r-xs);border:1px solid var(--line-2);color:var(--ink-2);margin-left:6px;vertical-align:2px}
+.scale{display:grid;grid-template-columns:minmax(6em,11em) minmax(0,1fr) minmax(4.8em,6.2em);gap:14px;font-size:12px;color:var(--ink-3)}
+.scale div{position:relative;height:16px}
+.scale div span{position:absolute;transform:translateX(-50%)}
+@media(max-width:600px){.ln,.scale{grid-template-columns:minmax(0,1fr) auto}.ln .rail{grid-column:1/-1;grid-row:2}.scale>span:first-child,.scale>span:last-child{display:none}.scale div{grid-column:1/-1}}
+
+.stepper{display:flex;align-items:center;gap:4px}
+.stepper button{width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg-1);color:var(--ink-1);cursor:pointer}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button svg{width:16px;height:16px}
+.stepper b{font:600 17px var(--font-display);min-width:8em;text-align:center}
+.wgrid{display:grid;grid-template-columns:minmax(4.5em,7em) repeat(7,minmax(0,1fr)) minmax(4.6em,6em);gap:4px;align-items:center}
+.wgrid .h{font-size:13px;color:var(--ink-3);text-align:center;padding-bottom:4px}
+.wgrid .h.t{text-align:right}
+.wgrid .nm{font:600 17px var(--font-display);display:flex;align-items:center;gap:8px}
+.wgrid .nm i{width:8px;height:8px;border-radius:50%;flex:none}
+.cell{height:48px;border-radius:var(--r-xs);display:grid;place-items:center;font:600 15px var(--font-display);font-variant-numeric:tabular-nums;color:var(--ink-1);background:var(--bg-2);position:relative;overflow:hidden}
+.cell i{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c);opacity:.85;width:var(--w)}
+.cell.hot{background:color-mix(in srgb,var(--c) 16%,var(--bg-2))}
+.cell em{position:relative;font-style:normal}
+.cell.fut{background:transparent;color:var(--ink-3)}
+.cell.win{outline:2px solid var(--ink-1);outline-offset:-2px}
+.cell.prov{outline:2px dashed var(--ink-1);outline-offset:-2px}
+.wgrid .tot{font:700 20px var(--font-display);text-align:right;font-variant-numeric:tabular-nums}
+.foot{font-size:13px;color:var(--ink-3);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot span{display:inline-flex;align-items:center;gap:6px}
+.foot span::before{content:"";width:14px;height:10px;border-radius:3px;outline:2px solid var(--ink-1);outline-offset:-2px}
+.foot span.d::before{outline-style:dashed}
+@media(max-width:600px){.wgrid{grid-template-columns:minmax(3.4em,4.4em) repeat(7,minmax(0,1fr)) minmax(3.4em,4em);gap:3px}.cell{height:40px;font-size:12px}.wgrid .nm{font-size:15px}.wgrid .nm i{display:none}.wgrid .tot{font-size:16px}.wgrid .h{font-size:11px}}
+
+/* stats */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s5)}
+.sgrid .panel{margin:0}
+.sgrid .wide{grid-column:1/-1}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.odds{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.4em;gap:6px 14px;align-items:center}
+.odds .nm{font:600 18px/1 var(--font-display)}
+.odds .pc{font:700 30px/1 var(--font-display);text-align:right;font-variant-numeric:tabular-nums}
+.odds .pc small{font:500 13px var(--font-body);color:var(--ink-3)}
+.odds .rg{position:relative;height:34px}
+.odds .rg svg{width:100%;height:100%;display:block;overflow:visible}
+.oddaxis{grid-column:2;position:relative;height:18px;font-size:12px;color:var(--ink-3)}
+.oddaxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.h2h{display:grid;gap:4px}
+.h2h .hd{font:600 14px var(--font-display);color:var(--ink-2);display:grid;place-items:center;min-height:28px}
+.h2h .rh{justify-items:start;place-items:center start}
+.h2h .c{height:52px;border-radius:var(--r-xs);display:grid;place-items:center;font:600 17px var(--font-display);font-variant-numeric:tabular-nums;color:var(--ink-1);border:0;cursor:default;padding:0}
+.h2h .c small{display:block;font:500 11px var(--font-body);color:var(--ink-2);margin-top:-6px}
+.h2h .c.self{background:transparent;border:1px dashed var(--line-2)}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.bump svg,.mbump svg{display:block;overflow:visible}
+.bump .ln2,.mbump .ln2{transition:opacity var(--dur-1)}
+.has-focus .ln2:not(.on){opacity:.18}
+.has-focus .ln2.on path{stroke-width:3.5px}
+.cal-wrap{margin-top:var(--s3)}
+.cal svg{display:block}
+.cal-key{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--ink-3);margin-top:var(--s3);flex-wrap:wrap}
+.cal-key i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}
+.rec div{padding:12px 0;border-top:1px solid var(--line-1)}
+.rec dt{font-size:13px;color:var(--ink-3)}
+.rec dd{margin:3px 0 0;font:600 24px/1.05 var(--font-display);font-variant-numeric:tabular-nums}
+.rec dd small{display:block;font:400 13px/1.35 var(--font-body);color:var(--ink-2);margin-top:3px}
+@media(max-width:420px){.rec dd{font-size:21px}}
+.rhythm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s4) var(--s4)}
+.rhythm .mini h3{font-size:17px}
+.rhythm .mini p{margin:2px 0 6px;font-size:13px;color:var(--ink-3)}
+.rhythm svg{display:block;width:100%;height:84px;overflow:visible}
+@media(max-width:420px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum{width:100%;border-collapse:collapse;font-size:14px}
+.sum th{font:500 12px/1.25 var(--font-body);color:var(--ink-3);text-align:right;padding:0 0 8px 12px;border-bottom:1px solid var(--line-2);vertical-align:bottom}
+.sum th:first-child,.sum td:first-child{text-align:left;padding-left:0}
+.sum td{padding:10px 0 10px 12px;text-align:right;border-bottom:1px solid var(--line-1);font:600 17px var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum td small{display:block;font:400 12px var(--font-body);color:var(--ink-3)}
+.sum tr:last-child td{border-bottom:0}
+
+/* trips */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s5);margin-top:var(--s5);align-items:start}
+.tgrid .panel{margin:0}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;border-left:2px dashed var(--line-2)}
+.tl li{position:relative;padding:0 0 var(--s5) 34px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg-1);border:2px solid var(--ink-3)}
+.tl li.now::before{border-color:var(--ink-1);background:var(--ink-1)}
+.tl li.next::before{border-style:dashed}
+.tl h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tl h3 small{font:400 14px var(--font-body);color:var(--ink-3)}
+.tl p{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
+.tl p b{color:var(--ink-1);font-weight:600}
+.tl .bars{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4em;gap:3px 10px;align-items:center;margin-top:10px;font-size:13px}
+.tl .bars span{color:var(--ink-2)}
+.tl .bars i{display:block;height:6px;border-radius:3px;background:var(--c)}
+.tl .bars em{font:600 14px var(--font-display);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.logf{display:grid;gap:6px}
+.logf label{font-size:14px;color:var(--ink-2);margin-top:8px;font-weight:500}
+.logf input{font:16px var(--font-body);min-height:44px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--bg-1);color:var(--ink-1);width:100%}
+.logf .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--ink-3);margin:6px 0 0}
+.confirm{border-radius:var(--r-sm);background:var(--bg-2);border:1px solid var(--line-2);padding:16px;margin-top:4px}
+.confirm h3{font-size:24px;line-height:1.1}
+.confirm p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+.msg{font-size:14px;margin:10px 0 0;min-height:1.2em;color:var(--ink-2)}
+.msg.ok{color:var(--ink-1)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px;font-size:15px;color:var(--ink-2)}
+.rules b{display:block;color:var(--ink-1);font-weight:600;margin-bottom:2px}
+.rules p{margin:0}
+.empty{color:var(--ink-2);font-size:15px;margin:var(--s3) 0}
+
+@media(max-width:760px){
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .facts{border-left:0;padding-left:0;border-top:1px solid var(--line-1);padding-top:var(--s4);grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+ .fact .v{font-size:24px}.fact .v small{font-size:12px;margin-left:2px}.fact p{font-size:12.5px}
+ .ladder{grid-template-columns:6.4em minmax(0,1fr) 3.8em;column-gap:10px}
+ .ladder .nm{font-size:16px}.ladder .pays{display:none}
+ .ph .ctrls{width:100%}
+ .sub{font-size:16px}
+}
+@media(max-width:560px){
+ .season .sc-seg{width:100%}.season .sc-seg button{flex:1;padding:0 6px}
+ .scale-row{width:100%;flex-direction:column;align-items:stretch}.scale-row .seg button{flex:1;padding:0 6px}
+}
+@media(max-width:860px){.seg button,.sc .sc-seg button,.sc .sc-key{min-height:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* readout docked above the plot */
+.sc-plot::before{content:"Hover or tap the chart to see that day's numbers";position:absolute;left:2px;top:-30px;font-size:12px;color:var(--mute);pointer-events:none}
+.sc-plot .sc-tip{left:0;right:0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:8px 12px;background:var(--raise);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;z-index:3}
+.sc-plot .sc-tip h4{white-space:nowrap}
+.sc-plot .sc-tip p{margin:0}
+.sc-plot .sc-tip ol{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 0;padding:4px 0 0}
+.sc-plot .sc-tip li{display:inline-flex;align-items:center;gap:6px}
+.sc-plot .sc-tip li .r{display:none}
+@media (max-width:560px){.sc-plot.sc-plot{margin-top:96px}.sc-plot::before{top:-24px}.sc-tip ol{gap:1px 12px}}
+
+/* who won when */
+.wins .wkey{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wins .wkey button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.wins .wkey button i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.wins .wkey button[aria-pressed=true]{background:var(--well);border-color:var(--c)}
+.wins .wh{font:600 18px "Barlow Semi Condensed",sans-serif;margin:20px 0 0}
+.wins .wnote{font-size:14px;color:var(--mute);margin:4px 0 0;max-width:70ch}
+.share{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px;align-items:center;margin-top:12px}
+.share .lab{font-size:15px;color:var(--ink-2)}.share .lab b{display:block;font:600 20px "Barlow Semi Condensed",sans-serif;color:var(--ink)}
+.sbar{display:flex;height:44px;border-radius:8px;overflow:hidden;gap:2px}
+.sbar span{background:var(--c);display:flex;flex-direction:column;justify-content:center;padding:0 8px;color:#fff;font:600 14px/1.1 "Barlow Semi Condensed",sans-serif;white-space:nowrap;overflow:hidden;min-width:3px;transition:opacity .2s;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sbar span small{font:500 12px Barlow,sans-serif;opacity:.95}
+.tlbox{position:relative;margin-top:12px}
+.calwrap{overflow-x:auto;padding:4px 0;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.wcal{display:flex;flex-direction:column;gap:4px;--th:min(var(--ts),15px);width:max-content;--ts:26px;--sg:6px;padding:0 2px}
+.wcal .r{display:flex;align-items:flex-start}
+.wcal .rl{width:40px;flex:none;font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--ink-2);line-height:var(--th)}
+.wcal .c{width:var(--ts);margin-right:var(--tg,2px);flex:none;display:flex;flex-direction:column;gap:2px}
+.wcal .c.sun{margin-right:calc(var(--tg,2px) + var(--sg))}
+.wcal .d{height:var(--th);border-radius:3px;background:var(--c,var(--well));position:relative;cursor:pointer}
+.wcal .d.none{background:var(--well)}
+.wcal .d.tie{background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%)}
+.wcal .d.prov{background:transparent;outline:1.5px dashed var(--c,var(--line-2));outline-offset:-2px}
+.wcal .d.trip::after{content:"";position:absolute;inset:-3px;border:2px solid var(--ink);border-radius:6px}
+.wcal .wb{height:3px;border-radius:2px;background:var(--c,transparent);cursor:pointer}
+.wcal .c:not(.sun):not(:last-child) .wb{margin-right:calc(-1 * var(--tg,2px));border-radius:2px 0 0 2px}
+.wcal .wb.prov{opacity:.4}
+.wcal .d.hov,.wcal .wb.hov{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.wcal .blank .d{visibility:hidden}
+.wins.focus .wcal .d:not(.on),.wins.focus .wcal .wb:not(.on){opacity:.12}
+.tltip{position:absolute;bottom:100%;margin-bottom:6px;z-index:5;min-width:220px;max-width:280px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);box-shadow:0 12px 30px -14px rgba(0,0,0,.45);font-size:14px;pointer-events:none}
+.tltip h4{margin:0;font:600 16px "Barlow Semi Condensed",sans-serif}
+.tltip p{margin:2px 0 6px;font-size:12px;color:var(--mute)}
+.tltip ol{list-style:none;margin:0;padding:6px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:3px 8px;align-items:center}
+.tltip li{display:contents}
+.tltip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.tltip .v{font:600 15px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.tltip .g{font-size:12px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.tltip li.w1 .n{font-weight:600}
+/* a hovered month bar or week line lights up the days behind it */
+.wcal .d,.wcal .wb{transition:opacity .12s}
+.wins .wcal.pick .d:not(.hit),.wins .wcal.pick .wb:not(.hov){opacity:.13!important}
+.wins .wcal.pick .d.hit{opacity:1!important}
+.months .seg{cursor:pointer}
+.months .seg.hov{box-shadow:inset 0 0 0 2px var(--ink);opacity:1!important}
+.wkey .reset{border-style:dashed!important}
+.wins.focus .sbar span:not(.on),.wins.focus .months .seg:not(.on){opacity:.18}
+.months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(34px,1fr);gap:6px;margin-top:12px;align-items:end;height:150px;overflow-x:auto}
+.months .col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:34px}
+.months .stack{display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;gap:1px}
+.months .seg{background:var(--c);transition:opacity .2s}
+.months .tot{font:600 13px "Barlow Semi Condensed",sans-serif;text-align:center;color:var(--ink-2);margin-bottom:4px}
+.months .ml{font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+@media(max-width:600px){.wcal .rl{width:30px;font-size:12px}.wcal .d{border-radius:2px}.share{grid-template-columns:1fr}.sbar{height:38px}.sbar span{padding:0 5px;font-size:12px}.sbar span small{display:none}.months{height:150px}}
+#boot[hidden]{display:none!important}
+</style>
+<script>
+/* series-chart.js: a zoomable, multi-series daily time chart. Vanilla JS + SVG, no dependencies.
+
+ USAGE
+   const chart = createSeriesChart(document.getElementById("box"), {
+     dates:  ["2026-01-01", ...],            // one entry per day, consecutive, "YYYY-MM-DD" or Date
+     series: [{key:"chad", label:"Chad", color:"var(--p1)", values:[...], width:1.75}, ...],
+                                             // values line up with dates; null = no data (gap)
+     breaks: ["2026-03-13", ...],            // optional: lines restart here (no joining segment), e.g. trip resets
+     annotations: [{date:"2026-03-13", to:"2026-03-15", label:"Austin", sub:"Luke paid"}],
+                                             // dashed marker at date; optional shaded band to `to` (inclusive)
+     provisionalFrom: "2026-12-22",          // optional: segments into this date and later are dashed
+     yMode: "zero",                          // "zero" keeps 0 on the axis; "fit" fits the visible min and max
+     format: v => v.toLocaleString(),        // readout values;  tickFormat: v => "250k" for axes and end labels
+     describe: (i, ymd) => "Day 61 of the stretch",  // optional extra line in the readout
+     presets: [{key:"trip",label:"This trip",since:"lastAnnotation"},{key:"month",label:"Month",month:true},
+               {key:"3m",label:"3M",days:91},{key:"all",label:"All",all:true}],   // these are the defaults
+     initial: "trip",                        // preset used on load and by reset (double-click / double-tap / Esc)
+     height: w => w < 560 ? 280 : 360,       // px, or a function of the container width
+     minSpan: 6,                             // narrowest zoom, in days
+     onRange: r => {}                        // called (debounced) with {from, to, preset} after the range settles
+   });
+   chart.setRange("month" | "3m" | "all" | "trip" | {month:"2026-11"} | ["2026-05-01","2026-06-15"], {animate:true});
+   chart.update({series, dates, ...});       // new data; keeps the preset or the current window
+   chart.getRange(); chart.highlight("chad"); chart.destroy();
+
+ INTERACTION
+   Desktop: drag to pan; trackpad pinch or Ctrl/Cmd + wheel zooms around the cursor (a plain wheel zooms once the
+   chart has been clicked, so it never traps page scroll); horizontal swipe pans; hover for the readout.
+   Phone: one-finger horizontal drag pans, vertical drag scrolls the page, two fingers pinch, press-and-hold then
+   drag scrubs the readout, tap shows it, double-tap resets.
+   Keyboard (focus the plot): Left/Right pan, +/- zoom, Shift+Left/Right moves the readout a day, Home/End,
+   PageUp/PageDown step months in Month mode, Esc or 0 resets.
+   Overview strip: drag the window to pan, drag its edges to zoom, click elsewhere to jump.
+   Colours, fonts and surfaces come from the page's CSS variables (--ink, --mute, --line, --well, --raise, --bg,
+   --p1..--p10), so light and dark themes follow the page. Honors prefers-reduced-motion.
+*/
+(function (root) {
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const toDate = s => {
+  if (s instanceof Date) return new Date(s.getFullYear(), s.getMonth(), s.getDate());
+  const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s));
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(NaN);
+};
+const dayNum = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trim = (x, dp) => { const s = x.toFixed(dp); return s.includes(".") ? s.replace(/\.?0+$/, "") : s; };
+function compact(v) {
+  const a = Math.abs(v);
+  if (a >= 1e6) return trim(v / 1e6, 2) + "M";
+  if (a >= 1e3) return trim(v / 1e3, a >= 1e5 ? 0 : 1) + "k";
+  return trim(v, 0);
+}
+function niceStep(raw) {
+  if (!(raw > 0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+const CSS = `
+.sc-lead{opacity:.34;pointer-events:none}
+.sc{position:relative;font-family:Barlow,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.sc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:12px}
+.sc-seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--well);box-shadow:inset 0 1px 2px color-mix(in srgb,#000 10%,transparent)}
+.sc-seg button{font:600 14px Barlow,sans-serif;color:var(--mute);background:transparent;border:0;border-radius:7px;min-height:38px;padding:0 14px;cursor:pointer;white-space:nowrap;transition:background-color .18s,color .18s}
+.sc-seg button:hover{color:var(--ink)}
+.sc-seg button[aria-pressed=true]{background:var(--raise);color:var(--ink);box-shadow:0 1px 2px color-mix(in srgb,#000 16%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent)}
+.sc-nav{display:flex;align-items:center;gap:6px;min-height:44px}
+.sc-month{display:flex;align-items:center;gap:2px}
+.sc-month b{font:600 17px "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;min-width:6.6em;text-align:center}
+.sc-step{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.sc-step:disabled{opacity:.35;cursor:default}
+.sc-step svg{width:16px;height:16px}
+.sc-span{font:500 15px "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute)}
+.sc-reset{font:600 14px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer}
+.sc button:focus-visible{outline:2px solid var(--focus,var(--ink));outline-offset:2px}
+.sc-plot{margin-top:74px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:8px;outline:none}
+.sc-plot:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--focus,var(--ink))}
+.sc-plot.sc-drag{cursor:grabbing}
+.sc-plot svg{display:block;width:100%;overflow:visible}
+.sc svg text{font-family:Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.sc-tx{fill:var(--mute);font-size:12px}
+.sc-tx.sc-maj{fill:var(--ink);font-weight:600}
+.sc-yt{opacity:1}
+.sc-yt.on{opacity:1}
+.sc-yt line{stroke:var(--line)}
+.sc-yt.z line{stroke:var(--line-2,var(--line))}
+.sc-zl{font:600 12px Barlow,sans-serif;fill:var(--mute)}
+.sc-hit{fill:none;stroke:transparent;stroke-width:16px;pointer-events:stroke;cursor:pointer}
+.sc-end{cursor:pointer}
+.sc-xtk{stroke:var(--line)}
+.sc-wk rect{fill:color-mix(in srgb,var(--well) 35%,transparent)}
+.sc-band{fill:color-mix(in srgb,var(--mute) 9%,transparent)}
+.sc-al{stroke:var(--mute);stroke-dasharray:3 4;opacity:.8}
+.sc-an{font:700 13px "Barlow Semi Condensed",sans-serif;fill:var(--ink)}
+.sc-as{font-size:12px;fill:var(--mute)}
+.sc-s,.sc-end{transition:opacity .2s}
+.sc-has-focus .sc-s:not(.on),.sc-has-focus .sc-end:not(.on){opacity:.2}
+.sc-ln,.sc-pv{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.sc-pv{stroke-dasharray:3 4}
+.sc-s.on .sc-ln,.sc-s.on .sc-pv{stroke-width:3px}
+.sc-end text{font:700 14px "Barlow Semi Condensed",sans-serif}
+.sc-end tspan.v{fill:var(--ink);font-weight:600}
+.sc-end .ld{fill:none;stroke-width:1.25;opacity:.6}
+.sc-end circle,.sc-cd{stroke:var(--raise);stroke-width:2}
+.sc-ch{stroke:var(--ink);stroke-opacity:.38}
+.sc-chip rect{fill:var(--ink)}
+.sc-chip text{fill:var(--bg);font-size:12px;font-weight:600}
+.sc-tip{position:absolute;top:0;left:0;z-index:2;pointer-events:none;min-width:176px;padding:10px 12px 8px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--raise) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 28px -12px color-mix(in srgb,#000 45%,transparent);font-size:13px;line-height:1.25}
+.sc-tip h4{margin:0;font:600 15px "Barlow Semi Condensed",sans-serif}
+.sc-tip p{margin:2px 0 0;color:var(--mute);font-size:12px}
+.sc-tip ol{list-style:none;margin:8px 0 0;padding:6px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+.sc-tip li{display:contents}
+.sc-tip .r{color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.sc-tip i{width:12px;height:3px;border-radius:2px;background:var(--c)}
+.sc-tip .n{font-weight:600}
+.sc-tip .v{font:600 15px "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.sc-tip li.dim>*{opacity:.45}
+.sc-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;padding:8px 14px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px Barlow,sans-serif;opacity:0;transition:opacity .25s}
+.sc-hint.on{opacity:.92}
+.sc-ov{margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.sc-ov svg{display:block;width:100%;overflow:visible}
+.sc-ov .bg{fill:color-mix(in srgb,var(--well) 60%,transparent)}
+.sc-ov .ol{fill:none;stroke-width:1.1;opacity:.85}
+.sc-ov .sh{fill:color-mix(in srgb,var(--bg) 62%,transparent)}
+.sc-ov .win{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.25}
+.sc-ov .hd{fill:var(--raise);stroke:var(--ink);stroke-opacity:.6;stroke-width:1}
+.sc-ov .ms{stroke:var(--line)}
+.sc-ov .ml{fill:var(--mute);font-size:10px}
+.sc-ov .am{stroke:var(--mute);stroke-dasharray:2 2}
+.sc-legend{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:12px}
+.sc-key{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);font:600 15px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.sc-key i{width:16px;height:3px;border-radius:2px;background:var(--c)}
+.sc-key:hover,.sc-key.on{background:var(--well)}
+.sc-key[aria-pressed=true]{border-color:var(--line)}
+@media (max-width:560px){.sc-key{padding:0 7px;gap:6px;font-size:14px}.sc-seg button{padding:0 12px}.sc-tip{min-width:0;padding:7px 9px 6px;font-size:12px;border-radius:8px}.sc-tip h4{font-size:14px}.sc-tip p{font-size:11px;max-width:15em}.sc-tip ol{margin-top:5px;padding-top:4px;gap:1px 6px}.sc-tip .v{font-size:14px}}
+.sc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.sc *{transition:none!important}}
+`;
+let cssDone = false, UID = 0;
+function injectCSS() {
+  if (cssDone || typeof document === "undefined") return;
+  cssDone = true;
+  const s = document.createElement("style");
+  s.id = "series-chart-css";
+  s.textContent = CSS;
+  document.head.appendChild(s);
+}
+const svgEl = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const CHEV = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const DEFAULTS = {
+  dates: [], series: [], annotations: [], breaks: [], yMode: "zero",
+  format: v => Math.round(v).toLocaleString("en-US"),
+  tickFormat: compact,
+  presets: [
+    {key: "trip", label: "This trip", since: "lastAnnotation"},
+    {key: "month", label: "Month", month: true},
+    {key: "3m", label: "3M", days: 91},
+    {key: "all", label: "All", all: true}
+  ],
+  initial: null, height: w => (w < 560 ? 280 : 360), minSpan: 6, area: "focus",
+  ariaLabel: "Line chart over time"
+};
+
+function createSeriesChart(container, options) {
+  injectCSS();
+  const uid = "sc" + (++UID);
+  const mq = root.matchMedia ? root.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const reduced = () => !!(mq && mq.matches);
+  let o = Object.assign({}, DEFAULTS);
+  let D = [], N = 0, S = [], A = [], breaks = new Set(), prov = Infinity, idx = new Map();
+  let v0 = 0, v1 = 1, tw = null, yCur = null, yT = null, lastT = 0, raf = 0;
+  let preset = null, mA = null;            // active preset key, month anchor {y, m}
+  let focusKey = null, pinned = null, hover = null, tipI = -1;
+  let G = {W: 0, H: 0, L: 46, R: 110, T: 40, B: 28, pw: 1, ph: 1, narrow: false, OH: 44};
+  let engaged = false, settleT = 0, hintT = 0, lpT = 0, lastTap = null, gest = null;
+  const ptrs = new Map();
+
+  /* ---------- skeleton ---------- */
+  container.classList.add("sc");
+  container.innerHTML = `
+  <div class="sc-bar">
+    <div class="sc-seg" role="group" aria-label="Date range"></div>
+    <div class="sc-nav">
+      <div class="sc-month" hidden>
+        <button type="button" class="sc-step" data-d="-1" aria-label="Previous month">${CHEV("M10 3 5 8l5 5")}</button>
+        <b aria-live="polite"></b>
+        <button type="button" class="sc-step" data-d="1" aria-label="Next month">${CHEV("M6 3l5 5-5 5")}</button>
+      </div>
+      <span class="sc-span"></span>
+      <button type="button" class="sc-reset" hidden>Reset zoom</button>
+    </div>
+  </div>
+  <div class="sc-plot" tabindex="0" role="group" aria-roledescription="zoomable chart">
+    <svg aria-hidden="true"></svg>
+    <div class="sc-tip" hidden></div>
+    <div class="sc-hint"></div>
+  </div>
+  <div class="sc-ov" aria-hidden="true"><svg></svg></div>
+  <div class="sc-legend" role="group" aria-label="Highlight a line"></div>
+  <p class="sc-sr" aria-live="polite"></p>`;
+  const $ = s => container.querySelector(s);
+  const seg = $(".sc-seg"), monthBox = $(".sc-month"), mLabel = $(".sc-month b"),
+    prevB = monthBox.children[0], nextB = monthBox.children[2], spanEl = $(".sc-span"),
+    resetB = $(".sc-reset"), plot = $(".sc-plot"), svg = $(".sc-plot svg"), tip = $(".sc-tip"),
+    hint = $(".sc-hint"), ovSvg = $(".sc-ov svg"), legend = $(".sc-legend"), sr = $(".sc-sr");
+
+  const defs = svgEl("defs", null, svg);
+  const clipR = svgEl("rect", null, svgEl("clipPath", {id: uid + "c"}, defs));
+  const clipG = svgEl("rect", null, svgEl("clipPath", {id: uid + "g"}, defs));
+  const gradBox = svgEl("g", null, defs);
+  const Lwk = svgEl("g", {class: "sc-wk", "clip-path": `url(#${uid}c)`}, svg);
+  const Lband = svgEl("g", {"clip-path": `url(#${uid}c)`}, svg);
+  const Ly = svgEl("g", {"clip-path": `url(#${uid}g)`}, svg);
+  const Lx = svgEl("g", null, svg);
+  const Lann = svgEl("g", null, svg);
+  const Llines = svgEl("g", {"clip-path": `url(#${uid}c)`}, svg);
+  const Lends = svgEl("g", null, svg);
+  const Lcross = svgEl("g", null, svg);
+  const yTicks = new Map();
+
+  const ov = {};
+  ov.bg = svgEl("rect", {class: "bg", rx: 6}, ovSvg);
+  ov.stat = svgEl("g", null, ovSvg);
+  ov.shL = svgEl("rect", {class: "sh"}, ovSvg);
+  ov.shR = svgEl("rect", {class: "sh"}, ovSvg);
+  ov.win = svgEl("rect", {class: "win", rx: 5}, ovSvg);
+  ov.hL = svgEl("rect", {class: "hd", width: 7, height: 20, rx: 3}, ovSvg);
+  ov.hR = svgEl("rect", {class: "hd", width: 7, height: 20, rx: 3}, ovSvg);
+
+  /* ---------- data ---------- */
+  function findIdx(d, mode) { // mode: "ceil" (first >= d) or "floor" (last <= d)
+    if (d == null) return null;
+    const s = ymd(toDate(d));
+    if (idx.has(s)) return idx.get(s);
+    if (!N) return null;
+    if (mode === "floor") { for (let i = N - 1; i >= 0; i--) if (ymd(D[i]) <= s) return i; return null; }
+    for (let i = 0; i < N; i++) if (ymd(D[i]) >= s) return i;
+    return null;
+  }
+  const hi = () => Math.max(N - 1, 1);
+
+  function setData(opts) {
+    o = Object.assign({}, o, opts || {});
+    D = (o.dates || []).map(toDate); N = D.length;
+    idx = new Map(D.map((d, i) => [ymd(d), i]));
+    S = (o.series || []).map((s, j) => ({
+      key: s.key != null ? String(s.key) : String(j), label: s.label != null ? s.label : String(s.key),
+      color: s.color || `var(--p${(j % 10) + 1})`, text: s.text || s.color || `var(--p${(j % 10) + 1})`, width: s.width || 1.75,
+      values: (s.values || []).map(v => (v == null || !isFinite(v) ? null : +v))
+    }));
+    A = (o.annotations || []).map(a => ({...a, i: findIdx(a.date), j: a.to != null ? findIdx(a.to, "floor") : null})).filter(a => a.i != null);
+    breaks = new Set((o.breaks || []).map(b => idx.get(ymd(toDate(b)))).filter(i => i != null));
+    prov = o.provisionalFrom != null ? (findIdx(o.provisionalFrom) ?? Infinity) : Infinity;
+    plot.setAttribute("aria-label", `${o.ariaLabel}. Arrow keys pan, plus and minus zoom, Shift and arrow keys read values.`);
+    if (!o.initial) o.initial = (o.presets[0] || {}).key || "all";
+    buildSeries(); buildLegend(); buildPresets();
+  }
+
+  function buildSeries() {
+    gradBox.textContent = ""; Llines.textContent = ""; Lends.textContent = ""; Lcross.textContent = "";
+    S.forEach((s, j) => {
+      const gr = svgEl("linearGradient", {id: `${uid}a${j}`, x1: 0, x2: 0, y1: 0, y2: 1}, gradBox);
+      svgEl("stop", {offset: 0, style: `stop-color:${s.color};stop-opacity:.22`}, gr);
+      svgEl("stop", {offset: 1, style: `stop-color:${s.color};stop-opacity:0`}, gr);
+      const g = svgEl("g", {class: "sc-s"}, Llines);
+      const area = svgEl("path", {fill: `url(#${uid}a${j})`}, g);
+      const lead = svgEl("path", {class: "sc-lead", style: `fill:${s.color}`}, g);
+      const ln = svgEl("path", {class: "sc-ln", style: `stroke:${s.color};stroke-width:${s.width}px`}, g);
+      const pv = svgEl("path", {class: "sc-pv", style: `stroke:${s.color};stroke-width:${s.width}px`}, g);
+      const hit = svgEl("path", {class: "sc-hit", "data-k": s.key}, g);
+      const eg = svgEl("g", {class: "sc-end", "data-k": s.key}, Lends);
+      const ld = svgEl("path", {class: "ld", style: `stroke:${s.color}`}, eg);
+      const dot = svgEl("circle", {r: 4.5, style: `fill:${s.color}`}, eg);
+      const tx = svgEl("text", {style: `fill:${s.text}`}, eg);
+      const tn = svgEl("tspan", null, tx); tn.textContent = s.label;
+      const tv = svgEl("tspan", {class: "v", dx: 6}, tx);
+      const cd = svgEl("circle", {class: "sc-cd", r: 4.5, style: `fill:${s.color}`});
+      s._ = {g, area, lead, ln, pv, hit, eg, ld, dot, tx, tv, cd};
+    });
+    const ch = svgEl("line", {class: "sc-ch"}, Lcross);
+    const chip = svgEl("g", {class: "sc-chip"}, Lcross);
+    svgEl("rect", {rx: 4, height: 20}, chip); svgEl("text", {"text-anchor": "middle"}, chip);
+    S.forEach(s => Lcross.appendChild(s._.cd));
+    Lcross.style.display = "none";
+    Lcross._ = {ch, chip};
+    yTicks.forEach(t => t.g.remove()); yTicks.clear(); yCur = null;
+  }
+
+  function buildLegend() {
+    legend.innerHTML = S.map(s => `<button type="button" class="sc-key" data-k="${esc(s.key)}" aria-pressed="false" style="--c:${s.color}"><i></i>${esc(s.label)}</button>`).join("");
+  }
+  function buildPresets() {
+    seg.innerHTML = o.presets.map(p => `<button type="button" data-k="${esc(p.key)}" aria-pressed="false">${esc(p.label)}</button>`).join("");
+  }
+
+  /* ---------- geometry ---------- */
+  function measure() {
+    const W = plot.clientWidth || 600;
+    const H = typeof o.height === "function" ? o.height(W) : o.height;
+    const narrow = W < 560;
+    const maxLab = Math.max(3, ...S.map(s => String(s.label).length));
+    const L = narrow ? 34 : 46, B = 28;
+    const R = Math.round(narrow ? maxLab * 7.2 + 20 : maxLab * 7.6 + 64);
+    const T = A.length ? (narrow ? 36 : 42) : 14;
+    G = {W, H, L, R, T, B, pw: Math.max(20, W - L - R), ph: Math.max(20, H - T - B), narrow, OH: narrow ? 40 : 46};
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+    clipR.setAttribute("x", L - 3); clipR.setAttribute("y", 0); clipR.setAttribute("width", G.pw + 6); clipR.setAttribute("height", H - B + 1);
+    clipG.setAttribute("x", 0); clipG.setAttribute("y", T - 8); clipG.setAttribute("width", L + G.pw); clipG.setAttribute("height", G.ph + 16);
+    buildOverview();
+  }
+
+  const ovx = i => G.L + (G.pw * i) / hi();
+  function buildOverview() {
+    const {W, L, pw, OH} = G;
+    ovSvg.setAttribute("viewBox", `0 0 ${W} ${OH}`); ovSvg.style.height = OH + "px";
+    ov.bg.setAttribute("x", L); ov.bg.setAttribute("y", 0); ov.bg.setAttribute("width", pw); ov.bg.setAttribute("height", OH);
+    let mx = 0, mn = 0;
+    S.forEach(s => s.values.forEach(v => { if (v != null) { mx = Math.max(mx, v); mn = Math.min(mn, v); } }));
+    if (o.yMode === "fit") { mn = Infinity; S.forEach(s => s.values.forEach(v => { if (v != null) mn = Math.min(mn, v); })); if (!isFinite(mn)) mn = 0; }
+    const oy = v => 4 + (OH - 8) * (1 - (v - mn) / ((mx - mn) || 1));
+    let h = "";
+    // month separators and labels
+    const ppm = pw / hi() * 30.4;
+    for (let i = 0; i < N; i++) if (D[i].getDate() === 1 || i === 0) {
+      const x = ovx(i);
+      if (i) h += `<line class="ms" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${OH}"/>`;
+      if (ppm > 26 && (D[i].getDate() === 1 || (i === 0 && D[i].getDate() < 15))) h += `<text class="ml" x="${(x + 4).toFixed(1)}" y="11">${G.narrow ? MON[D[i].getMonth()][0] : MON[D[i].getMonth()]}</text>`;
+    }
+    A.forEach(a => { const x = ovx(Math.max(0, a.i - .5)).toFixed(1); h += `<line class="am" x1="${x}" x2="${x}" y1="0" y2="${OH}"/>`; });
+    S.forEach(s => {
+      let d = "", open = false;
+      for (let i = 0; i < N; i++) {
+        const v = s.values[i];
+        if (v == null) { open = false; continue; }
+        d += (open && !breaks.has(i) ? "L" : "M") + ovx(i).toFixed(1) + "," + oy(v).toFixed(1);
+        open = true;
+      }
+      h += `<path class="ol" d="${d}" style="stroke:${s.color}"/>`;
+    });
+    ov.stat.innerHTML = h;
+  }
+
+  /* ---------- view ---------- */
+  function clampView(a, b) {
+    const max = hi(), minS = Math.min(o.minSpan, max);
+    let span = clamp(b - a, minS, max);
+    if (a < 0) a = 0;
+    let bb = a + span;
+    if (bb > max) { bb = max; a = max - span; }
+    return [a, bb];
+  }
+  function setView(a, b, animate, dur) {
+    [a, b] = clampView(a, b);
+    if (animate && !reduced() && yCur) tw = {from: [v0, v1], to: [a, b], t0: performance.now(), dur: dur || 440};
+    else { tw = null; v0 = a; v1 = b; }
+    if (hover && hover.kind === "tap") hover = null;
+    scheduleSettle(); req();
+  }
+  function custom() { preset = null; tw = null; }
+  function panBy(di, animate) {
+    const [a, b] = tw ? tw.to : [v0, v1];
+    custom(); setView(a + di, b + di, animate, 220);
+  }
+  function zoomAt(factor, fx) {
+    const [a, b] = tw ? tw.to : [v0, v1];
+    const span = b - a, c = a + fx * span;
+    const ns = clamp(span * factor, Math.min(o.minSpan, hi()), hi());
+    custom(); setView(c - fx * ns, c - fx * ns + ns);
+  }
+
+  function lastMonthAnchor() { const d = D[N - 1] || new Date(); return {y: d.getFullYear(), m: d.getMonth()}; }
+  function monthRange(m) {
+    const a = findIdx(new Date(m.y, m.m, 1)), b = findIdx(new Date(m.y, m.m + 1, 0), "floor");
+    return [a ?? 0, b ?? hi()];
+  }
+  function presetRange(p) {
+    const last = hi();
+    if (p.month) { if (!mA) mA = lastMonthAnchor(); return monthRange(mA); }
+    if (p.days) return [last - p.days + 1, last];
+    if (p.since === "lastAnnotation") { const past = A.filter(a => a.i <= N - 1); return [past.length ? past[past.length - 1].i : 0, last]; }
+    if (p.from) return [findIdx(p.from) ?? 0, last];
+    return [0, last];
+  }
+  function setRange(arg, opt) {
+    const animate = !opt || opt.animate !== false;
+    if (arg == null) arg = o.initial;
+    let r;
+    if (typeof arg === "string") {
+      const p = o.presets.find(p => p.key === arg);
+      if (!p) return;
+      if (o.onPreset) { const n = o.onPreset(p.key); if (n) { setData(n); measure(); } }
+      preset = p.key; r = presetRange(p);
+    } else if (Array.isArray(arg)) {
+      preset = null; r = [findIdx(arg[0]) ?? 0, findIdx(arg[1], "floor") ?? hi()];
+    } else if (arg && arg.month) {
+      const p = o.presets.find(p => p.month);
+      if (o.onPreset && p) { const n = o.onPreset(p.key); if (n) { setData(n); measure(); } }
+      const d = toDate(arg.month.length === 7 ? arg.month + "-01" : arg.month);
+      mA = {y: d.getFullYear(), m: d.getMonth()};
+      preset = p ? p.key : null; r = monthRange(mA);
+    } else return;
+    setView(r[0], r[1], animate);
+  }
+  function stepMonth(d) {
+    if (!mA) mA = lastMonthAnchor();
+    const n = new Date(mA.y, mA.m + d, 1), f = D[0], l = D[N - 1];
+    if (!f || n < new Date(f.getFullYear(), f.getMonth(), 1) || n > l) return;
+    const p = o.presets.find(p => p.month);
+    mA = {y: n.getFullYear(), m: n.getMonth()};
+    preset = p ? p.key : null;
+    const r = monthRange(mA);
+    setView(r[0], r[1], true);
+  }
+  const reset = () => setRange(o.initial);
+
+  /* ---------- y scale ---------- */
+  function computeY(a0, a1) {
+    const a = Math.max(0, Math.floor(a0)), b = Math.min(N - 1, Math.ceil(a1));
+    let mx = -Infinity, mn = Infinity;
+    for (const s of S) for (let i = a; i <= b; i++) { const v = s.values[i]; if (v != null) { if (v > mx) mx = v; if (v < mn) mn = v; } }
+    if (!isFinite(mx)) { mx = 1; mn = 0; }
+    if (o.yMode !== "fit") mn = Math.min(0, mn);
+    const ticks = Math.max(3, Math.round(G.ph / 64));
+    const range = (mx - mn) || Math.abs(mx) || 1;
+    // tightest nice step (1, 2, 2.5, 5 x 10^n) whose ticks fit the budget, so the top tick hugs the data
+    const top = mx + range * .03, bottom = o.yMode !== "fit" ? mn : mn - range * .03;
+    let step = niceStep(range / (ticks * 2));
+    while (Math.ceil(top / step) - Math.floor(bottom / step) > ticks + 1) step = niceStep(step * 1.01);
+    const max = Math.ceil(top / step) * step || step;
+    const min = o.yMode !== "fit" ? Math.min(0, Math.floor(mn / step) * step) : Math.floor(bottom / step) * step;
+    return {min, max, step};
+  }
+
+  function syncYTicks() {
+    const want = new Set();
+    for (let v = yT.min; v <= yT.max + yT.step * 1e-6; v += yT.step) want.add(+v.toPrecision(12));
+    want.forEach(v => {
+      let t = yTicks.get(v);
+      if (!t) {
+        const g = svgEl("g", {class: "sc-yt" + (v === 0 ? " z" : "")}, Ly);
+        const line = svgEl("line", null, g), text = svgEl("text", {class: "sc-tx", "text-anchor": "end", dy: 4}, g);
+        text.textContent = o.tickFormat(v);
+        t = {g, line, text, dying: 0};
+        yTicks.set(v, t);
+        g.classList.add("on");
+      } else if (t.dying) { clearTimeout(t.dying); t.dying = 0; t.g.classList.add("on"); }
+    });
+    yTicks.forEach((t, v) => {
+      if (!want.has(v) && !t.dying) {
+        t.g.classList.remove("on");
+        t.g.remove(); yTicks.delete(v);
+      }
+    });
+  }
+
+  /* ---------- date ticks ---------- */
+  const UNITS = [["d", 1, 58], ["d", 2, 58], ["w", 1, 54], ["w", 2, 54], ["m", 1, 44], ["m", 2, 44], ["m", 3, 44], ["m", 6, 44], ["y", 1, 44]];
+  const UDAYS = {d: 1, w: 7, m: 30.4, y: 365};
+  function dateTicks(ppd) {
+    const u = UNITS.find(([k, n, need]) => UDAYS[k] * n * ppd >= need) || UNITS[UNITS.length - 1];
+    const [k, n] = u, out = [];
+    for (let i = Math.max(0, Math.ceil(v0 - 1e-6)); i <= Math.min(N - 1, Math.floor(v1 + 1e-6)); i++) {
+      const d = D[i], dn = dayNum(d), dd = d.getDate(), m = d.getMonth();
+      let ok = false;
+      if (k === "d") ok = dn % n === 0;
+      else if (k === "w") ok = d.getDay() === 1 && (n === 1 || Math.floor(dn / 7) % 2 === 0);
+      else if (k === "m") ok = dd === 1 && m % n === 0;
+      else ok = dd === 1 && m === 0;
+      if (!ok) continue;
+      if (k === "d" || k === "w") out.push({i, t: MON[m] + " " + dd, maj: dd === 1 && m === 0});
+      else out.push({i, t: m === 0 ? String(d.getFullYear()) : MON[m], maj: m === 0});
+    }
+    return out;
+  }
+
+  /* ---------- frame ---------- */
+  const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function frame(t) {
+    raf = 0;
+    let again = false;
+    const dt = lastT && t - lastT < 100 ? t - lastT : 16;
+    lastT = t;
+    if (tw) {
+      const k = Math.min(1, (t - tw.t0) / tw.dur), e = ease(k);
+      v0 = tw.from[0] + (tw.to[0] - tw.from[0]) * e;
+      v1 = tw.from[1] + (tw.to[1] - tw.from[1]) * e;
+      if (k < 1) again = true; else tw = null;
+    }
+    const nt = tw ? computeY(tw.to[0], tw.to[1]) : computeY(v0, v1);
+    if (!yT || nt.min !== yT.min || nt.max !== yT.max || nt.step !== yT.step) { yT = nt; syncYTicks(); }
+    if (true) yCur = {min: yT.min, max: yT.max};
+    else {
+      const a = 1 - Math.exp(-dt / 110), span = yT.max - yT.min;
+      yCur.max += (yT.max - yCur.max) * a; yCur.min += (yT.min - yCur.min) * a;
+      if (Math.abs(yT.max - yCur.max) < span * .002 && Math.abs(yT.min - yCur.min) < span * .002) yCur = {min: yT.min, max: yT.max};
+      else again = true;
+    }
+    draw();
+    if (again) req();
+  }
+
+  function draw() {
+    const {W, H, L, T, B, pw, ph, narrow} = G;
+    if (!N) return;
+    const span = (v1 - v0) || 1, ppd = pw / span;
+    const X = i => L + ((i - v0) / span) * pw;
+    const ys = (yCur.max - yCur.min) || 1;
+    const Y = v => T + ph * (1 - (v - yCur.min) / ys);
+    const a = Math.max(0, Math.floor(v0) - 1), b = Math.min(N - 1, Math.ceil(v1) + 1);
+    const base = Y(Math.max(yCur.min, Math.min(0, yCur.max))).toFixed(1);
+
+    // weekend texture when zoomed in
+    let wk = "";
+    if (ppd >= 9) for (let i = a; i <= b; i++) if (D[i].getDay() === 6) wk += `<rect x="${X(i - .5).toFixed(1)}" y="${T}" width="${(2 * ppd).toFixed(1)}" height="${ph}"/>`;
+    Lwk.innerHTML = wk;
+
+    // y ticks
+    yTicks.forEach((t, v) => {
+      t.g.setAttribute("transform", `translate(0,${Y(v).toFixed(1)})`);
+      t.line.setAttribute("x1", L); t.line.setAttribute("x2", L + pw);
+      t.text.setAttribute("x", L - 8);
+    });
+
+    if (o.zeroLabel && yCur.min <= 0 && yCur.max > 0) Lx.dataset.z = "1";
+    // x ticks
+    let xs = "", lastX = -1e9;
+    dateTicks(ppd).forEach(tk => {
+      const x = X(tk.i), hw = tk.t.length * 3.4;
+      if (x - hw < lastX + 10 || x - hw < 2 || x + hw > W - 2) return;
+      lastX = x + hw;
+      xs += `<line class="sc-xtk" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${H - B}" y2="${H - B + 4}"/><text class="sc-tx${tk.maj ? " sc-maj" : ""}" x="${x.toFixed(1)}" y="${H - B + 18}" text-anchor="middle">${tk.t}</text>`;
+    });
+    if (o.zeroLabel && yCur.min <= 0 && yCur.max > 0) xs += `<text class="sc-zl" x="${L + 6}" y="${(Y(0) - 7).toFixed(1)}">${esc(o.zeroLabel)}</text>`;
+    Lx.innerHTML = xs;
+
+    // annotations
+    let bands = "", an = "";
+    const taken = [];
+    A.forEach(ann => {
+      if (ann.j != null) {
+        const x0 = X(ann.i - .5), x1 = X(ann.j + .5);
+        if (x1 > L && x0 < L + pw) bands += `<rect class="sc-band" x="${x0.toFixed(1)}" y="${T}" width="${(x1 - x0).toFixed(1)}" height="${ph}"/>`;
+      }
+      // the marker sits in the gap before the reset day; if the window starts on that day, pin it to the edge
+      let x = X(Math.max(0, ann.i - .5));
+      if (x < L - 1 && X(ann.i) >= L - 1) x = L;
+      if (x < L - 1 || x > L + pw + 1) return;
+      an += `<line class="sc-al" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T - 6}" y2="${H - B}"/>`;
+      const lw = String(ann.label || "").length * 6.9, sw = ann.sub ? String(ann.sub).length * 6.2 : 0;
+      // try: left of the line with sub, right with sub, then the same without sub; otherwise drop the label
+      place: for (const withSub of ann.sub ? [true, false] : [false]) {
+        const w = Math.max(lw, withSub ? sw : 0) + 2;
+        for (const side of ["end", "start"]) {
+          const x0 = side === "end" ? x - 6 - w : x + 6, tx = side === "end" ? x - 6 : x + 6;
+          if (x0 < (narrow ? 2 : L - 30) || x0 + w > W - 2) continue;
+          if (taken.some(r => x0 < r[1] + 8 && x0 + w > r[0] - 8)) continue;
+          taken.push([x0, x0 + w]);
+          an += `<text class="sc-an" x="${tx.toFixed(1)}" y="${T - (withSub ? 20 : 8)}" text-anchor="${side}">${esc(ann.label || "")}</text>`;
+          if (withSub) an += `<text class="sc-as" x="${tx.toFixed(1)}" y="${T - 6}" text-anchor="${side}">${esc(ann.sub)}</text>`;
+          break place;
+        }
+      }
+    });
+    Lband.innerHTML = bands;
+    Lann.innerHTML = an;
+
+    // series
+    for (const s of S) {
+      let d = "", pd = "", ad = "", open = false, prev = null, lx = null;
+      const wantArea = o.area === "all" || (o.area === "focus" && focusKey === s.key);
+      for (let i = a; i <= b; i++) {
+        const v = s.values[i];
+        if (v == null) { if (open && wantArea) ad += `L${lx},${base}Z`; open = false; prev = null; continue; }
+        const x = X(i).toFixed(1), y = Y(v).toFixed(1), pt = x + "," + y;
+        if (!open || breaks.has(i)) {
+          if (open && wantArea) ad += `L${lx},${base}Z`;
+          d += "M" + pt; if (wantArea) ad += `M${x},${base}L${pt}`;
+          open = true;
+        } else {
+          if (i >= prov) pd += `M${prev}L${pt}`; else d += "L" + pt;
+          if (wantArea) ad += "L" + pt;
+        }
+        prev = pt; lx = x;
+      }
+      if (open && wantArea) ad += `L${lx},${base}Z`;
+      // darker shading under the focused line on the days it was in front
+      let ld = "";
+      if (wantArea && focusKey === s.key) {
+        const leads = i => { const v = s.values[i]; if (v == null) return false; for (const t of S) { const u = t.values[i]; if (t !== s && u != null && u > v) return false; } return true; };
+        const mid = (i, k) => { const u = s.values[k]; return u == null || breaks.has(Math.max(i, k)) ? s.values[i] : (s.values[i] + u) / 2; };
+        let i = a;
+        while (i <= b) {
+          if (!leads(i)) { i++; continue; }
+          let j = i; while (j + 1 <= b && leads(j + 1) && !breaks.has(j + 1)) j++;
+          const xs = Math.max(L, X(i - .5)), xe = Math.min(L + pw, X(j + .5));
+          let seg = `M${xs.toFixed(1)},${base}L${xs.toFixed(1)},${Y(mid(i, i - 1)).toFixed(1)}`;
+          for (let k = i; k <= j; k++) seg += `L${X(k).toFixed(1)},${Y(s.values[k]).toFixed(1)}`;
+          seg += `L${xe.toFixed(1)},${Y(mid(j, j + 1)).toFixed(1)}L${xe.toFixed(1)},${base}Z`;
+          ld += seg; i = j + 1;
+        }
+      }
+      s._.lead.setAttribute("d", ld);
+      s._.ln.setAttribute("d", d); s._.pv.setAttribute("d", pd); s._.area.setAttribute("d", ad); s._.hit.setAttribute("d", d + pd);
+    }
+
+    // end labels at the right edge of the window, nudged apart
+    const e = Math.min(N - 1, Math.floor(v1 + 1e-6)), f = Math.max(0, Math.floor(v0));
+    const items = [];
+    for (const s of S) {
+      let i = e;
+      while (i >= f && s.values[i] == null) i--;
+      if (i < f) { s._.eg.style.display = "none"; continue; }
+      s._.eg.style.display = "";
+      items.push({s, i, v: s.values[i], y: Y(s.values[i])});
+    }
+    items.sort((p, q) => p.y - q.y);
+    const gap = narrow ? 16 : 19, top = T + 2, bot = H - B - 2;
+    items.forEach((it, k) => { it.ly = Math.max(it.y, k ? items[k - 1].ly + gap : top); });
+    for (let k = items.length - 1; k >= 0; k--) {
+      const lim = k === items.length - 1 ? bot : items[k + 1].ly - gap;
+      if (items[k].ly > lim) items[k].ly = lim;
+    }
+    const lx0 = L + pw + (narrow ? 9 : 12);
+    items.forEach(it => {
+      const x = X(it.i), _ = it.s._;
+      _.dot.setAttribute("cx", x.toFixed(1)); _.dot.setAttribute("cy", it.y.toFixed(1));
+      _.tx.setAttribute("x", lx0); _.tx.setAttribute("y", (it.ly + 4.5).toFixed(1));
+      _.tv.textContent = narrow ? "" : o.tickFormat(it.v);
+      _.ld.setAttribute("d", Math.abs(it.ly - it.y) > 3 ? `M${(x + 6).toFixed(1)},${it.y.toFixed(1)}C${(x + 6 + (lx0 - x - 9) * .55).toFixed(1)},${it.y.toFixed(1)} ${(x + 6 + (lx0 - x - 9) * .45).toFixed(1)},${it.ly.toFixed(1)} ${lx0 - 3},${it.ly.toFixed(1)}` : "");
+    });
+
+    // crosshair + readout
+    const hv = hover && hover.i >= Math.ceil(v0 - 1e-6) && hover.i <= Math.floor(v1 + 1e-6) && hover.i < N ? hover : null;
+    if (!hv) { Lcross.style.display = "none"; tip.hidden = true; tipI = -1; }
+    else {
+      const x = X(hv.i), C = Lcross._;
+      Lcross.style.display = "";
+      C.ch.setAttribute("x1", x); C.ch.setAttribute("x2", x); C.ch.setAttribute("y1", T - 4); C.ch.setAttribute("y2", H - B);
+      for (const s of S) {
+        const v = s.values[hv.i];
+        s._.cd.style.display = v == null ? "none" : "";
+        if (v != null) { s._.cd.setAttribute("cx", x); s._.cd.setAttribute("cy", Y(v)); }
+      }
+      const d = D[hv.i], lab = `${MON[d.getMonth()]} ${d.getDate()}`, cw = lab.length * 7 + 14;
+      const cx = clamp(x, cw / 2 + 1, W - cw / 2 - 1);
+      C.chip.firstChild.setAttribute("x", cx - cw / 2); C.chip.firstChild.setAttribute("y", H - B + 4); C.chip.firstChild.setAttribute("width", cw);
+      C.chip.lastChild.setAttribute("x", cx); C.chip.lastChild.setAttribute("y", H - B + 18); C.chip.lastChild.textContent = lab;
+      if (tipI !== hv.i || tip.hidden) { tip.innerHTML = tipHTML(hv.i); tipI = hv.i; tip.hidden = false; }
+      // docked in the strip above the plot so it never covers the lines
+      tip.style.transform = `translate(0px,${-tip.offsetHeight - 8}px)`;
+    }
+
+    // overview window
+    const xl = ovx(v0), xr = ovx(v1), OH = G.OH;
+    ov.shL.setAttribute("x", L); ov.shL.setAttribute("width", Math.max(0, xl - L)); ov.shL.setAttribute("height", OH);
+    ov.shR.setAttribute("x", xr); ov.shR.setAttribute("width", Math.max(0, L + pw - xr)); ov.shR.setAttribute("height", OH);
+    ov.win.setAttribute("x", xl); ov.win.setAttribute("y", .75); ov.win.setAttribute("width", Math.max(2, xr - xl)); ov.win.setAttribute("height", OH - 1.5);
+    const tight = xr - xl < 22 ? 4 : 0;   // keep the two handles apart on a very narrow window
+    ov.hL.setAttribute("x", xl - 3.5 - tight); ov.hL.setAttribute("y", OH / 2 - 10);
+    ov.hR.setAttribute("x", xr - 3.5 + tight); ov.hR.setAttribute("y", OH / 2 - 10);
+
+    syncBar();
+  }
+
+  function rankRows(i) {
+    const rows = S.map(s => ({s, v: s.values[i]})).filter(r => r.v != null).sort((p, q) => q.v - p.v);
+    rows.forEach((r, k) => { r.rank = k && r.v === rows[k - 1].v ? rows[k - 1].rank : k + 1; });
+    return rows;
+  }
+  function tipHTML(i) {
+    const d = D[i], extra = o.describe ? o.describe(i, ymd(d)) : "";
+    return `<h4>${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h4>${extra ? `<p>${esc(extra)}</p>` : ""}<ol>${rankRows(i).map(r =>
+      `<li class="${focusKey && focusKey !== r.s.key ? "dim" : ""}" style="--c:${r.s.color}"><span class="r">${r.rank}</span><i></i><span class="n">${esc(r.s.label)}</span><span class="v">${esc(o.format(r.v))}</span></li>`).join("")}</ol>`;
+  }
+
+  const fmtD = (d, yr) => `${MON[d.getMonth()]} ${d.getDate()}${yr ? ", " + d.getFullYear() : ""}`;
+  function rangeText() {
+    const [a, b] = tw ? tw.to : [v0, v1];
+    const da = D[clamp(Math.round(a), 0, N - 1)], db = D[clamp(Math.round(b), 0, N - 1)];
+    if (!da || !db) return "";
+    return da.getFullYear() === db.getFullYear() ? `${fmtD(da)} – ${fmtD(db, true)}` : `${fmtD(da, true)} – ${fmtD(db, true)}`;
+  }
+  let barKey = "";
+  function syncBar() {
+    const p = o.presets.find(p => p.key === preset), isMonth = !!(p && p.month);
+    const key = [preset, isMonth && mA ? mA.y + "-" + mA.m : "", rangeText()].join("|");
+    if (key === barKey) return;
+    barKey = key;
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === preset)));
+    monthBox.hidden = !isMonth;
+    spanEl.hidden = isMonth;
+    resetB.hidden = preset != null;
+    spanEl.textContent = rangeText();
+    if (isMonth && mA) {
+      mLabel.textContent = `${MON[mA.m]} ${mA.y}`;
+      const f = D[0], l = D[N - 1];
+      prevB.disabled = !f || new Date(mA.y, mA.m, 1) <= new Date(f.getFullYear(), f.getMonth(), 1);
+      nextB.disabled = !l || new Date(mA.y, mA.m + 1, 1) > l;
+    }
+  }
+  function scheduleSettle() {
+    clearTimeout(settleT);
+    settleT = setTimeout(() => {
+      const r = api.getRange();
+      sr.textContent = `Showing ${rangeText()}`;
+      if (o.onRange) o.onRange(r);
+    }, 500);
+  }
+
+  /* ---------- focus / highlight ---------- */
+  function setFocus(k) {
+    focusKey = k || null;
+    container.classList.toggle("sc-has-focus", !!focusKey);
+    S.forEach(s => {
+      const on = s.key === focusKey;
+      s._.g.classList.toggle("on", on); s._.eg.classList.toggle("on", on);
+      if (on) { Llines.appendChild(s._.g); Lends.appendChild(s._.eg); }
+    });
+    legend.querySelectorAll(".sc-key").forEach(b => { b.classList.toggle("on", b.dataset.k === focusKey); b.setAttribute("aria-pressed", String(b.dataset.k === pinned)); });
+    tipI = -1; req();
+  }
+
+  function hitKey(e) { const h = e.target && e.target.closest && e.target.closest(".sc-hit,.sc-end"); return h ? h.dataset.k : null; }
+  function togglePin(k) { pinned = pinned === k ? null : k; setFocus(pinned); if (o.onPin) o.onPin(pinned); }
+
+  /* ---------- hover / readout ---------- */
+  function hoverAt(cx, cy, kind) {
+    const r = svg.getBoundingClientRect(), px = cx - r.left;
+    if (kind === "mouse" && (px < G.L - 12 || px > G.L + G.pw + 12)) { if (hover && hover.kind === "mouse") { hover = null; req(); } return; }
+    const fi = v0 + ((px - G.L) / G.pw) * (v1 - v0);
+    const i = clamp(Math.round(fi), Math.max(0, Math.ceil(v0 - 1e-6)), Math.min(N - 1, Math.floor(v1 + 1e-6)));
+    hover = {i, kind, py: cy == null ? null : cy - r.top};
+    req();
+  }
+  const clearHover = () => { if (hover) { hover = null; req(); } };
+  function showHint() {
+    hint.textContent = `Hold ${isMac ? "⌘" : "Ctrl"} and scroll to zoom, or click the chart first`;
+    hint.classList.add("on");
+    clearTimeout(hintT); hintT = setTimeout(() => hint.classList.remove("on"), 1600);
+  }
+
+  /* ---------- events ---------- */
+  const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); offs.push(() => el.removeEventListener(ev, fn, opt)); };
+  const offs = [];
+
+  on(seg, "click", e => { const b = e.target.closest("button"); if (b) setRange(b.dataset.k); });
+  on(prevB, "click", () => stepMonth(-1));
+  on(nextB, "click", () => stepMonth(1));
+  on(resetB, "click", reset);
+  on(legend, "pointerover", e => { const b = e.target.closest(".sc-key"); if (b && e.pointerType === "mouse") setFocus(b.dataset.k); });
+  on(legend, "pointerleave", () => setFocus(pinned));
+  on(legend, "focusin", e => { const b = e.target.closest(".sc-key"); if (b) setFocus(b.dataset.k); });
+  on(legend, "focusout", () => setFocus(pinned));
+  on(legend, "click", e => { const b = e.target.closest(".sc-key"); if (!b) return; pinned = pinned === b.dataset.k ? null : b.dataset.k; setFocus(pinned); });
+  on(Lends, "pointerover", e => { const g = e.target.closest(".sc-end"); if (g && e.pointerType === "mouse") setFocus(g.dataset.k); });
+  on(Lends, "pointerout", e => { if (e.pointerType === "mouse") setFocus(pinned); });
+  on(Llines, "pointerover", e => { const h = e.target.closest(".sc-hit"); if (h && e.pointerType === "mouse" && !(gest && gest.mode === "pan")) setFocus(h.dataset.k); });
+  on(Llines, "pointerout", e => { if (e.pointerType === "mouse" && e.target.closest(".sc-hit")) setFocus(pinned); });
+
+  on(plot, "wheel", e => {
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+    const dx = e.deltaX * unit, dy = e.deltaY * unit;
+    const r = svg.getBoundingClientRect(), fx = clamp((e.clientX - r.left - G.L) / G.pw, 0, 1);
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); engaged = true; zoomAt(Math.exp(clamp(dy, -50, 50) * .012), fx); }
+    else if (Math.abs(dx) > Math.abs(dy) || e.shiftKey) { e.preventDefault(); const d = Math.abs(dx) > Math.abs(dy) ? dx : dy; panBy((d / G.pw) * (v1 - v0)); }
+    else if (engaged) { e.preventDefault(); zoomAt(Math.exp(clamp(dy, -120, 120) * .0025), fx); }
+    else showHint();
+    if (hover && hover.kind === "mouse") hoverAt(e.clientX, e.clientY, "mouse");
+  }, {passive: false});
+
+  on(plot, "pointerdown", e => {
+    if (e.pointerType === "mouse") {
+      if (e.button !== 0) return;
+      engaged = true;
+      gest = {mode: "pending", id: e.pointerId, sx: e.clientX, s0: v0, s1: v1, mouse: true, hit: hitKey(e)};
+      try { plot.setPointerCapture(e.pointerId); } catch (_) {}
+      return;
+    }
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (ptrs.size === 1) {
+      gest = {mode: "pending", id: e.pointerId, sx: e.clientX, sy: e.clientY, s0: v0, s1: v1, t0: performance.now(), hit: hitKey(e)};
+      clearTimeout(lpT);
+      lpT = setTimeout(() => {
+        if (gest && gest.mode === "pending") {
+          gest.mode = "scrub";
+          if (navigator.vibrate) try { navigator.vibrate(6); } catch (_) {}
+          hoverAt(gest.sx, null, "touch");
+        }
+      }, 280);
+    } else if (ptrs.size === 2) {
+      clearTimeout(lpT);
+      const [p, q] = [...ptrs.values()], r = svg.getBoundingClientRect();
+      const cx = (p.x + q.x) / 2 - r.left, fc = (cx - G.L) / G.pw;
+      gest = {mode: "pinch", d0: Math.max(20, Math.abs(p.x - q.x)), span0: v1 - v0, ic: v0 + fc * (v1 - v0)};
+      tw = null; clearHover();
+    }
+  });
+  on(plot, "pointermove", e => {
+    if (e.pointerType === "mouse") {
+      if (gest && gest.mouse && gest.id === e.pointerId) {
+        const dx = e.clientX - gest.sx;
+        if (gest.mode === "pending" && Math.abs(dx) > 3) { gest.mode = "pan"; gest.sx = e.clientX; gest.s0 = v0; gest.s1 = v1; plot.classList.add("sc-drag"); clearHover(); }
+        if (gest.mode === "pan") { const di = -((e.clientX - gest.sx) / G.pw) * (gest.s1 - gest.s0); custom(); setView(gest.s0 + di, gest.s1 + di); }
+        return;
+      }
+      hoverAt(e.clientX, e.clientY, "mouse");
+      return;
+    }
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (!gest) return;
+    if (gest.mode === "pinch") {
+      if (ptrs.size < 2) return;
+      const [p, q] = [...ptrs.values()], r = svg.getBoundingClientRect();
+      const d = Math.max(20, Math.abs(p.x - q.x)), fc = ((p.x + q.x) / 2 - r.left - G.L) / G.pw;
+      const ns = clamp(gest.span0 * gest.d0 / d, Math.min(o.minSpan, hi()), hi());
+      custom(); setView(gest.ic - fc * ns, gest.ic - fc * ns + ns);
+      return;
+    }
+    if (e.pointerId !== gest.id) return;
+    const dx = e.clientX - gest.sx, dy = e.clientY - gest.sy;
+    if (gest.mode === "pending" && Math.hypot(dx, dy) > 8) {
+      clearTimeout(lpT);
+      if (Math.abs(dx) > Math.abs(dy)) { gest.mode = "pan"; gest.sx = e.clientX; gest.s0 = v0; gest.s1 = v1; clearHover(); }
+      else gest.mode = "done";
+    }
+    if (gest.mode === "pan") { const di = -((e.clientX - gest.sx) / G.pw) * (gest.s1 - gest.s0); custom(); setView(gest.s0 + di, gest.s1 + di); }
+    else if (gest.mode === "scrub") hoverAt(e.clientX, null, "touch");
+  });
+  const up = e => {
+    if (e.pointerType === "mouse") {
+      if (gest && gest.mouse) { if (gest.mode === "pending" && e.type === "pointerup" && gest.hit) togglePin(gest.hit); plot.classList.remove("sc-drag"); gest = null; }
+      return;
+    }
+    ptrs.delete(e.pointerId);
+    clearTimeout(lpT);
+    if (gest) {
+      if (gest.mode === "pending" && e.type === "pointerup" && e.pointerId === gest.id) {
+        const now = performance.now();
+        if (lastTap && now - lastTap.t < 320 && Math.abs(e.clientX - lastTap.x) < 30) { lastTap = null; hover = null; reset(); }
+        else { lastTap = {t: now, x: e.clientX}; if (gest.hit) togglePin(gest.hit); hoverAt(e.clientX, null, "tap"); }
+      }
+      if (gest.mode === "scrub") clearHover();
+      if (!ptrs.size) gest = null; else if (gest.mode === "pinch") gest = {mode: "done"};
+    }
+  };
+  on(plot, "pointerup", up);
+  on(plot, "pointercancel", up);
+  on(plot, "pointerleave", e => { if (e.pointerType === "mouse") { engaged = false; if (!gest && hover && hover.kind === "mouse") clearHover(); } });
+  on(plot, "touchmove", e => { if (gest && (gest.mode === "pan" || gest.mode === "scrub" || gest.mode === "pinch")) e.preventDefault(); }, {passive: false});
+  on(plot, "contextmenu", e => { if (gest && gest.mode !== "done") e.preventDefault(); });
+  on(plot, "dblclick", e => { e.preventDefault(); hover = null; reset(); });
+  on(plot, "focus", () => { engaged = true; });
+  on(plot, "blur", () => { engaged = false; if (hover && hover.kind === "key") clearHover(); });
+  on(document, "pointerdown", e => { if (hover && hover.kind === "tap" && !container.contains(e.target)) clearHover(); });
+
+  on(plot, "keydown", e => {
+    const [a, b] = tw ? tw.to : [v0, v1], span = b - a;
+    const fx = hover ? clamp((hover.i - a) / span, 0, 1) : .5;
+    let handled = true;
+    switch (e.key) {
+      case "ArrowLeft": case "ArrowRight": {
+        const dir = e.key === "ArrowLeft" ? -1 : 1;
+        if (e.shiftKey) {
+          const i = clamp((hover ? hover.i : Math.round(dir < 0 ? b : a)) + dir, 0, N - 1);
+          hover = {i, kind: "key", py: null};
+          if (i < a) panBy(i - a); else if (i > b) panBy(i - b);
+          const rows = rankRows(i), d = D[i];
+          sr.textContent = `${DOW[d.getDay()]} ${fmtD(d, true)}. ` + rows.map(r => `${r.rank}. ${r.s.label} ${o.format(r.v)}`).join(", ");
+          req();
+        } else panBy(dir * span * .15, true);
+        break;
+      }
+      case "+": case "=": zoomAt(.75, fx); break;
+      case "-": case "_": zoomAt(1 / .75, fx); break;
+      case "Home": custom(); setView(0, span, true); break;
+      case "End": custom(); setView(hi() - span, hi(), true); break;
+      case "PageUp": case "PageDown": if (o.presets.find(p => p.key === preset && p.month)) stepMonth(e.key === "PageUp" ? -1 : 1); else handled = false; break;
+      case "Escape": if (hover) clearHover(); else reset(); break;
+      case "0": reset(); break;
+      default: handled = false;
+    }
+    if (handled) e.preventDefault();
+  });
+
+  // overview brush
+  let og = null;
+  const ovPos = e => e.clientX - ovSvg.getBoundingClientRect().left;
+  on(ovSvg, "pointerdown", e => {
+    if (e.button && e.button !== 0) return;
+    const x = ovPos(e), xl = ovx(v0), xr = ovx(v1), grab = e.pointerType === "mouse" ? 8 : 16;
+    let mode;
+    if (Math.abs(x - xl) <= grab && Math.abs(x - xl) <= Math.abs(x - xr)) mode = "l";
+    else if (Math.abs(x - xr) <= grab) mode = "r";
+    else if (x > xl && x < xr) mode = "move";
+    else {
+      const span = v1 - v0, c = ((x - G.L) / G.pw) * hi();
+      custom(); setView(c - span / 2, c + span / 2, true, 260);
+      mode = "move";
+    }
+    const t = tw ? tw.to : [v0, v1];
+    og = {mode, sx: x, s0: t[0], s1: t[1], id: e.pointerId};
+    try { ovSvg.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+  });
+  on(ovSvg, "pointermove", e => {
+    const x = ovPos(e);
+    if (!og) {
+      const xl = ovx(v0), xr = ovx(v1);
+      ovSvg.style.cursor = Math.abs(x - xl) <= 8 || Math.abs(x - xr) <= 8 ? "ew-resize" : x > xl && x < xr ? "grab" : "pointer";
+      return;
+    }
+    if (e.pointerId !== og.id) return;
+    const di = ((x - og.sx) / G.pw) * hi(), minS = Math.min(o.minSpan, hi());
+    custom();
+    if (og.mode === "move") setView(og.s0 + di, og.s1 + di);
+    else if (og.mode === "l") setView(clamp(og.s0 + di, 0, og.s1 - minS), og.s1);
+    else setView(og.s0, clamp(og.s1 + di, og.s0 + minS, hi()));
+  });
+  const ovUp = () => { og = null; };
+  on(ovSvg, "pointerup", ovUp);
+  on(ovSvg, "pointercancel", ovUp);
+  on(ovSvg, "dblclick", () => reset());
+
+  const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { measure(); tipI = -1; req(); }) : null;
+  if (ro) ro.observe(container);
+  if (mq && mq.addEventListener) on(mq, "change", () => req());
+
+  /* ---------- api ---------- */
+  const api = {
+    update(opts) {
+      const wasEnd = v1 >= hi() - .5, span = v1 - v0;
+      setData(opts);
+      measure();
+      if (preset) setRange(preset, {animate: false});
+      else if (wasEnd) setView(hi() - span, hi());
+      else setView(v0, v1);
+      req();
+    },
+    setRange,
+    getRange() {
+      const [a, b] = tw ? tw.to : [v0, v1];
+      return {from: ymd(D[clamp(Math.round(a), 0, N - 1)]), to: ymd(D[clamp(Math.round(b), 0, N - 1)]), preset, start: a, end: b};
+    },
+    highlight(k) { pinned = k || null; setFocus(pinned); },
+    pinned() { return pinned; },
+    destroy() {
+      cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(lpT); clearTimeout(hintT);
+      if (ro) ro.disconnect();
+      offs.forEach(f => f());
+      container.innerHTML = ""; container.classList.remove("sc", "sc-has-focus");
+    }
+  };
+
+  setData(options);
+  measure();
+  setRange(o.initial, {animate: false});
+  frame(performance.now());
+  return api;
+}
+
+root.createSeriesChart = createSeriesChart;
+root.createSeriesChart.compact = compact;
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+/* ---------- race analytics: pure data functions ----------
+   Paste inside the page's script block (before renderAll) or call from it.
+   No DOM, no globals, no Date-in-local-time arithmetic: all day maths is done on
+   "YYYY-MM-DD" strings through UTC, so DST and the viewer's time zone never shift a day.
+
+   Input is the same as renderAll: rows [{p,d,s,z,t}], names {id:"Display"} or null,
+   trips [{d:"YYYY-MM-DD",name}], start "YYYY-MM-DD" or "".
+   Rule kept from the page: a trip's own date belongs to the NEW period
+   (period = [previous trip, this trip) ), and the payer is the minimum over that span. */
+const RaceData = (() => {
+  const DAY = 864e5;
+  const toUTC = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const addDays = (s, n) => iso(toUTC(s) + n * DAY);
+  const daysBetween = (a, b) => Math.round((toUTC(b) - toUTC(a)) / DAY); // b - a
+  const range = (from, to) => { const out = []; for (let t = toUTC(from), e = toUTC(to); t <= e; t += DAY) out.push(iso(t)); return out; }; // inclusive
+  const monthKey = s => s.slice(0, 7);
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const monthLabel = key => MON[+key.slice(5, 7) - 1] + " " + key.slice(0, 4);
+  const lastOfMonth = key => addDays(addDays(key + "-01", 32).slice(0, 7) + "-01", -1);
+  const isoMonday = s => addDays(s, -((new Date(toUTC(s)).getUTCDay() + 6) % 7));
+
+  /* 1. model: one max value per person per day (same rule as the page) */
+  function buildModel(rowsIn, names, tripsIn, startIn) {
+    const nm = id => (names && names[id]) || String(id).replace(/^./, c => c.toUpperCase());
+    let rows = rowsIn.map(r => ({ ...r, p: nm(r.p), s: parseFloat(String(r.s).replace(/[,\s]/g, "")) }))
+      .filter(r => /^\d{4}-\d\d-\d\d$/.test(r.d) && !isNaN(r.s));
+    const START = /^\d{4}-\d\d-\d\d$/.test(startIn || "") ? startIn : "";
+    if (START && rows.some(r => r.d >= START)) rows = rows.filter(r => r.d >= START);
+    const people = [...new Set(rows.map(r => r.p))].sort();
+    const steps = {};
+    rows.forEach(r => { (steps[r.d] ??= {}); steps[r.d][r.p] = Math.max(steps[r.d][r.p] || 0, r.s); });
+    const dates = Object.keys(steps).sort();
+    const first = dates[0] || "", last = dates[dates.length - 1] || "";
+    const trips = (tripsIn || []).filter(t => /^\d{4}-\d\d-\d\d$/.test(t.d)).sort((a, b) => (a.d < b.d ? -1 : 1));
+    return { people, steps, first, last, trips, get: (d, p) => steps[d]?.[p] ?? 0 };
+  }
+
+  /* 2. periods: every trip period, every month, all time. These are the chart's range presets. */
+  function periods(m) {
+    const past = m.trips.filter(t => t.d <= m.last && t.d > m.first);
+    const out = [];
+    let from = m.first;
+    past.forEach((t, i) => {
+      const to = addDays(t.d, -1);
+      const tot = m.people.map(p => ({ p, t: sumIn(m, p, from, to) }));
+      const mn = Math.min(...tot.map(x => x.t));
+      out.push({ kind: "trip", key: "trip" + i, label: (i ? "To " : "Start to ") + t.name, from, to, endsAt: t,
+        final: true, payers: tot.filter(x => x.t === mn).map(x => x.p) });
+      from = t.d;
+    });
+    const lastTrip = past[past.length - 1];
+    out.push({ kind: "trip", key: "current", label: lastTrip ? "Since " + lastTrip.name : "Current", from, to: m.last,
+      final: false, next: m.trips.find(t => t.d > m.last) || null });
+    const months = [];
+    for (let k = monthKey(m.first); k <= monthKey(m.last); k = addDays(lastOfMonth(k), 1).slice(0, 7))
+      months.push({ kind: "month", key: k, label: monthLabel(k), from: k + "-01" < m.first ? m.first : k + "-01",
+        to: lastOfMonth(k) > m.last ? m.last : lastOfMonth(k), final: lastOfMonth(k) <= m.last });
+    return { trips: out, months, all: { kind: "all", key: "all", label: "All time", from: m.first, to: m.last, final: false } };
+  }
+
+  const sumIn = (m, p, from, to) => { let t = 0; for (const d in m.steps) if (d >= from && d <= to) t += m.steps[d][p] || 0; return t; };
+
+  /* 3. cumulative series over [from,to]. resets: "none" | "trip" | "month".
+     Returns {dates, cum:{p:[...]}, resetIdx:[indexes where a new segment starts]} */
+  function cumulative(m, from, to, resets = "none") {
+    const dates = range(from, to);
+    const cuts = new Set();
+    if (resets === "trip") m.trips.forEach(t => { const j = dates.indexOf(t.d); if (j > 0) cuts.add(j); });
+    if (resets === "month") dates.forEach((d, j) => { if (j > 0 && d.endsWith("-01")) cuts.add(j); });
+    const cum = {};
+    m.people.forEach(p => { let t = 0; cum[p] = dates.map((d, j) => { if (cuts.has(j)) t = 0; return (t += m.get(d, p)); }); });
+    return { dates, cum, resetIdx: [...cuts].sort((a, b) => a - b) };
+  }
+
+  /* 4. gap series from a cumulative result. ref: "leader" (<=0), "last" (>=0, cushion over last place), "mean" */
+  function gaps(c, ref = "last") {
+    const ps = Object.keys(c.cum), out = {};
+    ps.forEach(p => (out[p] = []));
+    c.dates.forEach((_, j) => {
+      const v = ps.map(p => c.cum[p][j]);
+      const base = ref === "leader" ? Math.max(...v) : ref === "last" ? Math.min(...v) : v.reduce((a, b) => a + b, 0) / v.length;
+      ps.forEach((p, i) => out[p].push(Math.round(v[i] - base)));
+    });
+    return out;
+  }
+
+  /* 5. rank per day from a cumulative result (1 = most steps; ties share the better rank) */
+  function ranks(c) {
+    const ps = Object.keys(c.cum), out = {};
+    ps.forEach(p => (out[p] = []));
+    c.dates.forEach((_, j) => ps.forEach(p => out[p].push(1 + ps.filter(q => c.cum[q][j] > c.cum[p][j]).length)));
+    return out;
+  }
+
+  /* 6. monthly totals and monthly rank (bump chart). Returns [{key,label,final,days,tot:{p},rank:{p},avg:{p}}] */
+  function monthly(m) {
+    return periods(m).months.map(mo => {
+      const tot = {}, avg = {}, rank = {}, days = daysBetween(mo.from, mo.to) + 1;
+      m.people.forEach(p => { tot[p] = sumIn(m, p, mo.from, mo.to); avg[p] = Math.round(tot[p] / days); });
+      m.people.forEach(p => (rank[p] = 1 + m.people.filter(q => tot[q] > tot[p]).length));
+      return { key: mo.key, label: mo.label, final: mo.final, days, tot, avg, rank };
+    });
+  }
+
+  /* 7. rolling N-day mean of daily steps (trailing window, partial windows at the start are null) */
+  function rolling(m, from, to, n = 7) {
+    const dates = range(addDays(from, -(n - 1)), to), out = {};
+    m.people.forEach(p => {
+      const v = dates.map(d => m.get(d, p)), r = [];
+      let s = 0;
+      v.forEach((x, i) => { s += x; if (i >= n) s -= v[i - n]; if (i >= n - 1) r.push(dates[i] < m.first || addDays(dates[i], -(n - 1)) < m.first ? null : Math.round(s / n)); });
+      out[p] = r;
+    });
+    return { dates: range(from, to), avg: out };
+  }
+
+  /* 8. hover/tap readout for one index of a cumulative result */
+  function readout(m, c, j) {
+    const d = c.dates[j], ps = Object.keys(c.cum);
+    const order = ps.map(p => ({ p, cum: c.cum[p][j], day: m.get(d, p) })).sort((a, b) => b.cum - a.cum);
+    const lastV = order[order.length - 1].cum;
+    return { date: d, rows: order.map((o, i) => ({ ...o, rank: i + 1, behindLeader: order[0].cum - o.cum, clearOfLast: o.cum - lastV })) };
+  }
+
+  /* 9. dinner maths for the open period: steps/day the last-placed person needs to pass the one above by the next trip */
+  function chase(m, c, nextTripDate) {
+    const j = c.dates.length - 1, r = readout(m, c, j).rows, last = r[r.length - 1], above = r[r.length - 2];
+    if (!above) return null;
+    const left = nextTripDate ? Math.max(1, daysBetween(m.last, nextTripDate) - 1) : null;
+    return { trailing: last.p, target: above.p, deficit: above.cum - last.cum, daysLeft: left, extraPerDay: left ? Math.ceil((above.cum - last.cum) / left) : null };
+  }
+
+  /* 10. all-time summary per person, over finished days only.
+     Pass `through` = the page's last final day (the day before the earliest pDay); default is the day before m.last. */
+  function summary(m, goal = 10000, through = addDays(m.last, -1)) {
+    const dates = range(m.first, through), P = periods(m), mon = monthly(m).filter(x => x.final);
+    const groupTot = m.people.reduce((a, p) => a + sumIn(m, p, m.first, through), 0);
+    const dayWins = {}; m.people.forEach(p => (dayWins[p] = 0));
+    dates.forEach(d => { const v = m.people.map(p => m.get(d, p)), mx = Math.max(...v); if (mx > 0) m.people.forEach((p, i) => { if (v[i] === mx) dayWins[p]++; }); });
+    return m.people.map(p => {
+      const v = dates.map(d => m.get(d, p)), tot = v.reduce((a, b) => a + b, 0);
+      let best = 0, bestD = "", streak = 0, longest = 0;
+      v.forEach((x, i) => { if (x > best) { best = x; bestD = dates[i]; } streak = x >= goal ? streak + 1 : 0; longest = Math.max(longest, streak); });
+      return { p, total: tot, avg: Math.round(tot / dates.length), share: +(tot / groupTot * 100).toFixed(1),
+        goalDays: v.filter(x => x >= goal).length, days: dates.length, best, bestD, longestGoalStreak: longest,
+        dayWins: dayWins[p], monthsWon: mon.filter(x => x.rank[p] === 1).length,
+        dinnersPaid: P.trips.filter(t => t.final && t.payers.includes(p)).length };
+    }).sort((a, b) => b.total - a.total);
+  }
+
+  return { buildModel, periods, cumulative, gaps, ranks, monthly, rolling, readout, chase, summary,
+    util: { addDays, range, daysBetween, monthKey, monthLabel, isoMonday } };
+})();
+if (typeof module !== "undefined") module.exports = RaceData;
+</script>
+<script>
+/* SLD step race: data for the extra "story" charts.
+   Pure functions, no DOM. Input is the page's own format:
+     rows  = [{p, d:'YYYY-MM-DD' (that person's local date), s:steps, z:IANA tz, t:ISO}]
+     trips = [{d:'YYYY-MM-DD', name}]
+   Every function takes opts.lastFinal = the last date that is final for everyone
+   (in index.html: the day before the earliest pDay). Days after it are ignored, so
+   provisional numbers never move a streak, a rank or a record.
+   Works in the page (window.SLDStats) and in node (module.exports). */
+(function (g) {
+"use strict";
+const GOAL = 10000;
+
+/* ---------- date helpers on 'YYYY-MM-DD' strings (UTC maths, no time-zone drift) ---------- */
+const toD = s => new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)));
+const toS = d => d.toISOString().slice(0, 10);
+const add = (s, n) => { const d = toD(s); d.setUTCDate(d.getUTCDate() + n); return toS(d); };
+const diff = (a, b) => Math.round((toD(b) - toD(a)) / 864e5);          // days from a to b
+const dow = s => (toD(s).getUTCDay() + 6) % 7;                          // 0 = Monday
+const mondayOf = s => add(s, -dow(s));
+const range = (a, b) => { const out = []; for (let s = a; s <= b; s = add(s, 1)) out.push(s); return out; };
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return a.length > 1 ? Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)) : 0; };
+
+/* ---------- index: steps[d][p], people, first/last date ---------- */
+function index(rows, opts = {}) {
+  const steps = {}, tz = {};
+  rows.forEach(r => {
+    const s = +String(r.s).replace(/[,\s]/g, "");
+    if (!/^\d{4}-\d\d-\d\d$/.test(r.d) || isNaN(s)) return;
+    (steps[r.d] ??= {})[r.p] = Math.max(steps[r.d][r.p] || 0, s);
+    if (r.z) ((tz[r.d] ??= {})[r.p] = r.z);
+  });
+  const dates = Object.keys(steps).sort();
+  const people = [...new Set(rows.map(r => r.p))].sort();
+  const lastFinal = opts.lastFinal || add(dates[dates.length - 1], -1);
+  const from = opts.from || dates[0];
+  const get = (d, p) => steps[d]?.[p] ?? 0;
+  const days = range(from, lastFinal);
+  return { steps, tz, people, first: dates[0], lastFinal, from, days, get };
+}
+const winnersOf = (ix, d) => { const v = ix.people.map(p => ix.get(d, p)); const m = Math.max(...v); return m > 0 ? ix.people.filter((p, i) => v[i] === m) : []; };
+
+/* 1. Dinner odds: projected trip-period totals at the next trip, with an 80% band and P(last) */
+function dinnerOdds(rows, trips, opts = {}) {
+  const ix = index(rows, opts);
+  const past = trips.filter(t => t.d <= ix.lastFinal).sort((a, b) => a.d < b.d ? -1 : 1);
+  const from = past.length ? past[past.length - 1].d : ix.first;
+  const future = trips.filter(t => t.d > ix.lastFinal).sort((a, b) => a.d < b.d ? -1 : 1);
+  // next trip: a real upcoming one, else assume the average gap between past trips
+  let next = opts.nextTrip || future[0]?.d, assumed = false;
+  if (!next) {
+    const gaps = past.slice(1).map((t, i) => diff(past[i].d, t.d));
+    next = add(from, Math.round(gaps.length ? mean(gaps) : 90)); assumed = true;
+  }
+  const W = opts.window || 14, left = Math.max(0, diff(ix.lastFinal, next) - 1);  // whole days still to walk before the trip day
+  const recent = range(add(ix.lastFinal, -W + 1), ix.lastFinal);
+  const z80 = 1.2816;
+  const people = ix.people.map(p => {
+    const current = range(from, ix.lastFinal).reduce((t, d) => t + ix.get(d, p), 0);
+    const v = recent.map(d => ix.get(d, p)), pace = mean(v), s = sd(v);
+    // daily noise over the days left, plus uncertainty in the pace itself
+    const spread = Math.sqrt(left * s * s + (left * s / Math.sqrt(W)) ** 2);
+    const projected = current + pace * left;
+    return { p, current: Math.round(current), pace: Math.round(pace), sdDaily: Math.round(s), projected: Math.round(projected),
+             lo: Math.round(projected - z80 * spread), hi: Math.round(projected + z80 * spread), spread };
+  });
+  // seeded Monte Carlo for P(pays)
+  let seed = opts.seed || 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { const u = Math.max(rnd(), 1e-12), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const N = opts.sims || 4000, lastCount = Object.fromEntries(ix.people.map(p => [p, 0]));
+  for (let i = 0; i < N; i++) {
+    let lo = Infinity, who = null;
+    people.forEach(o => { const x = o.projected + o.spread * gauss(); if (x < lo) { lo = x; who = o.p; } });
+    lastCount[who]++;
+  }
+  people.forEach(o => { o.pLast = +(lastCount[o.p] / N).toFixed(3); delete o.spread; });
+  const byProj = [...people].sort((a, b) => a.projected - b.projected);
+  const byNow = [...people].sort((a, b) => a.current - b.current);
+  // catch-up maths: what the current last place needs per day to pass the next person by trip day
+  const last = byNow[0], target = byNow[1];
+  const catchUp = left > 0 && target ? {
+    who: last.p, passes: target.p, by: next, daysLeft: left,
+    gapNow: target.current - last.current,
+    extraPerDay: Math.max(0, Math.ceil((target.projected - last.projected) / left) + 1)   // on top of their own 14-day pace
+  } : null;
+  if (catchUp) catchUp.needPerDay = last.pace + catchUp.extraPerDay;
+  // flip = last place today is on pace to escape; the caption should lead with that
+  return { from, next, assumed, daysLeft: left, window: W, people: byProj, currentPayer: last.p, projectedPayer: byProj[0].p, flip: last.p !== byProj[0].p, catchUp };
+}
+
+/* 2. Head-to-head: wins[a][b] = finished days a out-stepped b (ties count for nobody) */
+function headToHead(rows, opts = {}) {
+  const ix = index(rows, opts);
+  const wins = {}; ix.people.forEach(a => { wins[a] = {}; ix.people.forEach(b => wins[a][b] = 0); });
+  let n = 0;
+  ix.days.forEach(d => {
+    if (!ix.people.some(p => ix.get(d, p) > 0)) return; n++;
+    ix.people.forEach(a => ix.people.forEach(b => { if (a !== b && ix.get(d, a) > ix.get(d, b)) wins[a][b]++; }));
+  });
+  // most lopsided rivalry and closest one, for the caption
+  const pairs = [];
+  ix.people.forEach((a, i) => ix.people.slice(i + 1).forEach(b => pairs.push({ a, b, aw: wins[a][b], bw: wins[b][a], share: wins[a][b] / Math.max(1, wins[a][b] + wins[b][a]) })));
+  pairs.forEach(x => { if (x.share < .5) { [x.a, x.b, x.aw, x.bw] = [x.b, x.a, x.bw, x.aw]; x.share = 1 - x.share; } });
+  pairs.sort((x, y) => y.share - x.share);
+  return { people: ix.people, days: n, wins, mostLopsided: pairs[0], closest: pairs[pairs.length - 1] };
+}
+
+/* 3. Bump chart: rank by weekly total for each complete Mon-Sun week */
+function weeklyRanks(rows, opts = {}) {
+  const ix = index(rows, opts);
+  const weeks = [];
+  for (let m = mondayOf(ix.from) < ix.from ? add(mondayOf(ix.from), 7) : ix.from; add(m, 6) <= ix.lastFinal; m = add(m, 7)) {
+    const tot = ix.people.map(p => ({ p, t: range(m, add(m, 6)).reduce((s, d) => s + ix.get(d, p), 0) })).sort((a, b) => b.t - a.t);
+    const rank = {}; tot.forEach((o, i) => rank[o.p] = i && o.t === tot[i - 1].t ? rank[tot[i - 1].p] : i + 1);
+    weeks.push({ mon: m, rank, totals: Object.fromEntries(tot.map(o => [o.p, o.t])) });
+  }
+  // biggest one-week climb, for the caption
+  let climb = null;
+  weeks.forEach((w, i) => i && ix.people.forEach(p => { const c = weeks[i - 1].rank[p] - w.rank[p]; if (!climb || c > climb.places) climb = { p, places: c, week: w.mon, from: weeks[i - 1].rank[p], to: w.rank[p] }; }));
+  const weeksAtTop = Object.fromEntries(ix.people.map(p => [p, weeks.filter(w => w.rank[p] === 1).length]));
+  const weeksAtBottom = Object.fromEntries(ix.people.map(p => [p, weeks.filter(w => w.rank[p] === ix.people.length).length]));
+  return { people: ix.people, weeks, climb, weeksAtTop, weeksAtBottom };
+}
+
+/* 4. Calendar heatmap: one cell per day per person, fixed step bands so people compare */
+const BANDS = [0, 5000, 7500, 10000, 15000];            // level 0..4: <5k, 5-7.5k, 7.5-10k, 10-15k, 15k+
+function calendar(rows, trips, opts = {}) {
+  const ix = index(rows, opts);
+  const tripDays = new Set();
+  (trips || []).forEach(t => { for (let i = 0; i < (t.n || 3); i++) tripDays.add(add(t.d, i)); });
+  const out = {};
+  ix.people.forEach(p => {
+    out[p] = ix.days.map(d => { const s = ix.get(d, p); let lv = 0; BANDS.forEach((b, i) => { if (s >= b) lv = i; }); return { d, s, lv, dow: dow(d), trip: tripDays.has(d) }; });
+  });
+  const goalDays = Object.fromEntries(ix.people.map(p => [p, out[p].filter(c => c.s >= GOAL).length]));
+  return { bands: BANDS, firstMonday: mondayOf(ix.from), days: ix.days.length, people: ix.people, cells: out, goalDays };
+}
+
+/* 5. Streaks and records board */
+function streaksAndRecords(rows, opts = {}) {
+  const ix = index(rows, opts), P = ix.people;
+  const run = test => {
+    const o = {};
+    P.forEach(p => {
+      let cur = 0, best = { len: 0 }, start = null;
+      ix.days.forEach(d => {
+        if (test(d, p)) { if (!cur) start = d; cur++; if (cur > best.len) best = { len: cur, from: start, to: d }; }
+        else cur = 0;
+      });
+      o[p] = { current: cur, best };
+    });
+    return o;
+  };
+  const goal = run((d, p) => ix.get(d, p) >= GOAL);
+  const win = run((d, p) => winnersOf(ix, d).includes(p));
+  const loss = run((d, p) => { const v = P.map(q => ix.get(d, q)); return ix.get(d, p) === Math.min(...v) && Math.max(...v) > 0; });
+  const top = (arr, key) => arr.sort((a, b) => b[key] - a[key])[0];
+  const allDays = ix.days.flatMap(d => P.map(p => ({ p, d, s: ix.get(d, p) })));
+  const weekTot = [];
+  for (let m = mondayOf(ix.from); add(m, 6) <= ix.lastFinal; m = add(m, 7)) if (m >= ix.from) P.forEach(p => weekTot.push({ p, mon: m, s: range(m, add(m, 6)).reduce((t, d) => t + ix.get(d, p), 0) }));
+  const months = {};
+  ix.days.forEach(d => P.forEach(p => { const k = d.slice(0, 7) + "|" + p; months[k] = (months[k] || 0) + ix.get(d, p); }));
+  const monthTot = Object.entries(months).map(([k, s]) => ({ month: k.slice(0, 7), p: k.slice(8), s }));
+  const margins = ix.days.map(d => { const v = P.map(p => ({ p, s: ix.get(d, p) })).sort((a, b) => b.s - a.s); return { d, p: v[0].p, margin: v[0].s - v[1].s, s: v[0].s }; });
+  const best = arr => arr.reduce((a, b) => b.len > a.len ? b : a, { len: 0 });
+  const records = {
+    bestDay: top([...allDays], "s"),
+    bestWeek: top([...weekTot], "s"),
+    bestMonth: top([...monthTot], "s"),
+    biggestBlowout: top([...margins], "margin"),
+    lowestDay: [...allDays].filter(x => x.s > 0).sort((a, b) => a.s - b.s)[0],
+    longest10k: { ...best(P.map(p => ({ p, ...goal[p].best }))) },
+    longestWin: { ...best(P.map(p => ({ p, ...win[p].best }))) },
+    longestLoss: { ...best(P.map(p => ({ p, ...loss[p].best }))) }
+  };
+  // personal bests, for a "PB" badge on today's lanes
+  const pb = Object.fromEntries(P.map(p => [p, allDays.filter(x => x.p === p).reduce((a, b) => b.s > a.s ? b : a)]));
+  return { goal, win, loss, records, pb };
+}
+
+/* 6. Weekly rhythm: average steps by weekday per person, plus the group average */
+function dayOfWeek(rows, opts = {}) {
+  const ix = index(rows, opts);
+  const prof = {};
+  ix.people.forEach(p => { prof[p] = [0, 1, 2, 3, 4, 5, 6].map(w => Math.round(mean(ix.days.filter(d => dow(d) === w).map(d => ix.get(d, p))))); });
+  const group = [0, 1, 2, 3, 4, 5, 6].map(w => Math.round(mean(ix.people.map(p => prof[p][w]))));
+  const DN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const tags = Object.fromEntries(ix.people.map(p => {
+    const v = prof[p], wk = mean(v.slice(0, 5)), we = mean(v.slice(5));
+    const bestD = DN[v.indexOf(Math.max(...v))], worstD = DN[v.indexOf(Math.min(...v))];
+    return [p, { weekdayAvg: Math.round(wk), weekendAvg: Math.round(we), weekendLift: +(we / wk - 1).toFixed(3), best: bestD, worst: worstD }];
+  }));
+  return { people: ix.people, days: DN, profile: prof, group, tags };
+}
+
+/* Extras (computed but not picked as charts; used for captions and recap cards) */
+function tripRecaps(rows, trips, opts = {}) {
+  const ix = index(rows, opts), t = [...trips].filter(x => x.d <= ix.lastFinal).sort((a, b) => a.d < b.d ? -1 : 1);
+  return t.map((trip, i) => {
+    const from = i ? t[i - 1].d : ix.first, to = add(trip.d, -1), ds = range(from, to);
+    const tot = ix.people.map(p => ({ p, t: ds.reduce((s, d) => s + ix.get(d, p), 0) })).sort((a, b) => b.t - a.t);
+    const dayWins = Object.fromEntries(ix.people.map(p => [p, ds.filter(d => winnersOf(ix, d).includes(p)).length]));
+    return { trip: trip.name, d: trip.d, from, days: ds.length, winner: tot[0].p, payer: tot[tot.length - 1].p,
+             margin: tot[tot.length - 2].t - tot[tot.length - 1].t, totals: tot, dayWins };
+  });
+}
+function consistency(rows, opts = {}) {
+  const ix = index(rows, opts);
+  return Object.fromEntries(ix.people.map(p => { const v = ix.days.map(d => ix.get(d, p)); return [p, { avg: Math.round(mean(v)), cv: +(sd(v) / mean(v)).toFixed(3), goalRate: +(v.filter(x => x >= GOAL).length / v.length).toFixed(3) }]; }));
+}
+
+const api = { index, dinnerOdds, headToHead, weeklyRanks, calendar, streaksAndRecords, dayOfWeek, tripRecaps, consistency, util: { add, diff, dow, mondayOf, range } };
+if (typeof module !== "undefined" && module.exports) module.exports = api; else g.SLDStats = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+</head>
+<body>
+<header class="bar">
+ <div class="bar-in">
+  <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 18c3-1 4-5 7-5s3 3 6 3 3-4 5-5"/><circle cx="21" cy="11" r="1.6" fill="currentColor"/><path d="M3 21h18" opacity=".4"/></svg><span>SLD step race</span></div>
+  <nav class="seg nav" role="tablist" aria-label="Sections">
+   <button type="button" role="tab" data-t="race" aria-controls="v-race">Race</button>
+   <button type="button" role="tab" data-t="today" aria-controls="v-today">Today</button>
+   <button type="button" role="tab" data-t="stats" aria-controls="v-stats">Stats</button>
+   <button type="button" role="tab" data-t="trips" aria-controls="v-trips">Trips</button>
+  </nav>
+  <div class="seg scope" id="scope" role="group" aria-label="Count steps">
+   <button type="button" data-s="trip" aria-pressed="true">Since last trip</button>
+   <button type="button" data-s="all" aria-pressed="false">Overall</button>
+  </div>
+  <div class="seg theme mode" role="group" aria-label="Appearance">
+   <button type="button" data-m="auto">Auto</button><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="meta"><span class="live"><i></i><span id="asof">Waiting for the first sync</span></span><span class="chip" id="sample">Sample numbers</span>
+  <div class="seg theme-foot mode" role="group" aria-label="Appearance"><button type="button" data-m="auto">Auto</button><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button></div>
+ </div>
+
+ <section class="view" id="v-race" role="tabpanel" aria-label="Race" tabindex="-1">
+  <section class="hero" aria-labelledby="headline">
+   <div class="hero-grid">
+    <div>
+     <p class="kick" id="kicker">Since the last SLD trip</p>
+     <h1 id="headline">Today's step race</h1>
+     <p class="sub" id="heroSub"></p>
+     <div class="ladder" id="ladder"></div>
+    </div>
+    <div class="facts">
+     <div id="facts" class="facts-in" style="display:contents"></div>
+     <div class="hero-act"><button type="button" class="btn" data-go="log"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5V2.5M3 3h8l-1.6 2.5L11 8H3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Log a trip</button></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="panel season" id="seasonPanel" aria-labelledby="seasonH">
+   <div class="ph">
+    <div><h2 id="seasonH">The season</h2><p id="seasonSub">Running total since each trip.</p></div>
+    <div class="scale-row">
+     <div class="seg" id="measure" role="group" aria-label="Scale">
+      <button type="button" data-v="steps">Steps</button><button type="button" data-v="gap">Gap to last</button><button type="button" data-v="pace">Daily pace</button>
+     </div>
+     <div class="seg" id="yfit" role="group" aria-label="Vertical axis">
+      <button type="button" data-v="zero">From zero</button><button type="button" data-v="fit">Fit</button>
+     </div>
+    </div>
+   </div>
+   <div id="seasonChart" class="chart"></div>
+   <div class="keyline"><span><i></i>Final</span><span><i class="dash"></i>Today, provisional</span><span>Hover or tap a line to follow it, click to pin. Darker shading marks the days that person was in front. Drag the strip below the chart to zoom.</span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="standH">
+   <div class="ph"><div><h2 id="standH">Standings</h2><p id="standSub"></p></div></div>
+   <table class="tbl" id="standings"></table>
+   <p class="scalenote" id="standScale"></p>
+  </section>
+
+  <section class="panel wins" aria-labelledby="winsH" id="wins">
+   <div class="ph"><div><h2 id="winsH">Who won when</h2></div></div>
+   <div class="wkey" id="winsKey" role="group" aria-label="Show one person"></div>
+   <h3 class="wh" id="winsSub">Share of wins</h3>
+   <div class="share" id="winShare"></div>
+   <h3 class="wh">The year, day by day</h3>
+   <div class="tlbox" id="tlBox"><div class="calwrap" id="calWrap"><div class="wcal" id="winCal"></div></div><div class="tltip" id="tlTip" hidden></div></div>
+   <h3 class="wh">Day wins by month</h3>
+   <div class="months" id="winMonths"></div>
+  </section>
+ </section>
+
+ <section class="view" id="v-today" role="tabpanel" aria-label="Today" tabindex="-1">
+  <section class="panel" aria-labelledby="todayHead">
+   <div class="ph">
+    <div><h2 id="todayHead">Today's race</h2><p id="story"></p></div>
+    <div class="combined"><span class="n" id="midN">0</span>steps combined</div>
+   </div>
+   <div id="track"></div>
+   <p class="cap">Each lane runs to the dashed 10,000 line, with a tick every 2,500 steps. The page refreshes itself every 2 minutes.</p>
+  </section>
+  <section class="panel" aria-labelledby="weekLabel">
+   <div class="ph">
+    <div><h2 id="weekLabel">This week</h2><p>Daily steps, Monday to Sunday, on each person's own clock.</p></div>
+    <div class="stepper"><button type="button" id="wkPrev" aria-label="Earlier week"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="wkNext" aria-label="Later week"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   </div>
+   <div class="wgrid" id="wgrid"></div>
+   <div class="foot"><span>Won the day</span><span class="d">Leading, not final until it's past midnight for everyone</span></div>
+  </section>
+ </section>
+
+ <section class="view" id="v-stats" role="tabpanel" aria-label="Stats" tabindex="-1">
+  <section class="panel" id="statsEmpty" hidden><h2>Stats fill in after the first full day</h2><p class="cap" id="statsEmptyTxt"></p></section>
+  <div class="sgrid" id="sgrid">
+   <section class="panel wide" aria-labelledby="oddsH">
+    <div class="ph"><div><h2 id="oddsH">Dinner odds</h2><p>Who is last on trip day if everyone keeps their recent pace.</p></div></div>
+    <div class="odds" id="odds"></div>
+    <p class="cap" id="oddsCap"></p>
+   </section>
+   <section class="panel wide" aria-labelledby="mbH">
+    <div class="ph"><div><h2 id="mbH">Month by month</h2><p id="mbumpCap"></p></div></div>
+    <div class="mbump scroll" id="mbump" data-label="Monthly rank for each person"></div>
+   </section>
+   <section class="panel wide" aria-labelledby="calH">
+    <div class="ph"><div><h2 id="calH">Every day, <span class="scopeTxt">all season</span></h2><p id="calCap"></p></div><div class="seg" id="calPick" role="group" aria-label="Person"></div></div>
+    <div class="cal scroll cal-wrap" id="cal"></div>
+    <div class="cal-key" id="calKey"></div>
+   </section>
+   <section class="panel" aria-labelledby="h2hH">
+    <div class="ph"><div><h2 id="h2hH">Head to head</h2><p id="h2hCap"></p></div></div>
+    <div class="h2h" id="h2h"></div>
+   </section>
+   <section class="panel" aria-labelledby="recH">
+    <div class="ph"><div><h2 id="recH">Hall of fame</h2><p>Records <span class="scopeTxt">all season</span>, finished days only.</p></div></div>
+    <dl class="rec" id="records"></dl>
+   </section>
+   <section class="panel" aria-labelledby="bumpH">
+    <div class="ph"><div><h2 id="bumpH">Week by week</h2><p id="bumpCap"></p></div></div>
+    <div class="bump scroll" id="bump" data-label="Weekly rank for each person"></div>
+   </section>
+   <section class="panel" aria-labelledby="rhH">
+    <div class="ph"><div><h2 id="rhH">Weekly rhythm</h2><p>Average steps by weekday <span class="scopeTxt">all season</span>. The dotted line is the group.</p></div></div>
+    <div class="rhythm" id="rhythm"></div>
+   </section>
+   <section class="panel wide" aria-labelledby="sumH">
+    <div class="ph"><div><h2 id="sumH">The whole season</h2><p id="sumCap"></p></div></div>
+    <div class="scroll" id="summary"></div>
+   </section>
+  </div>
+ </section>
+
+ <section class="view" id="v-trips" role="tabpanel" aria-label="Trips" tabindex="-1">
+  <div class="tgrid">
+   <section class="panel" aria-labelledby="tripH">
+    <div class="ph"><div><h2 id="tripH">SLD trips</h2><p id="tripSub"></p></div></div>
+    <ol class="tl" id="tripList"></ol>
+   </section>
+   <section class="panel" id="logPanel" aria-labelledby="logH">
+    <div class="ph"><div><h2 id="logH">Log a trip</h2><p>Log it when SLD meets up. It closes the race: whoever is last pays for the first dinner, and everyone starts again from zero.</p></div></div>
+    <form id="logForm" class="logf" novalidate>
+     <label for="tName">Trip name</label><input id="tName" maxlength="40" placeholder="Where is SLD going?" autocomplete="off">
+     <label for="tDate">First day of the trip</label><input id="tDate" type="date">
+     <label for="tPin">Group PIN</label><input id="tPin" type="password" inputmode="numeric" autocomplete="off">
+     <p class="note" id="pinNote"></p>
+     <div class="row"><button type="submit" class="btn primary">Review</button></div>
+    </form>
+    <div id="logConfirm" hidden>
+     <div class="confirm" role="status"><h3 id="cTitle"></h3><p id="cBody"></p></div>
+     <div class="logf"><div class="row"><button type="button" id="cGo" class="btn primary">Confirm and restart the count</button><button type="button" id="cBack" class="btn quiet">Edit</button></div></div>
+    </div>
+    <p class="msg" id="tMsg" role="status"></p>
+   </section>
+  </div>
+  <section class="panel" aria-labelledby="rulesH">
+   <div class="ph"><div><h2 id="rulesH">How it works</h2></div></div>
+   <div class="rules">
+    <div><b>Win the day</b><p>Most steps from midnight to midnight wherever you are. A day is decided once it's past midnight for everyone.</p></div>
+    <div><b>Dinner</b><p>Each SLD trip resets the count. Whoever has the fewest total steps when the next trip starts pays for the first group dinner.</p></div>
+    <div><b>Win the week</b><p>Most total steps Monday through Sunday, each on your own clock. Ties share the win.</p></div>
+    <div><b>Travel</b><p>Your day follows your phone's clock, so it moves with you. A flight east makes that day a few hours shorter, west a few longer, and a round trip evens out.</p></div>
+    <div><b>Where steps come from</b><p>Your strap syncs to Apple Health through the Zepp app. A Shortcut on your iPhone sends today's total to one shared sheet.</p></div>
+    <div><b>Send before midnight</b><p>Your total updates when you open your phone. Steps after your last update of the day don't count.</p></div>
+   </div>
+  </section>
+ </section>
+</main>
+
+<script type="text/plain" id="app">
+{
+/* ---------- theme ---------- */
+const root=document.documentElement;
+const press=m=>document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+const setMode=m=>{
+ if(m==="auto")root.removeAttribute("data-theme");else root.setAttribute("data-theme",m);
+ press(m);try{localStorage.setItem("stepMode",m)}catch(e){}
+};
+let saved="auto";try{saved=localStorage.getItem("stepMode")||"auto"}catch(e){}
+if(saved==="auto")press("auto");else setMode(saved);
+document.querySelectorAll(".mode").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)}));
+
+/* ---------- data ----------
+   Rows: {p:person, d:"yyyy-mm-dd" (sender's local date), s:cumulative steps that day, t:time sent, z:time zone}.
+   Live (Apps Script): window.LIVE = {rows:[...], names:{id:"Display"}, trips:[...], start} injected by doGet,
+   refreshed every 2 minutes through google.script.run.getBoard().
+   Without LIVE the page shows generated sample rows. */
+const SAMPLE=["Chad","Luke","Gabe","Stephen","David"];
+const GOAL=10000;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const toD=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const addS=(s,n)=>ymd(addD(toD(s),n));
+const diffS=(a,b)=>Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5);
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const fmt=n=>Math.round(Number(n)).toLocaleString("en-US");
+const k=n=>{const a=Math.abs(n);return a>=1e6?(n/1e6).toFixed(a>=1e7?1:2).replace(/\.?0+$/,"")+"M":a>=1000?(n/1000).toFixed(a>=10000?0:1).replace(/\.0$/,"")+"k":String(Math.round(n))};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm=t=>{const d=/^\d\d:\d\d$/.test(t)?new Date("2000-01-01T"+t):new Date(t);return isNaN(d)?String(t):d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})};
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const short=d=>MON[d.getMonth()]+" "+d.getDate();
+const shortS=s=>short(toD(s));
+const and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const CHEV=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const $=id=>document.getElementById(id);
+const store=(key,v)=>{try{localStorage.setItem(key,v)}catch(e){}};
+const load=(key,d,ok)=>{try{const v=localStorage.getItem(key);return v&&(!ok||ok.includes(v))?v:d}catch(e){return d}};
+
+const HOME={Chad:"America/New_York",Luke:"America/Chicago",Gabe:"Europe/London",Stephen:"America/Los_Angeles",David:"America/New_York"};
+const localYMD=(tz,at)=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(at)}catch(e){return ymd(at)}};
+const localHour=(tz,at)=>{try{const h=+new Intl.DateTimeFormat("en-US",{timeZone:tz,hour:"numeric",hourCycle:"h23"}).format(at);return h+at.getMinutes()/60}catch(e){return at.getHours()}};
+/* sample season: Jan 1 of the year ~300 days back, three SLD trips, a different person paying each time */
+const SAMPLE_Y=(()=>{const t=new Date();t.setDate(t.getDate()-300);return t.getFullYear()})();
+const SAMPLE_TRIPS=[{d:SAMPLE_Y+"-03-13",name:"Austin",n:3},{d:SAMPLE_Y+"-07-17",name:"Lisbon",n:4},{d:SAMPLE_Y+"-10-23",name:"Nashville",n:3}];
+// who fades late in each stretch (index into SAMPLE): Luke, David, Chad, then Stephen now
+const SAMPLE_LAG=[1,4,0,3];
+/* Each person has a weekly rhythm, slow hot and cold spells (AR(1) form) and daily noise. Means are equal,
+   so the running totals cross back and forth; the eventual payer fades only in the back half of a stretch.
+   Seed 14745 was picked by counting rank swaps: the lead and last place change hands many times. */
+const RHYTHM=[ // Mon..Sun
+ [1.08,1.06,1.06,1.04,1.02,0.86,0.84], // Chad: weekday commuter
+ [0.94,0.92,0.94,0.96,1.02,1.32,1.12], // Luke: weekend warrior
+ [1.02,1.00,1.00,1.00,1.02,1.00,0.98], // Gabe: steady London walker
+ [0.95,0.94,0.92,0.95,0.98,1.12,1.36], // Stephen: Sunday hikes
+ [0.98,1.08,1.10,1.08,1.00,0.90,0.88]  // David: mid-week grinder
+];
+const SPREAD=[0.34,0.36,0.22,0.38,0.32];
+function sampleRows(){
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const start=new Date(SAMPLE_Y,0,1);
+ let seed=14745;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const form=SAMPLE.map(()=>1),rows=[],bounds=[SAMPLE_Y+"-01-01",...SAMPLE_TRIPS.map(t=>t.d)];
+ for(let d=new Date(start);d<=addD(today,1);d=addD(d,1)){
+  const ds=ymd(d),per=SAMPLE_TRIPS.filter(t=>t.d<=ds).length;
+  const nx=SAMPLE_TRIPS[per],pFrom=toD(bounds[per]),pLen=nx?(toD(nx.d)-pFrom)/864e5:120,pos=(d-pFrom)/864e5/pLen;
+  const onTrip=SAMPLE_TRIPS.some(t=>ds>=t.d&&ds<ymd(addD(toD(t.d),t.n)));
+  const season=1+0.1*Math.sin((d.getMonth()-3)/12*2*Math.PI),wd=(d.getDay()+6)%7;
+  SAMPLE.forEach((p,i)=>{
+   form[i]=1+0.95*(form[i]-1)+0.05*(rnd()-0.5);
+   const tz=onTrip?"America/Chicago":HOME[p],loc=localYMD(tz,now);
+   if(ds>loc)return;
+   const lag=SAMPLE_LAG[per]===i?(nx?1-0.16*Math.max(0,(pos-0.45)/0.55):0.97):1;
+   let s=10500*season*form[i]*(onTrip?1:RHYTHM[i][wd])*(1-SPREAD[i]+rnd()*2*SPREAD[i])*lag*(onTrip?1.45:1);
+   if(rnd()<0.03)s*=0.4; // the odd sick or travel day
+   if(ds===loc)s*=Math.min(1,Math.max(.05,(localHour(tz,now)-6)/16))*(0.8+rnd()*0.4);
+   rows.push({p,d:ds,s:Math.round(s),z:tz,t:ds===loc?new Date(now-[6,41,12,150,23][i]*6e4).toISOString():ds+"T23:50:00"});
+  });
+ }
+ return rows;
+}
+
+/* ---------- people colours: assigned by name, so a new player never shifts anyone else ---------- */
+const KNOWN=["chad","david","gabe","luke","stephen"];
+let EXTRA=[];
+const col=p=>{const n=String(p).toLowerCase();if(KNOWN.includes(n))return `var(--p-${n})`;let i=EXTRA.indexOf(p);if(i<0){EXTRA.push(p);i=EXTRA.length-1}return `var(--p-x${i%5+1})`};
+const tcol=p=>{const n=String(p).toLowerCase();return KNOWN.includes(n)?`var(--t-${n})`:col(p)};
+
+/* ---------- UI state ---------- */
+const UI={
+ scope:load("stepScope","trip",["trip","all"]),
+ measure:load("stepMeasure2","gap",["steps","gap","pace"]),
+ yfit:load("stepY","zero",["zero","fit"]),
+ sort:"d",week:0,calP:null,tab:"race"
+};
+let C=null,ARGS=null,chart=null,chartMode=null,drawn=false,statsDirty=true,DEMO_TRIPS=[];
+const ROs=new Map();
+const observe=(el,fn)=>{if(ROs.has(el))ROs.get(el).disconnect();if(typeof ResizeObserver==="undefined"){fn();return}let w=-1;const ro=new ResizeObserver(()=>{if(el.clientWidth!==w){w=el.clientWidth;if(w>0)fn()}});ro.observe(el);ROs.set(el,ro)};
+
+function renderAll(rows,names,tripsIn,startIn){
+ARGS=[rows,names,tripsIn,startIn];
+const nm=id=>names&&names[id]||String(id).replace(/^./,c=>c.toUpperCase());
+const okTz=z=>{if(!z)return"";try{new Intl.DateTimeFormat("en",{timeZone:z});return z}catch(e){return""}};
+rows=rows.map(r=>({...r,z:okTz(r.z),p:nm(r.p),s:parseFloat(String(r.s).replace(/[,\s]/g,""))})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.d)&&!isNaN(r.s));
+/* starting line: before it, everything is a warm-up; from it, earlier days don't count */
+const START=/^\d{4}-\d\d-\d\d$/.test(startIn||"")?startIn:"";
+const warm=START&&!rows.some(r=>r.d>=START);
+if(START&&!warm)rows=rows.filter(r=>r.d>=START);
+const PEOPLE=[...new Set(rows.map(r=>r.p))].sort();
+if(!PEOPLE.length){
+ $("headline").textContent="Nobody has synced yet";
+ $("kicker").textContent="Waiting for the first phone";
+ $("heroSub").textContent="The race starts as soon as someone's step count arrives. It usually takes a minute after you open the Shortcut.";
+ return;
+}
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const first=rows.map(r=>r.d).sort()[0];
+const start=toD(first);
+const steps={};
+rows.forEach(r=>{(steps[r.d]??={});steps[r.d][r.p]=Math.max(steps[r.d][r.p]||0,r.s)});
+const get=(d,p)=>steps[ymd(d)]?.[p]??null;
+const getS=(s,p)=>steps[s]?.[p]??0;
+const winners=d=>{const v=PEOPLE.map(p=>get(d,p)??0);const m=Math.max(...v);return m>0?PEOPLE.filter((p,i)=>v[i]===m):[]};
+/* each person's day follows the time zone their phone last reported */
+const tzOf={};[...rows].sort((a,b)=>(a.d+a.t)<(b.d+b.t)?-1:1).forEach(r=>{if(r.z)tzOf[r.p]=r.z});
+const pDay={};PEOPLE.forEach(p=>pDay[p]=tzOf[p]?localYMD(tzOf[p],now):ymd(today));
+const lastDay=PEOPLE.map(p=>pDay[p]).sort().pop();
+const firstOpen=PEOPLE.map(p=>pDay[p]).sort()[0];        // the earliest day that is not final for everyone
+const lastFinal=addS(firstOpen,-1);
+const lastT={};rows.forEach(r=>{const t=Date.parse(r.t);if(!isNaN(t)&&(!lastT[r.p]||t>lastT[r.p]))lastT[r.p]=t});
+const ago=p=>{if(!lastT[p])return "no sync yet";const m=Math.max(0,Math.round((now-lastT[p])/6e4));return m<1?"updated just now":m<60?`updated ${m} min ago`:m<1440?`updated ${Math.round(m/60)} h ago`:`updated ${Math.round(m/1440)} d ago`};
+const final=d=>PEOPLE.every(p=>pDay[p]>ymd(d));
+const viewerTz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const where=p=>{const z=tzOf[p];if(!z||z===viewerTz)return "";let t="";try{t=now.toLocaleTimeString("en-US",{timeZone:z,hour:"numeric",minute:"2-digit"})}catch(e){return ""}return `${t} in ${z.split("/").pop().replace(/_/g," ")}`};
+const weekTot=(mon,p)=>{let t=0;for(let i=0;i<7;i++){const d=addD(mon,i);if(ymd(d)<=lastDay)t+=get(d,p)||0}return t};
+const raceDay=firstOpen?toD(firstOpen):today;   // the race's "today": the earliest day still open for anyone
+const thisMon=monday(raceDay);
+/* trips: each trip resets the dinner count. A trip's own date opens the new stretch. */
+const trips=(tripsIn||[]).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t.d)).sort((a,b)=>a.d<b.d?-1:1);
+const ds0=ymd(start);
+const startD=START?toD(START):null;
+const totIn=(p,from,to)=>{let t=0;for(const d in steps)if(d>=from&&(!to||d<to))t+=steps[d][p]||0;return t};
+const pastTrips=trips.filter(t=>t.d<=(firstOpen||lastDay));
+const curFrom=pastTrips.length?pastTrips[pastTrips.length-1].d:ds0;
+const hist=pastTrips.map((t,i)=>{const from=i?pastTrips[i-1].d:ds0;const tt=PEOPLE.map(p=>({p,t:totIn(p,from,t.d)})).sort((a,b)=>b.t-a.t);const m=tt[tt.length-1].t;const payers=tt.filter(x=>x.t===m).map(x=>x.p);const above=tt.filter(x=>x.t>m);return{t,from,to:t.d,tt,payers,m,margin:above.length?above[above.length-1].t-m:0,next:above.length?above[above.length-1].p:"",days:diffS(from,t.d)}});
+const upcoming=trips.filter(t=>t.d>lastDay);
+const final2=s=>s<=lastFinal;
+C={rows,PEOPLE,steps,get,getS,winners,tzOf,pDay,lastDay,firstOpen,lastFinal,lastT,ago,final,final2,where,weekTot,thisMon,trips,pastTrips,curFrom,ds0,start,startD,START,warm,totIn,hist,upcoming,now,today};
+/* the story numbers come from the shared analytics helpers */
+try{C.model=RaceData.buildModel(rows,null,trips,"")}catch(e){C.model=null}
+
+renderMeta();
+renderHero();
+renderSeason();
+renderStandings();renderWins();
+renderToday();
+renderWeek();
+renderTrips();
+statsDirty=true;if(UI.tab==="stats")renderStats();
+}
+
+/* ---------- helpers on the current context ---------- */
+const scopeFrom=()=>UI.scope==="all"?C.ds0:C.curFrom;
+const lastTripName=()=>C.pastTrips.length?C.pastTrips[C.pastTrips.length-1].name:"";
+function standing(from){
+ const v=C.PEOPLE.map(p=>({p,t:C.totIn(p,from)})).sort((a,b)=>b.t-a.t);
+ const mn=v[v.length-1].t;
+ return{v,mn,payers:v.filter(x=>x.t===mn).map(x=>x.p),above:v.filter(x=>x.t>mn)};
+}
+/* lead and last-place changes in the running total over finished days */
+function swaps(from){
+ const cum={};C.PEOPLE.forEach(p=>cum[p]=0);let lead=null,last=null,lc=0,xc=0,n=0;const lastRun={};
+ for(let s=from;s<=C.lastFinal;s=addS(s,1)){
+  C.PEOPLE.forEach(p=>cum[p]+=C.getS(s,p));n++;
+  const o=[...C.PEOPLE].sort((a,b)=>cum[b]-cum[a]);
+  if(n>3){if(lead&&o[0]!==lead)lc++;if(last&&o[o.length-1]!==last)xc++}
+  lead=o[0];last=o[o.length-1];lastRun[last]=(lastRun[last]||0)+1;
+ }
+ return{lead:lc,last:xc,days:n,lastDays:lastRun};
+}
+
+function renderMeta(){
+ const ts=C.rows.map(r=>r.t).filter(t=>/T/.test(t)).map(t=>+new Date(t)).filter(x=>!isNaN(x));const last=ts.length?new Date(Math.max(...ts)).toISOString():"";
+ $("asof").textContent=last?`${DAYS[(C.today.getDay()+6)%7]}, ${short(C.today)}. Last sync ${hm(last)} your time`:`${DAYS[(C.today.getDay()+6)%7]}, ${short(C.today)}. No syncs yet today`;
+}
+
+/* ---------- hero: the dinner race ---------- */
+function renderHero(){
+ const all=UI.scope==="all",from=scopeFrom(),st=standing(from),v=st.v,P=C.PEOPLE;
+ const ltn=lastTripName(),dayN=diffS(C.curFrom,C.lastDay)+1;
+ const kick=$("kicker"),h=$("headline"),sub=$("heroSub");
+ if(C.warm)kick.textContent=`Warm-up. The count starts ${DAYS[(C.startD.getDay()+6)%7]} ${short(C.startD)}`;
+ else if(all)kick.innerHTML=`All time, since <b>${shortS(C.ds0)}</b>`;
+ else kick.innerHTML=ltn?`Day ${dayN} since the <b>${esc(ltn)}</b> trip`:C.START?`Day ${dayN} since the starting line`:`Day ${dayN}, before the first SLD trip`;
+ const cur=standing(C.curFrom);
+ if(v.length<2){h.textContent="Waiting for the rest of SLD";sub.textContent="The race needs at least two people."}
+ else if(all){
+  const lead=v[0],nx=st.above[st.above.length-1];
+  h.textContent=`${lead.p} leads all time`;
+  sub.innerHTML=`<b>${esc(and(st.payers))}</b> ${st.payers.length>1?"are":"is"} last overall${nx?`, <b class="num">${fmt(nx.t-st.mn)}</b> behind ${esc(nx.p)}`:""}. Dinner only counts steps since the last trip, and there ${esc(and(cur.payers))} ${cur.payers.length>1?"are":"is"} last.`;
+ }else{
+  h.textContent=st.payers.length===v.length?"Everyone is level":`${and(st.payers)} ${st.payers.length>1?"are":"is"} buying dinner`;
+  const nx=st.above[st.above.length-1];
+  sub.innerHTML=nx?`${esc(and(st.payers))} ${st.payers.length>1?"are":"is"} <b class="num">${fmt(nx.t-st.mn)}</b> steps behind ${esc(nx.p)}. Last place when the next trip starts pays for the first dinner.`:"Everyone is level so far. Last place when the next trip starts pays for the first dinner.";
+ }
+ /* gap ladder: steps clear of last place */
+ const mx=Math.max(1,v[0].t-st.mn),stp=[1e3,2500,5e3,1e4,25e3,5e4,1e5,25e4,5e5,1e6].find(s=>mx/s<=2)||2e6,top=stp*2;
+ const lad=$("ladder");
+ lad.innerHTML=v.map(o=>{const g=o.t-st.mn,pc=g/top*100,L=g===0;
+  return `<span class="nm" style="color:${tcol(o.p)}">${esc(o.p)}${L&&!all?'<span class="pays">pays</span>':""}</span><span class="tr" style="--c:${col(o.p)};--w:${pc.toFixed(2)}%" title="${esc(o.p)}: ${fmt(o.t)} steps">${L?'<span class="dl"></span>':""}<span class="t"></span><span class="d"></span></span><span class="gap num">${g?"+"+k(g):"0"}</span>`}).join("")
+  +`<span></span><div class="lscale"><span>${all?"Last place":"Dinner line"}</span><span>+${k(top/2)}</span><span>+${k(top)}</span></div>`;
+ if(!drawn){lad.classList.add("pre");requestAnimationFrame(()=>requestAnimationFrame(()=>lad.classList.remove("pre")))}
+ /* three facts */
+ const F=[];
+ if(all){
+  const tot=P.reduce((a,p)=>a+C.totIn(p,C.ds0),0),sw=swaps(C.ds0);
+  F.push([k(tot),"",`Steps together since ${shortS(C.ds0)}`]);
+  F.push([String(sw.lead),"",`Times the all-time lead has changed hands`]);
+  F.push([String(C.hist.length),C.hist.length===1?"dinner":"dinners",C.hist.length?`Settled so far. ${and(C.hist.map(x=>and(x.payers)))} paid`:"No trips logged yet"]);
+ }else{
+  let odds=null;try{odds=SLDStats.dinnerOdds(C.rows,C.trips,{lastFinal:C.lastFinal})}catch(e){}
+  const sw=swaps(C.curFrom);
+  if(odds&&odds.catchUp&&v.length>1){
+   const cu=odds.catchUp,by=shortS(odds.next);
+   const me0=odds.people.find(x=>x.p===cu.who);
+   if(cu.extraPerDay>0)F.push([fmt(cu.extraPerDay),"/day",`More than ${esc(cu.who)}'s pace, needed to pass ${esc(cu.passes)} by ${odds.assumed?"an assumed ":""}${by}`]);
+   else F.push([fmt(me0?me0.pace:0),"/day",`${esc(cu.who)}'s 14-day pace. Enough to pass ${esc(cu.passes)} by ${odds.assumed?"an assumed ":""}${by} if it holds`]);
+   const me=odds.people.find(x=>x.p===odds.currentPayer);
+   F.push([Math.round((me?.pLast||0)*100)+"%","",`Chance ${esc(odds.currentPayer)} still pays at everyone's 14-day pace`]);
+  }else if(v.length>1){
+   F.push([fmt(v[0].t-v[1].t),"",`Margin at the top, ${esc(v[0].p)} over ${esc(v[1].p)}`]);
+  }
+  F.push([String(sw.lead),sw.lead===1?"time":"times",ltn?`The lead has changed hands since ${esc(ltn)}`:"The lead has changed hands so far"]);
+  if(F.length<3)F.push([String(sw.last),"",`Changes at the bottom`]);
+ }
+ if(v.length<2)F.length=0;
+ $("facts").innerHTML=F.slice(0,3).map(f=>`<div class="fact"><div class="v">${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:""}</div><p>${f[2]}</p></div>`).join("");
+}
+
+/* ---------- the season chart: one zoomable timeline ---------- */
+const baseMode=()=>UI.scope==="all"?"none":"trip";
+function seasonOpts(mode){
+ chartMode=mode;
+ const P=C.PEOPLE,dates=[];for(let s=C.ds0;s<=C.lastDay;s=addS(s,1))dates.push(s);
+ const resets=new Set();
+ if(mode==="trip")C.pastTrips.forEach(t=>resets.add(t.d));
+ if(mode==="month")dates.forEach((s,j)=>{if(j&&s.endsWith("-01"))resets.add(s)});
+ const cum={},carry={};
+ P.forEach(p=>{let t=0;cum[p]=[];carry[p]=[];dates.forEach(s=>{if(resets.has(s))t=0;if(s<=C.pDay[p])t+=C.getS(s,p);carry[p].push(t);cum[p].push(s<=C.pDay[p]?t:null)})});
+ const vals={},M=UI.measure;
+ if(M==="steps")P.forEach(p=>vals[p]=cum[p]);
+ else if(M==="gap"){P.forEach(p=>vals[p]=[]);dates.forEach((s,j)=>{const base=Math.min(...P.map(p=>carry[p][j]));P.forEach(p=>vals[p].push(cum[p][j]==null?null:cum[p][j]-base))})}
+ else P.forEach(p=>{vals[p]=dates.map((s,j)=>{if(s>C.lastFinal||j<6)return null;let t=0;for(let i=j-6;i<=j;i++)t+=C.getS(dates[i],p);return Math.round(t/7)})});
+ const payers=standing(C.curFrom).payers;
+ const periodOf=s=>{let f=C.ds0,n="";C.pastTrips.forEach(t=>{if(t.d<=s){f=t.d;n=t.name}});return{f,n}};
+ const sub={steps:{trip:"Running total since each trip. Every line restarts at zero when SLD meets up.",none:"Lifetime running total since day one, with no resets.",month:"Running total within each month, restarting on the 1st."},
+  gap:{trip:"Steps clear of last place since the last trip. The floor is the dinner line: whoever sits on it pays.",none:"Steps clear of last place on the all-time count.",month:"Steps clear of last place within each month."},
+  pace:{trip:"Average steps a day over the past 7 days. Shows who is speeding up or fading.",none:"Average steps a day over the past 7 days. Shows who is speeding up or fading.",month:"Average steps a day over the past 7 days. Shows who is speeding up or fading."}}[M][mode];
+ $("seasonSub").textContent=sub;
+ return{
+  dates,breaks:M==="pace"?[]:[...resets],
+  series:P.map(p=>({key:p,label:p,color:col(p),text:tcol(p),values:vals[p],width:payers.includes(p)?2.5:2})),
+  annotations:C.hist.map(h=>({date:h.t.d,to:h.t.n>1?addS(h.t.d,h.t.n-1):null,label:h.t.name,sub:and(h.payers)+" paid"})),
+  provisionalFrom:C.firstOpen<=C.lastDay?C.firstOpen:null,
+  yMode:M==="steps"?(UI.yfit==="fit"?"fit":"zero"):M==="gap"?"zero":"fit",
+
+  format:M==="gap"?(v=>v?"+"+fmt(v):"Last place"):M==="pace"?(v=>fmt(v)+" a day"):fmt,
+  tickFormat:M==="gap"?(v=>v>0?"+"+k(v):v===0?(mode==="trip"?"Pays":"Last"):k(v)):k,
+  describe:(i,s)=>{const pr=periodOf(s);let t=mode==="month"?`Day ${+s.slice(8)} of ${MON[+s.slice(5,7)-1]}`:mode==="trip"&&pr.n?`Day ${diffS(pr.f,s)+1} since ${pr.n}`:`Day ${diffS(C.ds0,s)+1} of the season`;return s>=C.firstOpen?t+", not final yet":t},
+  presets:[{key:"trip",label:C.pastTrips.length?"This trip":"Since start",since:"lastAnnotation"},{key:"month",label:"Month",month:true},{key:"all",label:"All time",all:true}],
+  initial:UI.scope==="all"?"all":"trip",
+  onPreset:key=>{const m=key==="month"?"month":baseMode();return m!==chartMode?seasonOpts(m):null},
+  height:w=>w<560?300:380,minSpan:6,
+  ariaLabel:`${M==="steps"?"Running step totals":M==="gap"?"Steps clear of last place":"Seven-day average steps"}, one line per person`
+ };
+}
+function renderSeason(){
+ const box=$("seasonChart");
+ if(!chart){chart=createSeriesChart(box,seasonOpts(baseMode()));chart.setRange(UI.scope==="all"?"all":"trip",{animate:false})}
+ else chart.update(seasonOpts(chartMode||baseMode()));
+ syncSeasonCtl();
+}
+function syncSeasonCtl(){
+ document.querySelectorAll("#measure button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===UI.measure));
+ document.querySelectorAll("#yfit button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===UI.yfit));
+ $("yfit").hidden=UI.measure!=="steps";
+}
+$("measure").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!C)return;UI.measure=b.dataset.v;store("stepMeasure2",UI.measure);chart.update(seasonOpts(chartMode||baseMode()));syncSeasonCtl()});
+$("yfit").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!C)return;UI.yfit=b.dataset.v;store("stepY",UI.yfit);chart.update(seasonOpts(chartMode||baseMode()));syncSeasonCtl()});
+
+/* ---------- standings ---------- */
+function renderStandings(){
+ const P=C.PEOPLE,from=scopeFrom(),all=UI.scope==="all";
+ const dayW={},wkW={},tot={};P.forEach(p=>{dayW[p]=0;wkW[p]=0;tot[p]=C.totIn(p,from)});
+ let nd=0;for(let d=new Date(C.start);C.final(d);d=addD(d,1))if(ymd(d)>=from){nd++;C.winners(d).forEach(p=>dayW[p]++)}
+ let nw=0;for(let m=monday(C.start);C.final(addD(m,6));m=addD(m,7))if(ymd(m)>=from){nw++;const t=P.map(p=>({p,t:C.weekTot(m,p)}));const mx=Math.max(...t.map(x=>x.t));if(mx>0)t.filter(x=>x.t===mx).forEach(x=>wkW[x.p]++)}
+ const fd=toD(from),ltn=lastTripName();
+ $("standSub").textContent=`${all?"All time, since":ltn?(/trip$/i.test(ltn)?`Since the ${ltn} on`:`Since the ${ltn} trip on`):"Since"} ${short(fd)}: ${nd} finished ${nd===1?"day":"days"}, ${nw} full ${nw===1?"week":"weeks"}. Tap a column to sort.`;
+ const tmax=Math.max(0,...P.map(p=>tot[p]));
+ // bars show distance behind the leader on a round scale, so small gaps are visible
+ const gmax=Math.max(1,...P.map(p=>tmax-tot[p]));
+ const gscale=[1e3,2e3,5e3,1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6,2e6].find(v=>v>=gmax*1.15)||Math.ceil(gmax*1.15/1e6)*1e6;
+ $("standScale").textContent=`Bars show steps behind the leader. A full bar is the leader; an empty bar would be ${k(gscale)} behind.`;
+ const key={d:p=>[dayW[p],wkW[p],tot[p]],w:p=>[wkW[p],dayW[p],tot[p]],t:p=>[tot[p],dayW[p],wkW[p]]}[UI.sort];
+ const order=[...P].sort((a,b)=>{const x=key(a),y=key(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return y[i]-x[i];return 0});
+ const arrow=`<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+ const th=(k2,label,cls)=>`<th scope="col"${cls?` class="${cls}"`:""}${UI.sort===k2?' aria-sort="descending"':""}><button type="button" data-k="${k2}">${label}${UI.sort===k2?arrow:""}</button></th>`;
+ $("standings").innerHTML=`<thead><tr><th scope="col">Name</th>${th("d","Day wins")}${th("w","Week wins")}${th("t","Total steps","tot")}</tr></thead><tbody>`+
+ order.map(p=>`<tr><td class="nm" style="color:${tcol(p)}"><i style="background:${col(p)}"></i>${esc(p)}</td>
+  <td class="n">${dayW[p]}<small>of ${nd}</small></td>
+  <td class="n">${wkW[p]}<small>of ${nw}</small></td>
+  <td class="tot"><div><b style="--c:${col(p)};width:${tmax===0?2:Math.max(2,100-(tmax-tot[p])/gscale*100).toFixed(1)}%"></b><span class="n">${fmt(tot[p])}<small class="bh">${tmax===0?"level":tot[p]===tmax?"leader":"−"+fmt(tmax-tot[p])}</small></span></div></td></tr>`).join("")+`</tbody>`;
+}
+
+/* who won when: day and week winners mapped over the year, plus shares */
+let winFocus=null;
+function renderWins(){
+ const P=C.PEOPLE,from=scopeFrom(),all=UI.scope==="all",sec=$("wins");
+ if(P.length<2){sec.hidden=true;return}sec.hidden=false;
+ const tripSet=new Set(C.trips.map(t=>t.d)),ltn=lastTripName();
+ $("winsSub").textContent=all?"Share of wins, all time":ltn?`Share of wins since ${ltn}`:"Share of wins";
+ $("winsKey").innerHTML=P.map(p=>`<button type="button" data-p="${esc(p)}" style="--c:${col(p)}" aria-pressed="${winFocus===p}"><i></i>${esc(p)}</button>`).join("")+(winFocus?`<button type="button" class="reset" data-p="">Show everyone</button>`:"");
+ const dayW={},wkW={};P.forEach(p=>{dayW[p]=0;wkW[p]=0});let nd=0,nw=0;
+ for(let d=new Date(C.start);C.final(d);d=addD(d,1))if(ymd(d)>=from){nd++;const w=C.winners(d);w.forEach(p=>dayW[p]+=1/w.length)}
+ const weekWin=m=>{const t=P.map(p=>({p,t:C.weekTot(m,p)}));const mx=Math.max(...t.map(x=>x.t));return mx>0?t.filter(x=>x.t===mx).map(x=>x.p):[]};
+ for(let m=monday(C.start);C.final(addD(m,6));m=addD(m,7))if(ymd(m)>=from){nw++;const w=weekWin(m);w.forEach(p=>wkW[p]+=1/w.length)}
+ const bar=(W,n)=>{const o=[...P].sort((a,b)=>W[b]-W[a]);return `<div class="sbar">${o.map(p=>{const v=W[p],pc=n?v/n*100:0;return pc>0?`<span class="${winFocus===p?"on":""}" style="--c:${col(p)};flex:${v} 1 0" title="${esc(p)}: ${Math.round(v)} of ${n} (${Math.round(pc)}%)">${pc>=9?`${esc(p)}<small>${Math.round(v)}, ${Math.round(pc)}%</small>`:""}</span>`:""}).join("")}</div>`};
+ $("winShare").innerHTML=`<div class="lab"><b>Day wins</b>${nd} days</div>${nd?bar(dayW,nd):'<p class="wnote">No finished days yet.</p>'}<div class="lab"><b>Week wins</b>${nw} weeks</div>${nw?bar(wkW,nw):'<p class="wnote">No full weeks yet.</p>'}`;
+ const lastD=toD(C.lastDay),startD=toD(C.ds0);
+ const cwW=$("calWrap").clientWidth||$("wins").clientWidth-48||Math.min(window.innerWidth,1180)-90;
+ const ph=window.innerWidth<600,sg=ph?3:6,tg=ph?1:2,ts=Math.max(6,Math.min(30,Math.floor((cwW-(ph?34:44)-31*tg-5*sg)/31)));
+ const cal=$("winCal");cal.style.setProperty("--ts",ts+"px");cal.style.setProperty("--sg",sg+"px");cal.style.setProperty("--tg",tg+"px");
+ const wkCache={};const wkOf=d=>{const m=ymd(monday(d));if(!(m in wkCache)){const md=toD(m);wkCache[m]={ww:ymd(addD(md,6))<C.ds0?[]:weekWin(md),fin:C.final(addD(md,6))}}return[m,wkCache[m]]};
+ let h="";
+ for(let mo=new Date(startD.getFullYear(),startD.getMonth(),1);mo<=lastD;mo=new Date(mo.getFullYear(),mo.getMonth()+1,1)){
+  const dim=new Date(mo.getFullYear(),mo.getMonth()+1,0).getDate();
+  h+=`<div class="r"><span class="rl">${MON[mo.getMonth()]}</span>`;
+  for(let k=1;k<=31;k++){
+   if(k>dim){h+=`<span class="c blank"><span class="d"></span></span>`;continue}
+   const d=new Date(mo.getFullYear(),mo.getMonth(),k),ds=ymd(d),sun=d.getDay()===0;
+   if(ds<C.ds0||d>lastD){h+=`<span class="c${sun?" sun":""}"><span class="d none" style="opacity:.35"></span><span class="wb"></span></span>`;continue}
+   const w=C.winners(d),cls=["d"];
+   if(!w.length)cls.push("none");if(w.length>1)cls.push("tie");if(!C.final(d))cls.push("prov");if(tripSet.has(ds))cls.push("trip");if(winFocus&&w.includes(winFocus))cls.push("on");
+   const [wm,wk]=wkOf(d),wp=wk.ww[0];
+   h+=`<span class="c${sun?" sun":""}"><span class="${cls.join(" ")}" data-d="${ds}" data-m="${ds.slice(0,7)}" data-wk="${wkOf(d)[0]}" data-win="|${esc(w.join("|"))}|" style="${w[0]?`--c:${col(w[0])};`:""}${w[1]?`--c2:${col(w[1])}`:""}"></span><span class="wb${wk.fin?"":" prov"}${winFocus&&wk.ww.includes(winFocus)?" on":""}" data-w="${wm}" style="${wp?`--c:${col(wp)}`:""}"></span></span>`;
+  }
+  h+=`</div>`;
+ }
+ cal.innerHTML=h;
+ const mon={};
+ for(let d=new Date(C.start);C.final(d);d=addD(d,1)){const k=ymd(d).slice(0,7);mon[k]=mon[k]||{n:0,w:{}};mon[k].n++;const w=C.winners(d);w.forEach(p=>mon[k].w[p]=(mon[k].w[p]||0)+1/w.length)}
+ const keys=Object.keys(mon).sort(),mxn=Math.max(1,...keys.map(k=>mon[k].n));
+ $("winMonths").innerHTML=keys.map(k=>{const o=mon[k],mn=MON[+k.slice(5)-1];const segs=[...P].sort((a,b)=>(o.w[b]||0)-(o.w[a]||0)).filter(p=>o.w[p]).map(p=>`<span class="seg${winFocus===p?" on":""}" data-m="${k}" data-p="${esc(p)}" style="--c:${col(p)};height:${(o.w[p]/mxn*100).toFixed(1)}px" title="${esc(p)} won ${Math.round(o.w[p])} of ${o.n} days in ${mn}"></span>`).join("");
+  return `<div class="col"><div class="tot">${o.n}</div><div class="stack">${segs}</div><div class="ml">${mn}</div></div>`}).join("");
+ const mo=$("winMonths");mo.scrollLeft=mo.scrollWidth;
+ sec.classList.toggle("focus",!!winFocus);
+}
+$("winsKey").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;winFocus=!b.dataset.p||winFocus===b.dataset.p?null:b.dataset.p;renderWins()});
+{let rt;let lw=window.innerWidth;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(C&&window.innerWidth!==lw){lw=window.innerWidth;renderWins()}},200)})}
+/* call-out: everyone's steps for the hovered day or week */
+{
+ const box=$("tlBox"),tip=$("tlTip");let cur=null;
+ const show=el=>{
+  if(cur&&cur!==el)cur.classList.remove("hov");
+  if(!el){tip.hidden=true;cur=null;light(null);return}
+  if(cur===el&&!tip.hidden)return;
+  cur=el;el.classList.add("hov");light(el.dataset.w?t=>t.dataset.wk===el.dataset.w:null);
+  const P=C.PEOPLE,isW=!!el.dataset.w,key=el.dataset.w||el.dataset.d,d=toD(key);
+  const vals=P.map(p=>({p,v:isW?C.weekTot(d,p):(C.get(d,p)||0)})).sort((a,b)=>b.v-a.v);
+  const top=vals[0].v,fin=isW?C.final(addD(d,6)):C.final(d),trip=C.trips.find(t=>t.d===key);
+  const title=isW?`Week of ${short(d)} to ${short(addD(d,6))}`:`${DAYS[(d.getDay()+6)%7]}, ${short(d)}`;
+  const lead=vals.length>1&&top>0?(vals[0].v===vals[1].v?"Tied at the top":`${esc(vals[0].p)} ${fin?"won":"leads"} by ${fmt(vals[0].v-vals[1].v)}`):"No steps yet";
+  tip.innerHTML=`<h4>${title}</h4><p>${lead}${fin?"":", not final yet"}${trip?`. ${esc(trip.name)} trip starts`:""}</p><ol>${vals.map((o,i)=>`<li class="${i===0&&top>0?"w1":""}"><i style="--c:${col(o.p)}"></i><span class="n">${esc(o.p)}</span><span class="v">${fmt(o.v)}</span><span class="g">${i===0?(top>0?"top":""):"−"+fmt(top-o.v)}</span></li>`).join("")}</ol>`;
+  tip.hidden=false;
+  const br=box.getBoundingClientRect(),er=el.getBoundingClientRect(),tw=tip.offsetWidth;
+  let x=er.left+er.width/2-br.left-tw/2;x=Math.max(0,Math.min(br.width-tw,x));
+  tip.style.left=x+"px";tip.style.top="auto";
+ };
+ const cal=$("winCal"),months=$("winMonths");let seg=null;
+ const light=test=>{cal.classList.toggle("pick",!!test);cal.querySelectorAll(".d[data-d]").forEach(t=>t.classList.toggle("hit",!!test&&test(t)))};
+ const showSeg=el=>{if(seg===el)return;if(seg)seg.classList.remove("hov");seg=el;if(!el){light(null);return}
+  el.classList.add("hov");light(t=>t.dataset.m===el.dataset.m&&t.dataset.win.includes("|"+el.dataset.p+"|")&&!t.classList.contains("prov"))};
+ months.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")showSeg(e.target.closest(".seg"))});
+ months.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")showSeg(null)});
+ months.addEventListener("click",e=>{const el=e.target.closest(".seg");showSeg(e.pointerType!=="mouse"&&el===seg?null:el)});
+ const pick=e=>e.target.closest&&e.target.closest(".wcal [data-d],.wcal [data-w]");
+ box.addEventListener("pointermove",e=>{const el=pick(e);if(el)show(el)});
+ box.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")show(null)});
+ box.addEventListener("click",e=>{const el=pick(e);show(el||null)});
+ $("calWrap").addEventListener("scroll",()=>show(null),{passive:true});
+}
+
+$("standings").addEventListener("click",e=>{const b=e.target.closest("th button");if(!b)return;UI.sort=b.dataset.k;renderStandings();renderWins();$("standings").querySelector(`th button[data-k=${UI.sort}]`)?.focus()});
+
+/* ---------- today: running lanes ---------- */
+function renderToday(){
+ const P=C.PEOPLE,vals=P.map(p=>({p,s:C.steps[C.pDay[p]]?.[p]||0})).sort((a,b)=>b.s-a.s);
+ const yest=addD(C.firstOpen?toD(C.firstOpen):C.today,-1),yw=C.final(yest)?C.winners(yest):[];
+ const wk=P.map(p=>({p,t:C.weekTot(C.thisMon,p)})).sort((a,b)=>b.t-a.t),lead=vals[0];
+ $("todayHead").textContent=lead.s<=0?"Nobody has walked yet today":vals[1]?`${lead.p} leads today by ${fmt(lead.s-vals[1].s)}`:`${lead.p} is on the board`;
+ const bits=[];
+ if(yw.length)bits.push(`<b>${esc(and(yw))}</b> won yesterday with ${fmt(C.get(yest,yw[0]))} steps.`);else if(!C.final(yest)&&P.length>1)bits.push(`Yesterday is decided once it's past midnight for ${esc(and(P.filter(p=>C.pDay[p]<=ymd(yest))))}.`);
+ if(wk[0].t>0)bits.push(wk[1]?`<b>${esc(wk[0].p)}</b> leads the week by ${fmt(wk[0].t-wk[1].t)}.`:`<b>${esc(wk[0].p)}</b> has ${fmt(wk[0].t)} steps this week.`);
+ $("story").innerHTML=bits.join(" ");
+ let pb={};try{pb=SLDStats.streaksAndRecords(C.rows,{lastFinal:C.lastFinal}).pb}catch(e){}
+ const scale=Math.max(GOAL*1.2,Math.ceil(vals[0].s/2500)*2500);
+ const pc=v=>Math.min(100,v/scale*100);
+ let ticks="";for(let t=2500;t<scale;t+=2500)if(t!==GOAL)ticks+=`<span class="tk" style="left:${pc(t)}%"></span>`;
+ const lab=[0,5000,GOAL,...(scale>=15000?[15000]:[]),...(scale>=20000?[20000]:[])];
+ $("track").innerHTML=vals.map((v,i)=>`<div class="ln" style="--c:${col(v.p)}">
+   <div class="who"><b style="color:${tcol(v.p)}">${esc(v.p)}${pb[v.p]&&v.s>pb[v.p].s?'<span class="pb" title="Personal best">PB</span>':""}</b><span>${[i===0?(v.s>0&&vals[1]?"Leading":""):fmt(vals[0].s-v.s)+" behind",C.where(v.p)].filter(Boolean).join(", ")}</span><span class="ago${C.lastT[v.p]&&C.now-C.lastT[v.p]>72e5?" old":""}">${C.ago(v.p)}</span></div>
+   <div class="rail" title="${esc(v.p)}: ${fmt(v.s)}">${ticks}<span class="fin" style="left:${pc(GOAL)}%"></span><span class="trail" style="width:${drawn?pc(v.s):0}%" data-w="${pc(v.s)}"></span><span class="dot" style="left:${drawn?pc(v.s):0}%" data-w="${pc(v.s)}"></span></div>
+   <div class="v num">${fmt(v.s)}<small>${Math.round(v.s/GOAL*100)}% of 10k</small></div></div>`).join("")+
+  `<div class="scale"><span></span><div>${lab.map(t=>`<span style="left:${pc(t)}%">${t?k(t):"0"}</span>`).join("")}</div><span></span></div>`;
+ $("midN").textContent=fmt(vals.reduce((a,v)=>a+v.s,0));
+ if(!drawn){drawn=true;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".rail .trail,.rail .dot").forEach(e=>e.classList.contains("dot")?e.style.left=e.dataset.w+"%":e.style.width=e.dataset.w+"%")))}
+}
+
+/* ---------- week grid with a stepper ---------- */
+function renderWeek(){
+ const P=C.PEOPLE,weeks=[];for(let m=new Date(C.thisMon);m>=monday(C.start);m=addD(m,-7))weeks.push(new Date(m));
+ if(UI.week>=weeks.length)UI.week=0;
+ const sel=UI.week,mon=weeks[sel];
+ $("weekLabel").textContent=sel===0?"This week":sel===1?"Last week":"Week of "+short(mon);
+ $("wkPrev").disabled=sel>=weeks.length-1;$("wkNext").disabled=sel===0;
+ const days=[...Array(7)].map((_,i)=>addD(mon,i));
+ const wins=days.map(d=>C.final(d)?C.winners(d):[]),prov=days.map(d=>!C.final(d)&&ymd(d)<C.lastDay?C.winners(d):[]);
+ const mx=Math.max(GOAL*1.6,...days.flatMap(d=>P.map(p=>C.get(d,p)||0)));
+ const order=P.map(p=>({p,t:C.weekTot(mon,p)})).sort((a,b)=>b.t-a.t);
+ let h=`<span></span>${days.map((d,i)=>`<span class="h">${DOW[i]} ${d.getDate()}</span>`).join("")}<span class="h t">Total</span>`;
+ h+=order.map(o=>`<span class="nm" style="color:${tcol(o.p)}"><i style="background:${col(o.p)}"></i>${esc(o.p)}</span>${days.map((d,i)=>{
+  if(ymd(d)>C.pDay[o.p])return `<span class="cell fut">–</span>`;
+  const v=C.get(d,o.p)||0;
+  return `<span class="cell${wins[i].includes(o.p)?" win":prov[i].includes(o.p)?" prov":""}${v>=GOAL?" hot":""}" style="--c:${col(o.p)};--w:${Math.round(v/mx*100)}%" title="${esc(o.p)}, ${DAYS[i]}: ${fmt(v)}"><i></i><em>${k(v)}</em></span>`}).join("")}<span class="tot">${fmt(o.t)}</span>`).join("");
+ $("wgrid").innerHTML=h;
+}
+$("wkPrev").onclick=()=>{UI.week++;renderWeek()};
+$("wkNext").onclick=()=>{UI.week=Math.max(0,UI.week-1);renderWeek()};
+
+/* ---------- trips: history and logging a trip ---------- */
+function renderTrips(){
+ const out=[],cur=standing(C.curFrom),ltn=lastTripName();
+ if(C.upcoming.length)out.push(`<li class="next"><h3>${esc(C.upcoming[0].name)} <small>Next trip, starts ${esc(shortS(C.upcoming[0].d))}</small></h3><p>Whoever is last when it starts pays for the first dinner.</p></li>`);
+ if(C.PEOPLE.length>1){const nx=cur.above[cur.above.length-1];
+  out.push(`<li class="now"><h3>${ltn?`Since ${esc(ltn)}`:"The first stretch"} <small>${shortS(C.curFrom)} to today, day ${diffS(C.curFrom,C.lastDay)+1}</small></h3><p><b>${esc(and(cur.payers))}</b> ${cur.payers.length>1?"are":"is"} last${nx?`, ${fmt(nx.t-cur.mn)} behind ${esc(nx.p)}`:""}. <b>${esc(cur.v[0].p)}</b> leads with ${fmt(cur.v[0].t)}.</p></li>`)}
+ [...C.hist].reverse().forEach(h=>{
+  out.push(`<li><h3>${esc(h.t.name)} <small>${shortS(h.t.d)}, ${h.t.d.slice(0,4)}</small></h3><p><b>${esc(and(h.payers))}</b> paid${h.next?`, ${fmt(h.margin)} short of ${esc(h.next)}`:""} after ${h.days} ${h.days===1?"day":"days"}. ${esc(h.tt[0].p)} won the stretch with ${k(h.tt[0].t)}.</p></li>`);
+ });
+ $("tripList").innerHTML=out.join("")||`<li><h3>No trips yet</h3><p>Log your first trip to start the dinner count.</p></li>`;
+ $("tripSub").textContent=C.hist.length?`${C.hist.length} ${C.hist.length===1?"trip":"trips"} so far. The name at each trip paid for the first dinner.`:"The dinner count runs from the first day until you log a trip.";
+}
+{
+ const f=$("logForm"),conf=$("logConfirm"),msg=$("tMsg"),liveSave=()=>!!(window.LIVE&&window.google?.script?.run);
+ let pending=null;
+ const reset=()=>{conf.hidden=true;f.hidden=false;pending=null};
+ $("tDate").value=ymd(new Date());
+ f.addEventListener("submit",e=>{
+  e.preventDefault();msg.textContent="";msg.className="msg";
+  const name=$("tName").value.trim(),date=$("tDate").value,pin=$("tPin").value;
+  if(!C){msg.textContent="The board hasn't loaded yet.";return}
+  if(!name){msg.textContent="Give the trip a name, like the city.";$("tName").focus();return}
+  if(!/^\d{4}-\d\d-\d\d$/.test(date)){msg.textContent="Pick the first day of the trip.";$("tDate").focus();return}
+  if(C.pastTrips.length&&date<=C.curFrom){msg.textContent=`Pick a day after the ${lastTripName()} trip on ${shortS(C.curFrom)}.`;$("tDate").focus();return}
+  if(liveSave()&&!pin){msg.textContent="Enter the group PIN to log a trip.";$("tPin").focus();return}
+  const ahead=date>C.lastDay,st=standing(C.curFrom),P=C.PEOPLE;
+  const v=ahead?st.v:P.map(p=>({p,t:C.totIn(p,C.curFrom,date)})).sort((a,b)=>b.t-a.t);
+  const mn=v[v.length-1].t,pay=v.filter(x=>x.t===mn).map(x=>x.p),nx=v.filter(x=>x.t>mn).pop();
+  const ltn=lastTripName(),days=diffS(C.curFrom,date);
+  $("cTitle").textContent=ahead?`If it started today, ${and(pay)} would pay for dinner.`:`This closes the race: ${and(pay)} ${pay.length>1?"pay":"pays"} for dinner.`;
+  $("cBody").innerHTML=(ahead?`${esc(name)} starts ${esc(shortS(date))}. Whoever is last that morning pays. Right now that's <b>${esc(and(pay))}</b>${nx?`, ${fmt(nx.t-mn)} behind ${esc(nx.p)}`:""}.`:
+   `${ltn?`The stretch since ${esc(ltn)}`:"The first stretch"} ends after ${days} ${days===1?"day":"days"}. <b>${esc(and(pay))}</b> finished last${nx?`, ${fmt(nx.t-mn)} behind ${esc(nx.p)}`:""}.`)+
+   ` From ${esc(shortS(date))} everyone's count restarts at zero.`+(liveSave()?"":" <b>Demo:</b> this only changes this page and isn't saved.");
+  pending={name,date,pin};f.hidden=true;conf.hidden=false;$("cGo").focus();
+ });
+ $("cBack").onclick=()=>{reset();$("tName").focus()};
+ $("cGo").onclick=()=>{
+  if(!pending)return;const {name,date,pin}=pending;
+  if(!liveSave()){
+   if(window.LIVE){msg.textContent="This preview can't save. Log trips on the shared link.";reset();return}
+   DEMO_TRIPS.push({d:date,name,n:1});
+   reset();f.reset();$("tDate").value=ymd(new Date());
+   renderAll(SAMPLE_ROWS,null,[...SAMPLE_TRIPS,...DEMO_TRIPS]);
+   msg.className="msg ok";msg.textContent=`Demo: ${name} is logged on this page only. The count restarts from ${shortS(date)}. Reload to undo.`;
+   return;
+  }
+  $("cGo").disabled=true;msg.textContent="Saving…";
+  google.script.run.withSuccessHandler(d=>{
+   $("cGo").disabled=false;
+   if(d&&d.error){msg.textContent=d.error;reset();return}
+   reset();f.reset();$("tPin").value="";$("tDate").value=ymd(new Date());
+   msg.className="msg ok";msg.textContent=`Trip saved. The count restarts from ${shortS(date)}.`;
+   window.LIVE=d;renderAll(d.rows,d.names,d.trips,d.start);
+  }).withFailureHandler(err=>{$("cGo").disabled=false;msg.textContent="Couldn't save: "+(err&&err.message||err)}).markTrip(pin,date,name);
+ };
+}
+
+/* ---------- stats ---------- */
+const NS="http://www.w3.org/2000/svg";
+function linkFocus(box){
+ /* hover a line or its label to follow it; click or tap pins it */
+ let pin=null;
+ const set=p=>{box.classList.toggle("has-focus",!!p);box.querySelectorAll(".ln2").forEach(g=>g.classList.toggle("on",g.dataset.p===p))};
+ box.onpointerover=e=>{const g=e.target.closest("[data-p]");if(g&&e.pointerType==="mouse")set(g.dataset.p)};
+ box.onpointerout=e=>{if(e.pointerType==="mouse"&&e.target.closest("[data-p]"))set(pin)};
+ box.onclick=e=>{const g=e.target.closest("[data-p]");if(!g||e.target.closest("[data-node]"))return;pin=pin===g.dataset.p?null:g.dataset.p;set(pin)};
+}
+/* bump chart: rank over columns, 1 on top */
+function drawBump(box,{cols,people,rank,val,minCol,label,onNode,marks}){
+ const n=cols.length,narrow=box.clientWidth<560;
+ if(!n){box.innerHTML=`<p class="empty">Not enough finished weeks yet.</p>`;return}
+ const R=narrow?66:84,L=narrow?10:16,T=22,rowH=narrow?34:40;
+ const W=Math.max(box.clientWidth,L+R+n*minCol),H=T+rowH*(people.length-1)+34;
+ const x=i=>L+(n<2?0:(W-L-R)*i/(n-1)),y=r=>T+rowH*(r-1);
+ let g="";
+ for(let r=1;r<=people.length;r++)g+=`<line x1="${L}" x2="${W-R+8}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line-1)"/>`;
+ (marks||[]).forEach(m=>{const xx=x(m.i);g+=`<line x1="${xx}" x2="${xx}" y1="${T-12}" y2="${H-26}" stroke="var(--ink-3)" stroke-dasharray="3 4" opacity=".8"/><text x="${xx+4}" y="${T-12}" font-size="11" fill="var(--ink-3)">${esc(m.label)}</text>`});
+ let lx=-1e9;cols.forEach((c,i)=>{if(x(i)-lx<(narrow?40:46)&&i!==n-1)return;lx=x(i);g+=`<text x="${x(i)}" y="${H-6}" font-size="12" text-anchor="${i===0?"start":"middle"}" fill="var(--ink-3)">${esc(c.label)}</text>`});
+ people.forEach(p=>{
+  const rk=rank(p);let d="",dl="";
+  rk.forEach((r,i)=>{const X=x(i),Y=y(r);if(!i){d=`M${X},${Y}`;return}const px=x(i-1),py=y(rk[i-1]),mx=(px+X)/2,seg=`C${mx},${py} ${mx},${Y} ${X},${Y}`;if(cols[i].final===false)dl=`M${px},${py}${seg}`;else d+=seg});
+  let nodes="";rk.forEach((r,i)=>{const open=cols[i].final===false;nodes+=`<circle cx="${x(i)}" cy="${y(r)}" r="${narrow?4:5}" fill="${open?"var(--bg-1)":col(p)}" stroke="${open?col(p):"var(--bg-1)"}" stroke-width="2"${onNode?` data-node="${i}" style="cursor:pointer"`:""}><title>${esc(p)}, ${esc(c2(cols[i]))}: #${r}${val?`, ${fmt(val(p)[i])}`:""}</title></circle>`;
+   if(label&&val&&!narrow)nodes+=`<text x="${x(i)}" y="${y(r)-9}" font-size="11" text-anchor="middle" fill="var(--ink-3)">${k(val(p)[i])}</text>`});
+  const last=rk[rk.length-1];
+  g+=`<g class="ln2" data-p="${esc(p)}"><path d="${d}" fill="none" stroke="${col(p)}" stroke-width="2.5" stroke-linecap="round"/>${dl?`<path d="${dl}" fill="none" stroke="${col(p)}" stroke-width="2.5" stroke-dasharray="3 4"/>`:""}<path d="${d}${dl.replace(/^M[^C]*/,"")}" fill="none" stroke="transparent" stroke-width="16" style="pointer-events:stroke;cursor:pointer"/>${nodes}<text x="${x(n-1)+12}" y="${y(last)+5}" font-size="15" font-weight="600" font-family="Barlow Semi Condensed" fill="${tcol(p)}" style="cursor:pointer">${esc(p)}</text></g>`;
+ });
+ box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(box.dataset.label||"Rank chart")}">${g}</svg>`;
+ if(onNode)box.querySelectorAll("[data-node]").forEach(c=>c.addEventListener("click",()=>onNode(+c.dataset.node)));
+ linkFocus(box);
+ if(W>box.clientWidth)box.scrollLeft=W;
+}
+const c2=c=>c.long||c.label;
+const ord=n=>n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
+
+function renderStats(){
+ if(!C)return;
+ statsDirty=false;
+ const all=UI.scope==="all",from=all?undefined:C.curFrom,ltn=lastTripName(),O={lastFinal:C.lastFinal,from};
+ const scopeTxt=all?"all season":ltn?`since ${ltn}`:"so far";
+ document.querySelectorAll(".scopeTxt").forEach(e=>e.textContent=scopeTxt);
+ const fd=Math.max(0,diffS(from||C.ds0,C.lastFinal)+1),few=C.PEOPLE.length<2||fd<1;
+ $("statsEmpty").hidden=!few;$("sgrid").hidden=few;
+ if(few){$("statsEmptyTxt").textContent=C.PEOPLE.length<2?"The charts compare people, so they appear once at least two phones have synced.":"A day counts once it's past midnight for everyone, so the first charts appear tomorrow.";return}
+ const safe=(f,el)=>{try{f()}catch(e){console.warn(e);if(el)el.innerHTML=`<p class="empty">Not enough finished days for this chart yet.</p>`}};
+ safe(()=>drawOdds(),$("odds"));
+ safe(()=>drawMonthly(),$("mbump"));
+ safe(()=>drawCalendar(O),$("cal"));
+ safe(()=>drawH2H(O),$("h2h"));
+ safe(()=>drawRecords(O),$("records"));
+ safe(()=>drawWeekly(O),$("bump"));
+ safe(()=>drawRhythm(O),$("rhythm"));
+ safe(()=>drawSummary(),$("summary"));
+}
+
+function drawOdds(){
+ const box=$("odds"),o=SLDStats.dinnerOdds(C.rows,C.trips,{lastFinal:C.lastFinal});
+ const ps=[...o.people].sort((a,b)=>b.pLast-a.pLast||a.projected-b.projected);
+ let lo=Math.min(...ps.map(p=>p.lo)),hi=Math.max(...ps.map(p=>p.hi));const pd=(hi-lo)*.06||1;lo-=pd;hi+=pd;
+ const step=[1e3,2500,5e3,1e4,25e3,5e4,1e5,25e4].find(s=>(hi-lo)/s<=5)||5e5;
+ const X=v=>((v-lo)/(hi-lo)*100);
+ const ticks=[];for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)ticks.push(t);
+ box.innerHTML=ps.map(p=>`<span class="nm" style="color:${tcol(p.p)}">${esc(p.p)}</span><span class="rg" title="${esc(p.p)}: projected ${fmt(p.projected)}, 80% between ${fmt(p.lo)} and ${fmt(p.hi)}"><svg aria-hidden="true">${ticks.map(t=>`<line x1="${X(t)}%" x2="${X(t)}%" y1="4" y2="30" stroke="var(--line-1)"/>`).join("")}<rect x="${X(p.lo)}%" y="11" width="${X(p.hi)-X(p.lo)}%" height="12" rx="6" fill="${col(p.p)}" opacity=".22"/><line x1="${X(p.lo)}%" x2="${X(p.hi)}%" y1="17" y2="17" stroke="${col(p.p)}" stroke-width="2" opacity=".7"/><circle cx="${X(p.projected)}%" cy="17" r="6" fill="${col(p.p)}" stroke="var(--bg-1)" stroke-width="2"/></svg></span><span class="pc">${p.pLast<.005?"<1":Math.round(p.pLast*100)}<small>%</small></span>`).join("")
+  +`<span></span><div class="oddaxis">${ticks.map(t=>`<span style="left:${X(t)}%">${k(t)}</span>`).join("")}</div><span></span>`;
+ const cu=o.catchUp,by=shortS(o.next);
+ $("oddsCap").innerHTML=(o.flip?`<b>${esc(o.projectedPayer)}</b> is on pace to overtake <b>${esc(o.currentPayer)}</b> for the bill. `:"")+
+  (cu?(cu.extraPerDay>0?`${esc(cu.who)} needs <b>${fmt(cu.needPerDay)}</b> a day, ${fmt(cu.extraPerDay)} more than now, to pass ${esc(cu.passes)} by ${by}. `:`At <b>${fmt(cu.needPerDay)}</b> a day, ${esc(cu.who)} is already on pace to pass ${esc(cu.passes)} by ${by}. `):"")+
+  (o.assumed?`No next trip is booked, so this assumes ${by}, the average gap between trips.`:`The next trip starts ${by}.`)+` Dots are projected totals for the stretch at each person's 14-day pace; bands hold 80% of outcomes.`;
+}
+
+function drawMonthly(){
+ const box=$("mbump");if(!C.model)return;
+ const mo=RaceData.monthly(C.model);
+ drawBump(box,{cols:mo.map(m=>({label:MON[+m.key.slice(5)-1],long:m.label,final:m.final,key:m.key})),people:C.PEOPLE,rank:p=>mo.map(m=>m.rank[p]),val:p=>mo.map(m=>m.tot[p]),minCol:58,label:true,
+  onNode:i=>{setTab("race");UI.measure=UI.measure;chart.setRange({month:mo[i].key});$("seasonPanel").scrollIntoView?.({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});
+ const fin=mo.filter(m=>m.final),won={};fin.forEach(m=>C.PEOPLE.forEach(p=>{if(m.rank[p]===1)won[p]=(won[p]||0)+1}));
+ const best=Object.entries(won).sort((a,b)=>b[1]-a[1]);
+ $("mbumpCap").innerHTML=fin.length?`Rank by steps in each calendar month. ${best.map(([p,n])=>`<b>${esc(p)}</b> won ${n}`).join(", ")} of ${fin.length} finished ${fin.length===1?"month":"months"}. Tap a dot to open that month in the season chart.`:"Rank by steps in each calendar month.";
+}
+
+function drawCalendar(O){
+ const box=$("cal"),cal=SLDStats.calendar(C.rows,C.trips,O);
+ if(!UI.calP||!C.PEOPLE.includes(UI.calP))UI.calP=standing(C.curFrom).payers[0];
+ $("calPick").innerHTML=C.PEOPLE.map(p=>`<button type="button" data-p="${esc(p)}" aria-pressed="${p===UI.calP}">${esc(p)}</button>`).join("");
+ const cells=cal.cells[UI.calP]||[],gp=3,top=18,left=28;
+ const f=cal.firstMonday,weeks=Math.ceil((diffS(f,cells.length?cells[cells.length-1].d:f)+1)/7);
+ const cs=Math.max(12,Math.min(24,Math.floor((box.clientWidth-left)/Math.max(1,weeks))-gp));
+ const W=left+weeks*(cs+gp),H=top+7*(cs+gp);
+ const mix=[12,30,50,72,100],c=col(UI.calP);
+ let g="";["Mon","","Wed","","Fri","","Sun"].forEach((d,i)=>{if(d)g+=`<text x="0" y="${top+i*(cs+gp)+10}" font-size="10" fill="var(--ink-3)">${d}</text>`});
+ let lastM=-1;
+ cells.forEach(cl=>{const wi=Math.floor(diffS(f,cl.d)/7),x=left+wi*(cs+gp),y=top+cl.dow*(cs+gp),m=+cl.d.slice(5,7);
+  if(m!==lastM&&cl.dow===0&&+cl.d.slice(8)<=7){g+=`<text x="${x}" y="11" font-size="11" fill="var(--ink-3)">${MON[m-1]}</text>`;lastM=m}
+  g+=`<rect x="${x}" y="${y}" width="${cs}" height="${cs}" rx="3" fill="color-mix(in srgb,${c} ${mix[cl.lv]}%,var(--bg-2))"><title>${shortS(cl.d)}: ${fmt(cl.s)}${cl.trip?", trip day":""}</title></rect>`;
+  if(cl.trip)g+=`<circle cx="${x+cs/2}" cy="${y+cs/2}" r="2" fill="var(--ink-1)" pointer-events="none"/>`;
+ });
+ box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily steps for ${esc(UI.calP)} as a calendar">${g}</svg>`;
+ box.scrollLeft=W;
+ $("calKey").innerHTML=`<span>Fewer</span>${mix.map((m,i)=>`<i style="background:color-mix(in srgb,${c} ${m}%,var(--bg-2))" title="${["Under 5k","5k to 7.5k","7.5k to 10k","10k to 15k","15k and up"][i]}"></i>`).join("")}<span>More steps.</span><span>Shades step at 5k, 7.5k, 10k and 15k. A dot marks a trip day.</span>`;
+ $("calCap").innerHTML=`<b>${esc(UI.calP)}</b> reached 10,000 on ${cal.goalDays[UI.calP]} of ${cal.days} finished days ${document.querySelector(".scopeTxt").textContent}.`;
+}
+$("calPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;UI.calP=b.dataset.p;drawCalendar({lastFinal:C.lastFinal,from:UI.scope==="all"?undefined:C.curFrom})});
+
+function drawH2H(O){
+ const box=$("h2h"),h=SLDStats.headToHead(C.rows,O),P=h.people,narrow=box.clientWidth<420;
+ const ab=p=>narrow?p.slice(0,3):p;
+ box.style.gridTemplateColumns=`${narrow?"3.2em":"4.6em"} repeat(${P.length},minmax(0,1fr))`;
+ let g=`<span></span>`+P.map(p=>`<span class="hd" style="color:${tcol(p)}" title="${esc(p)}">${esc(ab(p))}</span>`).join("");
+ P.forEach(a=>{g+=`<span class="hd rh" style="color:${tcol(a)}">${esc(ab(a))}</span>`;P.forEach(b=>{
+  if(a===b){g+=`<span class="c self" aria-hidden="true"></span>`;return}
+  const w=h.wins[a][b],l=h.wins[b][a],sh=w/Math.max(1,w+l),dev=Math.min(1,Math.abs(sh-.5)/.12);
+  g+=`<span class="c" style="background:color-mix(in srgb,var(${sh>=.5?"--win":"--lose"}) ${Math.round(12+dev*58)}%,var(--bg-2))" title="${esc(a)} beat ${esc(b)} ${w} to ${l}">${w}<small>${Math.round(sh*100)}%</small></span>`})});
+ box.innerHTML=g;
+ const L=h.mostLopsided,Cl=h.closest;
+ $("h2hCap").innerHTML=L?`Days the row beat the column, out of ${h.days} finished days. Most one-sided: <b>${esc(L.a)}</b> over ${esc(L.b)}, ${L.aw} to ${L.bw}. Closest: ${esc(Cl.a)} and ${esc(Cl.b)}, ${Cl.aw} to ${Cl.bw}.`:"";
+}
+
+function drawRecords(O){
+ const r=SLDStats.streaksAndRecords(C.rows,O).records,d=s=>s?shortS(s):"";
+ const it=[
+  ["Best day",r.bestDay&&[fmt(r.bestDay.s),`${r.bestDay.p}, ${d(r.bestDay.d)}`]],
+  ["Best week",r.bestWeek&&[fmt(r.bestWeek.s),`${r.bestWeek.p}, week of ${d(r.bestWeek.mon)}`]],
+  ["Best month",r.bestMonth&&[fmt(r.bestMonth.s),`${r.bestMonth.p}, ${MON[+r.bestMonth.month.slice(5)-1]}`]],
+  ["Biggest blowout",r.biggestBlowout&&[`+${fmt(r.biggestBlowout.margin)}`,`${r.biggestBlowout.p} won ${d(r.biggestBlowout.d)} by that much`]],
+  ["Longest 10k streak",r.longest10k&&r.longest10k.len&&[`${r.longest10k.len} days`,`${r.longest10k.p}, ${d(r.longest10k.from)} to ${d(r.longest10k.to)}`]],
+  ["Longest win streak",r.longestWin&&r.longestWin.len&&[`${r.longestWin.len} days`,`${r.longestWin.p}, from ${d(r.longestWin.from)}`]],
+  ["Longest in last place",r.longestLoss&&r.longestLoss.len&&[`${r.longestLoss.len} days`,`${r.longestLoss.p}, from ${d(r.longestLoss.from)}`]],
+  ["Quietest day",r.lowestDay&&[fmt(r.lowestDay.s),`${r.lowestDay.p}, ${d(r.lowestDay.d)}`]]
+ ].filter(x=>x[1]);
+ $("records").innerHTML=it.length?"":`<p class="empty">No finished days ${esc(document.querySelector(".scopeTxt").textContent)} yet.</p>`;if(it.length)$("records").innerHTML=it.map(([t,[v,s]])=>`<div><dt>${t}</dt><dd>${esc(v)}<small>${esc(s)}</small></dd></div>`).join("");
+}
+
+function drawWeekly(O){
+ const box=$("bump"),w=SLDStats.weeklyRanks(C.rows,O);
+ const marks=[];w.weeks.forEach((wk,i)=>{C.pastTrips.forEach(t=>{if(t.d>=wk.mon&&t.d<=addS(wk.mon,6))marks.push({i,label:t.name})})});
+ drawBump(box,{cols:w.weeks.map(x=>({label:shortS(x.mon),long:"week of "+shortS(x.mon)})),people:w.people,rank:p=>w.weeks.map(x=>x.rank[p]),val:p=>w.weeks.map(x=>x.totals[p]),minCol:30,marks});
+ const top=Object.entries(w.weeksAtTop).sort((a,b)=>b[1]-a[1]);
+ $("bumpCap").innerHTML=w.weeks.length?`Rank by Monday-to-Sunday total. ${w.climb&&w.climb.places>0?`Biggest jump: <b>${esc(w.climb.p)}</b>, from ${ord(w.climb.from)} to ${ord(w.climb.to)} in the week of ${shortS(w.climb.week)}. `:""}Most weeks on top: ${esc(top[0][0])}, ${top[0][1]}.`:"";
+}
+
+function drawRhythm(O){
+ const r=SLDStats.dayOfWeek(C.rows,O),mx=Math.max(1,...C.PEOPLE.flatMap(p=>r.profile[p]),...r.group);
+ $("rhythm").innerHTML=r.people.map(p=>{const v=r.profile[p],t=r.tags[p],lift=Math.round(t.weekendLift*100);
+  const bw=100/7;let g="";
+  v.forEach((x,i)=>{const h=x/mx*70;g+=`<rect x="${(i*bw+bw*.18).toFixed(2)}%" y="${74-h}" width="${(bw*.64).toFixed(2)}%" height="${h}" rx="2" fill="${col(p)}" opacity="${i>4?1:.55}"><title>${DAYS[i]}: ${fmt(x)}</title></rect>`});
+  const pts=r.group.map((x,i)=>`${((i+.5)*bw).toFixed(2)},${(74-x/mx*70).toFixed(1)}`);
+  g+=pts.slice(1).map((q,i)=>`<line x1="${pts[i].split(",")[0]}%" y1="${pts[i].split(",")[1]}" x2="${q.split(",")[0]}%" y2="${q.split(",")[1]}" stroke="var(--ink-2)" stroke-width="1.25" stroke-dasharray="2 3"/>`).join("");
+  g+=["M","T","W","T","F","S","S"].map((d,i)=>`<text x="${((i+.5)*bw).toFixed(2)}%" y="86" font-size="10" text-anchor="middle" fill="var(--ink-3)">${d}</text>`).join("");
+  return `<div class="mini"><h3 style="color:${tcol(p)}">${esc(p)}</h3><p>${isFinite(lift)?`${lift>=0?"+":"−"}${Math.abs(lift)}% weekends, best on ${t.best}`:"Needs a full week"}</p><svg aria-label="${esc(p)} by weekday">${g}</svg></div>`}).join("");
+}
+
+function drawSummary(){
+ const box=$("summary");if(!C.model)return;
+ const s=RaceData.summary(C.model,10000,C.lastFinal),tot=s.reduce((a,x)=>a+x.total,0);
+ box.innerHTML=`<table class="sum"><thead><tr><th scope="col">Name</th><th scope="col">Total</th><th scope="col">A day</th><th scope="col">10k days</th><th scope="col">Best day</th><th scope="col">Longest 10k run</th><th scope="col">Months won</th><th scope="col">Dinners paid</th></tr></thead><tbody>`+
+  s.map(x=>`<tr><td style="color:${tcol(x.p)}">${esc(x.p)}</td><td>${fmt(x.total)}<small>${x.share}% of the group</small></td><td>${fmt(x.avg)}</td><td>${x.goalDays}<small>of ${x.days}</small></td><td>${fmt(x.best)}<small>${x.bestD?shortS(x.bestD):""}</small></td><td>${x.longestGoalStreak}</td><td>${x.monthsWon}</td><td>${x.dinnersPaid}</td></tr>`).join("")+`</tbody></table>`;
+ $("sumCap").innerHTML=`Finished days from ${shortS(C.ds0)} to ${shortS(C.lastFinal)}. Together, <b>${fmt(tot)}</b> steps.`;
+}
+
+/* ---------- tabs (kept in the URL hash) and the global scope ---------- */
+const TABS=["race","today","stats","trips"];
+function setTab(t,focus){
+ if(!TABS.includes(t))t="race";
+ UI.tab=t;store("stepTab",t);
+ document.querySelectorAll(".nav button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ TABS.forEach(x=>$("v-"+x).classList.toggle("on",x===t));
+ try{if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}catch(e){}
+ if(t==="stats"&&C)renderStats();
+ if(focus)$("v-"+t).focus({preventScroll:true});
+}
+document.querySelector(".nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){setTab(b.dataset.t);window.scrollTo({top:0})}});
+document.querySelector(".nav").addEventListener("keydown",e=>{
+ const i=TABS.indexOf(UI.tab);let j=null;
+ if(e.key==="ArrowRight")j=(i+1)%TABS.length;else if(e.key==="ArrowLeft")j=(i+TABS.length-1)%TABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=TABS.length-1;
+ if(j==null)return;e.preventDefault();setTab(TABS[j]);document.querySelector(`.nav button[data-t=${TABS[j]}]`).focus();
+});
+window.addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==UI.tab)setTab(t)});
+function setScope(s){
+ UI.scope=s;store("stepScope",s);
+ document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
+ if(!C)return;
+ renderHero();
+ if(chart){chart.update(seasonOpts(baseMode()));chart.setRange(s==="all"?"all":"trip")}
+ renderStandings();renderWins();
+ statsDirty=true;if(UI.tab==="stats")renderStats();
+}
+$("scope").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.s!==UI.scope)setScope(b.dataset.s)});
+document.querySelectorAll("[data-go=log]").forEach(b=>b.addEventListener("click",()=>{setTab("trips");const el=$("logPanel");el.scrollIntoView?.({block:"start"});$("tName").focus({preventScroll:true})}));
+/* stats charts redraw when their width changes */
+["odds","mbump","cal","bump","h2h","rhythm"].forEach(id=>observe($(id),()=>{if(UI.tab==="stats"&&C&&!statsDirty)renderStats()}));
+
+document.querySelectorAll("#scope button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===UI.scope));
+setTab((location.hash||"").slice(1)||load("stepTab","race",TABS));
+
+let SAMPLE_ROWS=null;
+const live=window.LIVE;
+if(live){
+ document.getElementById("sample").hidden=true;
+ $("pinNote").textContent="Ask the group for the PIN. Anyone with it can log a trip.";
+ renderAll(live.rows,live.names,live.trips,live.start);
+ if(window.google?.script?.run){
+  const pull=()=>google.script.run.withSuccessHandler(d=>{if(!d||!d.rows)return;window.LIVE=d;renderAll(d.rows,d.names,d.trips,d.start)}).withFailureHandler(()=>{}).getBoard();
+  setInterval(()=>{if(!document.hidden)pull()},120000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+  if(window.PULL_NOW)pull();
+ }
+}else{
+ $("pinNote").textContent="Sample season: no PIN needed, and nothing is saved.";
+ SAMPLE_ROWS=sampleRows();
+ renderAll(SAMPLE_ROWS,null,SAMPLE_TRIPS);
+}
+}
+</script>
+<div id="boot" hidden style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:14px;justify-items:center;text-align:center;padding:24px;background:var(--bg,#eceeea);color:var(--ink,#1a2226);font:500 17px Barlow,system-ui,sans-serif"><span id="bootMsg">Loading the board…</span><button type="button" class="btn" id="bootTry" hidden>Try again</button></div>
+<script>
+/* Website version: gets the steps from the group's script instead of being served by it. */
+(()=>{
+ const API="https://script.google.com/macros/s/AKfycbwQ9NguANkpDpZVzTasy1BF7xVRQ3-rWKZm9_SPdLYOFVUyVv3eTBOoGgs_XMMxy9sKug/exec",START="2027-01-01",KEY="stepBoard1";
+ const call=async q=>{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+  try{const r=await fetch(API+"?"+new URLSearchParams({...q,_:Date.now()}),{cache:"no-store",signal:c.signal});
+   if(!r.ok)throw new Error("no answer");
+   const d=await r.json();if(d&&d.rows)try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+   return d}
+  catch(e){throw new Error("the steps couldn't be reached. Check your connection and try again.")}
+  finally{clearTimeout(t)}};
+ const runner=(ok,bad)=>({
+  withSuccessHandler:f=>runner(f,bad),withFailureHandler:f=>runner(ok,f),
+  getBoard:()=>{call({api:"board"}).then(ok,bad)},
+  markTrip:(pin,date,name)=>{call({api:"trip",pin,date,name}).then(ok,bad)}});
+ const start=()=>{const s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.append(s)};
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ if(today<START&&new URLSearchParams(location.search).get("live")!=="1"){start();return}
+ window.google={script:{run:runner(()=>{},()=>{})}};
+ let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(old&&old.rows){window.LIVE=old;window.PULL_NOW=true;start();return}
+ const $=id=>document.getElementById(id),boot=$("boot");boot.hidden=false;
+ const go=()=>{$("bootMsg").textContent="Loading the board…";$("bootTry").hidden=true;
+  call({api:"board"}).then(d=>{if(!d||!d.rows)throw new Error(d&&d.error||"No steps came back.");window.LIVE=d;boot.remove();start()})
+   .catch(e=>{$("bootMsg").textContent=e.message[0].toUpperCase()+e.message.slice(1);$("bootTry").hidden=false})};
+ $("bootTry").onclick=go;go();
+})();
+</script>
+</body>
+</html>
