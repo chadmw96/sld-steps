@@ -107,6 +107,7 @@ table.faq{width:100%;border-collapse:collapse;margin-top:14px}
 .lane b{position:absolute;left:58%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 25%,transparent)}
 footer{margin-top:60px;font-size:14px;color:var(--mute)}
 .act .row span .vr,.act .row .vr{color:#fff!important}
+body:not(.whoop) .o-w,body.whoop .o-z{display:none!important}
 </style>
 </head>
 <body>
@@ -114,7 +115,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 
 <header>
  <h1 id="hello">Join the SLD step race</h1>
- <p class="lede">Your Helio Strap already counts your steps. This one-time setup takes <span id="mins">about 45 minutes</span> and sends your daily total to the group board, so everyone can see who's buying the first dinner on the next trip.</p>
+ <p class="lede">Your <span class="dn">Helio Strap</span> already counts your steps. This one-time setup takes <span id="mins">about 45 minutes</span> and sends your daily total to the group board, so everyone can see who's buying the first dinner on the next trip.</p>
 </header>
 <section class="panel" id="pick" hidden aria-labelledby="pickH" style="margin-top:22px">
  <h3 id="pickH">Tap your name first</h3>
@@ -122,10 +123,17 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  <div id="names" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
 </section>
 
+<section class="panel" aria-labelledby="devH" style="margin-top:14px">
+ <h3 id="devH">What do you wear?</h3>
+ <p class="muted" style="margin-top:4px">The steps below change to match.</p>
+ <div id="devs" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button type="button" data-d="z">Helio Strap</button><button type="button" data-d="w">WHOOP</button></div>
+ <p class="o-w" style="margin-top:12px">You need a WHOOP 4.0, 5.0 or MG. It often adds steps to your iPhone late in the day, so your number on the board can lag behind.</p>
+</section>
+
 <section aria-labelledby="need">
  <h2 id="need">What you need</h2>
  <div class="kit">
-  <div><b>Your Helio Strap</b><span>Paired with the Zepp app on your iPhone, and worn.</span></div>
+  <div><b>Your <span class="dn">Helio Strap</span></b><span>Paired with the <span class="an">Zepp</span> app on your iPhone, and worn.</span></div>
   <div><b>Your iPhone</b><span>The free Shortcuts app is built in. Nothing to buy or install.</span></div>
   <div><b>Your personal code</b><span>It appears below once you tap your name. It tells the board which steps are yours.</span></div>
   <div><b>A quiet moment</b><span>You do this once, before January 1. Your iPhone needs iOS 17 or later.</span></div>
@@ -145,8 +153,8 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  <p>Your phone does the sending. Every time you open one of your everyday apps, it quietly sends your totals for the last few days. Nobody logs into anything, and nothing reads your phone from outside.</p>
 
  <div class="flow donly" aria-hidden="true">
-  <div class="node"><b>Helio Strap</b><span>counts steps on your wrist</span></div>
-  <div class="node"><b>Zepp app</b><span>syncs the strap</span></div>
+  <div class="node"><b><span class="dn">Helio Strap</span></b><span>counts steps on your wrist</span></div>
+  <div class="node"><b><span class="an">Zepp</span> app</b><span>syncs the strap</span></div>
   <div class="node"><b>Apple Health</b><span>stores the strap's steps</span></div>
   <div class="node you"><b>Send steps</b><span>the Shortcut you build</span></div>
   <div class="node"><b>Group sheet</b><span>one row per person per day</span></div>
@@ -160,9 +168,9 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   <div class="hop"><b>Every 2 min</b>the page refreshes</div>
  </div>
  <ol class="vonly" style="list-style:none;padding:0;margin:18px 0 0">
-  <li class="node">Helio Strap<span>counts steps on your wrist</span></li>
+  <li class="node"><b class="dn" style="font:inherit">Helio Strap</b><span>counts steps on your wrist</span></li>
   <li class="varrow"><b>Bluetooth</b>in the background</li>
-  <li class="node">Zepp app<span>syncs the strap</span></li>
+  <li class="node"><b class="an" style="font:inherit">Zepp</b> app<span>syncs the strap</span></li>
   <li class="varrow"><b>Automatic</b>after each sync</li>
   <li class="node">Apple Health<span>stores the strap's steps</span></li>
   <li class="varrow"><b>You open an app</b>Messages, Safari…</li>
@@ -175,27 +183,29 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 
  <div class="sent">
   <div class="panel"><h3>What gets sent</h3><ul><li>Your code</li><li>Your strap's step totals for the last few days</li><li>The time, and your phone's time zone</li></ul></div>
-  <div class="panel"><h3>What never leaves your phone</h3><ul><li>Heart rate, sleep and every other health reading</li><li>Your exact location (only your time zone is sent, so the board can show your local time)</li><li>Your Zepp or Apple login</li></ul></div>
+  <div class="panel"><h3>What never leaves your phone</h3><ul><li>Heart rate, sleep and every other health reading</li><li>Your exact location (only your time zone is sent, so the board can show your local time)</li><li>Your <span class="an">Zepp</span> or Apple login</li></ul></div>
  </div>
  <p class="muted" style="font-size:15px">The group sheet lives in Chad's Google account. It holds each person's daily steps, send time and time zone.</p>
 </section>
 
 <section aria-labelledby="s1">
- <h2 id="s1"><span class="stepno">1</span>Let Zepp share steps with Apple Health</h2>
+ <h2 id="s1"><span class="stepno">1</span>Let <span class="an">Zepp</span> share steps with Apple Health</h2>
  <div class="step">
   <div>
    <ol class="do">
-    <li>Open the <span class="ui">Zepp</span> app, then go to <span class="ui">Profile</span> → <span class="ui">Add accounts</span> → <span class="ui">Apple Health</span>. Turn it on.</li>
+    <li class="o-z">Open the <span class="ui">Zepp</span> app, then go to <span class="ui">Profile</span> → <span class="ui">Add accounts</span> → <span class="ui">Apple Health</span>. Turn it on.</li>
+    <li class="o-w">Open the <span class="ui">WHOOP</span> app, then go to <span class="ui">More</span> → <span class="ui">App Settings</span> → <span class="ui">Integrations</span> → <span class="ui">Apple Health</span> → <span class="ui">Connect</span>. If your menu looks different, search the app's settings for Apple Health.</li>
     <li>When iPhone shows the Health permissions sheet, tap <span class="ui">Turn On All</span>, or make sure <span class="ui">Steps</span> is on. Then tap <span class="ui">Allow</span>.</li>
-    <li>To check, open the <span class="ui">Health</span> app and tap your photo → <span class="ui">Apps</span> → <span class="ui">Zepp</span>. <span class="ui">Steps</span> should be switched on.</li>
-    <li>Open Zepp, pull down to sync, and wait for it to finish. Then open <span class="ui">Health</span> → <span class="ui">Steps</span> → <span class="ui">Data Sources &amp; Access</span>. <b>Zepp</b> should be listed. Don't start step 2 until it is.</li>
+    <li>To check, open the <span class="ui">Health</span> app and tap your photo → <span class="ui">Apps</span> → <span class="ui an">Zepp</span>. <span class="ui">Steps</span> should be switched on.</li>
+    <li class="o-z">Open Zepp, pull down to sync, and wait for it to finish. Then open <span class="ui">Health</span> → <span class="ui">Steps</span> → <span class="ui">Data Sources &amp; Access</span>. <b>Zepp</b> should be listed. Don't start step 2 until it is.</li>
+    <li class="o-w">Open WHOOP and let it sync. Then open <span class="ui">Health</span> → <span class="ui">Steps</span> → <span class="ui">Data Sources &amp; Access</span>. Look for <b>WHOOP</b>, and note exactly how the name is written: you pick it in step 2. If it isn't there yet, check again tomorrow. Don't start step 2 until it is.</li>
    </ol>
-   <div class="tip">Only strap steps count, so the five of us are measured by the same device. Wear the strap on your <b>wrist</b> all day: on the upper arm it misses steps. Steps your iPhone counts on its own are left out on purpose.</div>
+   <div class="tip">Only steps from your <span class="dn">Helio Strap</span> count. Wear it on your <b>wrist</b> all day: on the upper arm it can miss steps. Steps your iPhone counts on its own are left out on purpose.</div>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen">
-   <div class="scr-title">Zepp</div>
+   <div class="scr-title an">Zepp</div>
    <div class="list"><div>Turn On All <span class="chk">✓</span></div></div>
-   <div class="scr-sub">ALLOW "ZEPP" TO WRITE DATA</div>
+   <div class="scr-sub">ALLOW "<span class="an up">ZEPP</span>" TO WRITE DATA</div>
    <div class="list"><div>Active Energy <span class="sw"></span></div><div class="hl">Steps <span class="sw"></span></div><div>Heart Rate <span class="sw"></span></div><div>Sleep <span class="sw"></span></div><div>Workouts <span class="sw"></span></div></div>
    <div class="scr-sub">The one that matters here is Steps.</div>
   </div></div>
@@ -217,7 +227,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   <div>
    <p>Open <span class="ui">Shortcuts</span>, tap <span class="ui">+</span>, and name it <b>Send steps</b>. Add these actions in order. Use the search bar at the bottom to find each one by name. It sends the last few days each time, so steps you take after your last send of the evening still count.</p>
    <ol class="do">
-    <li><span class="ui">Find Health Samples</span>. Set Type to <b>Steps</b>. Change the <b>Start Date</b> row to <b>is in the last 3 days</b>. Tap <span class="ui">Add Filter</span>, choose <b>Source</b>, and pick <b>Zepp</b> from the list. Then tap <span class="ui">Show More</span> and set <b>Group By</b> to <b>Day</b>. If there is a <b>Fill Missing</b> switch, turn it off. Don't skip Group By: it turns thousands of readings into one total per day. The Source filter keeps your iPhone's own steps out.</li>
+    <li><span class="ui">Find Health Samples</span>. Set Type to <b>Steps</b>. Change the <b>Start Date</b> row to <b>is in the last 3 days</b>. Tap <span class="ui">Add Filter</span>, choose <b>Source</b>, and pick <b class="an">Zepp</b> from the list. Then tap <span class="ui">Show More</span> and set <b>Group By</b> to <b>Day</b>. If there is a <b>Fill Missing</b> switch, turn it off. Don't skip Group By: it turns thousands of readings into one total per day. The Source filter keeps your iPhone's own steps out.</li>
     <li><span class="ui">Format Date</span>. Date: <b>Current Date</b>. Format: <b>ISO 8601</b>, and turn on <b>Include ISO 8601 Time</b>. Tap its result, choose <b>Rename</b>, and call it <b>Time now</b>.</li>
     <li><span class="ui">Format Date</span> (a second one). Date: <b>Current Date</b>. Format: <b>Custom</b>. Type <code>VV</code> (two capital Vs). Rename this result <b>Time zone</b>. It should look like America/Chicago. If you see something like GMT-5 instead of a city, check that Settings → General → Date &amp; Time → <b>Set Automatically</b> is on.</li>
     <li><span class="ui">Repeat with Each</span>. It should pick up <span class="vr">Health Samples</span> on its own. The next four actions go <b>inside</b> the repeat: drag each one between "Repeat with Each" and "End Repeat". All four should be indented.</li>
@@ -238,7 +248,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   </div>
   <div class="phone" aria-hidden="true"><div class="screen">
    <div class="scr-title">Send steps</div>
-   <div class="act"><span class="ic" style="background:#ff2d55">♥</span>Find <span class="tk">Steps</span> in the <span class="tk">last 3 days</span> from <span class="tk">Zepp</span>, grouped by <span class="tk">Day</span></div>
+   <div class="act"><span class="ic" style="background:#ff2d55">♥</span>Find <span class="tk">Steps</span> in the <span class="tk">last 3 days</span> from <span class="tk an">Zepp</span>, grouped by <span class="tk">Day</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">⏱</span>Format <span class="tk">Current Date</span> as <span class="tk">ISO 8601</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">⏱</span>Format <span class="tk">Current Date</span> as <span class="tk">VV</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">↻</span>Repeat with each item in <span class="vr">Health Samples</span></div>
@@ -254,7 +264,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 
 <section aria-labelledby="s3">
  <h2 id="s3"><span class="stepno">3</span>Make it run by itself</h2>
- <p>Find your iPhone's version in Settings → General → About, then follow the matching steps. Pick 5 or 6 apps you open all day, such as Messages, Safari, Mail and Instagram, and include <b>Zepp</b>.</p>
+ <p>Find your iPhone's version in Settings → General → About, then follow the matching steps. Pick 5 or 6 apps you open all day, such as Messages, Safari, Mail and Instagram, and include <b class="an">Zepp</b>.</p>
  <div class="step">
   <div>
    <h3>iOS 27</h3>
@@ -270,11 +280,11 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
     <li>Tick both <span class="ui">Is Opened</span> and <span class="ui">Is Closed</span>. Select <span class="ui">Run Immediately</span> and turn <span class="ui">Notify When Run</span> off.</li>
     <li>Tap <span class="ui">Next</span>, choose <span class="ui">Send steps</span>, then tap <span class="ui">Done</span>.</li>
    </ol>
-   <div class="tip">Now open one of those apps. If iPhone asks anything, tap <b>Allow</b> or <b>Always Allow</b>. From then on it runs by itself. <b>Open Zepp once a day</b> so your strap's steps reach your phone.</div>
+   <div class="tip">Now open one of those apps. If iPhone asks anything, tap <b>Allow</b> or <b>Always Allow</b>. From then on it runs by itself. <b>Open <span class="an">Zepp</span> once a day</b> so your steps reach your phone.</div>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen">
    <div class="scr-title">When</div><div class="scr-sub">iOS 17 TO 26</div>
-   <div class="list"><div>App <span class="muted">Messages, Safari, Mail, Zepp +2</span></div></div>
+   <div class="list"><div>App <span class="muted">Messages, Safari, Mail, <span class="an">Zepp</span> +2</span></div></div>
    <div class="list" style="margin-top:10px"><div>Is Opened <span class="chk">✓</span></div><div>Is Closed <span class="chk">✓</span></div></div>
    <div class="list" style="margin-top:10px"><div>Run After Confirmation <span></span></div><div class="hl">Run Immediately <span class="chk">✓</span></div></div>
    <div class="list" style="margin-top:10px"><div>Notify When Run <span class="sw off"></span></div></div>
@@ -300,7 +310,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   <tr><td>Who pays for dinner</td><td>Whoever has the fewest total steps since the last SLD trip when the next trip starts pays for the first group dinner. Then the count resets to zero.</td></tr>
   <tr><td>Day and week wins</td><td>Most steps in a day wins the day. Most steps from Monday to Sunday wins the week. The board also keeps all-time totals.</td></tr>
   <tr><td>Time zones and travel</td><td>Your day always runs midnight to midnight wherever your phone is. Your phone sends its time zone, so the board follows you when you fly. A day only counts as final once it's past midnight for all five of us, so London can't win a day that LA is still walking. Each phone tops up yesterday with its first send of the morning, so a close day can still flip until everyone has checked in.</td></tr>
-  <tr><td>Fair counting</td><td>Only steps from the Helio Strap count, worn on the wrist. Phone-only steps don't count, so wear the strap all day.</td></tr>
+  <tr><td>Fair counting</td><td>Only steps from your Helio Strap or WHOOP count, worn on the wrist. Phone-only steps don't count, so wear it all day. The two brands count a little differently, so keep the same one for the whole race.</td></tr>
   <tr><td>How fresh the numbers are</td><td>Usually within 15 to 60 minutes of your last app open. Your number updates each time you open one of your trigger apps. When your phone is locked, iPhone won't let anything read Health, so nothing sends overnight.</td></tr>
  </table>
 </section>
@@ -310,13 +320,14 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  <table class="faq">
   <tr><td>Show Result says "bad token"</td><td>The code is mistyped, or has a space at the end. Copy it again from this page.</td></tr>
   <tr><td>I tapped the wrong name</td><td>Tap yours, put the new code in the Shortcut, and text Chad so the wrong entry can be removed.</td></tr>
-  <tr><td>Nothing happens, or steps show as 0</td><td>Zepp isn't writing steps to Health (step 1), the Source filter names a different app, or the strap hasn't synced yet. Open Zepp, wait for the sync, then run the Shortcut again. </td></tr>
+  <tr><td>Nothing happens, or steps show as 0</td><td><span class="an">Zepp</span> isn't writing steps to Health (step 1), the Source filter names a different app, or your steps haven't synced yet. Open <span class="an">Zepp</span>, wait for the sync, then run the Shortcut again. </td></tr>
   <tr><td>My name isn't on the board</td><td>Run the Shortcut by hand with Show Result added. If that says ok but you're still missing, text Chad, who can see the sheet.</td></tr>
   <tr><td>My number is lower than the Health app's</td><td>Today's number on the board is as of your last send. It catches up the next time a trigger app opens, and yesterday is topped up the next day. The Health app's own Steps total also includes steps your iPhone counted, so it is usually higher than the board's.</td></tr>
   <tr><td>I flew east and my day looks high</td><td>Your day follows your phone's time zone, so a day you fly can be a little high or low.</td></tr>
   <tr><td>Time zone shows as blank or odd</td><td>Check action 3 is set to Custom with exactly <code>VV</code>. If it still looks wrong, text Chad. Your steps still count; the board just can't follow you across time zones until it's fixed.</td></tr>
   <tr><td>I got a new phone</td><td>Rebuild the Shortcut and the automation. Your code stays the same.</td></tr>
-  <tr><td>Zepp isn't in the Source list</td><td>Open Health → Steps → Data Sources &amp; Access and use the name shown there for the strap's app.</td></tr>
+  <tr><td><span class="an">Zepp</span> isn't in the Source list</td><td>Open Health → Steps → Data Sources &amp; Access and use the name shown there.</td></tr>
+  <tr class="o-w"><td>The board is lower than my WHOOP app</td><td>WHOOP may not have sent all its steps to Health yet. Open WHOOP, wait for the sync, then open another of your chosen apps. If yesterday is still well below what WHOOP shows, text Chad.</td></tr>
  </table>
 </section>
 
@@ -333,12 +344,20 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  const SHORTCUT_LINK="";
  if(SHORTCUT_LINK){$("easy").hidden=false;$("manual").hidden=true;$("addr").hidden=true;$("getSc").href=SHORTCUT_LINK;$("mins").textContent="about 10 minutes"}
  use(q.get("n"),q.get("c"));
+ const btn=(b,on)=>{b.setAttribute("aria-pressed",on);b.style.cssText=`font-family:inherit;font-weight:600;font-size:18px;min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer;border:1.5px solid currentColor;${on?"background:#1f6f5c;color:#fff":"background:transparent;color:inherit"}`};
+ const dev=d=>{const w=d==="w";document.body.classList.toggle("whoop",w);
+  document.querySelectorAll(".an").forEach(e=>e.textContent=w?"WHOOP":e.classList.contains("up")?"ZEPP":"Zepp");
+  document.querySelectorAll(".dn").forEach(e=>e.textContent=w?"WHOOP":"Helio Strap");
+  $("devs").querySelectorAll("button").forEach(b=>btn(b,b.dataset.d===d));
+  try{localStorage.setItem("joinDev",d)}catch(e){}};
+ $("devs").onclick=e=>{const b=e.target.closest("button");if(b)dev(b.dataset.d)};
+ {let d="z";try{d=localStorage.getItem("joinDev")||"z"}catch(e){}dev(d==="w"?"w":"z")}
  /* group link: #g=Name~code,Name~code,ok */
  const g=(q.get("g")||"").split(",").map(x=>x.split("~")).filter(x=>x.length===2&&x[0]&&x[1]);
  if(g.length){
   $("pick").hidden=false;
   let me=null;try{me=localStorage.getItem("joinName")}catch(e){}
-  const draw=()=>{$("names").querySelectorAll("button").forEach(b=>{const on=b.textContent===me;b.setAttribute("aria-pressed",on);b.style.cssText=`font:600 18px inherit;font-size:18px;min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer;border:1.5px solid currentColor;${on?"background:#1f6f5c;color:#fff":"background:transparent;color:inherit"}`});
+  const draw=()=>{$("names").querySelectorAll("button").forEach(b=>{const on=b.textContent===me;btn(b,on)});
    $("pickH").textContent=me?`Set up for ${me}`:"Tap your name first"};
   g.forEach(([n,c])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{me=n;try{localStorage.setItem("joinName",n)}catch(e){}use(n,c);draw()};$("names").append(b);if(n===me)use(n,c)});
   if(!g.some(x=>x[0]===me))me=null;
