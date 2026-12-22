@@ -115,13 +115,18 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  <h1 id="hello">Join the SLD step race</h1>
  <p class="lede">Your Helio Strap already counts your steps. This one-time setup takes about 20 minutes and sends your daily total to the group board, so everyone can see who's buying the first dinner on the next trip.</p>
 </header>
+<section class="panel" id="pick" hidden aria-labelledby="pickH" style="margin-top:22px">
+ <h3 id="pickH">Tap your name first</h3>
+ <p class="muted" style="margin-top:4px">It fills in your own code below, so your steps count for you.</p>
+ <div id="names" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+</section>
 
 <section aria-labelledby="need">
  <h2 id="need">What you need</h2>
  <div class="kit">
   <div><b>Your Helio Strap</b><span>Paired with the Zepp app on your iPhone, and worn.</span></div>
   <div><b>Your iPhone</b><span>The free Shortcuts app is built in. Nothing to buy or install.</span></div>
-  <div><b>Your personal code</b><span>Chad texts it to you. It tells the board which steps are yours.</span></div>
+  <div><b>Your personal code</b><span>It appears below once you tap your name. It tells the board which steps are yours.</span></div>
   <div><b>About 20 minutes</b><span>You do this once. After that it runs by itself.</span></div>
  </div>
  <div class="panel" style="margin-top:14px">
@@ -129,8 +134,8 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   <p class="muted" style="margin-top:4px">The board's address:</p>
   <div class="copy"><code id="url">https://script.google.com/macros/s/AKfycbwQ9NguANkpDpZVzTasy1BF7xVRQ3-rWKZm9_SPdLYOFVUyVv3eTBOoGgs_XMMxy9sKug/exec</code><button type="button" data-copy="url">Copy</button></div>
   <p class="muted" style="margin-top:12px">Your personal code:</p>
-  <div class="copy"><code id="code">Chad will text you this</code><button type="button" data-copy="code" id="codeBtn" hidden>Copy</button></div>
-  <p class="muted" style="font-size:14px">Keep your code to yourself. Anyone who has it could post steps under your name.</p>
+  <div class="copy"><code id="code">Tap your name at the top of the page</code><button type="button" data-copy="code" id="codeBtn" hidden>Copy</button></div>
+  <p class="muted" style="font-size:14px">Check that this is your code and not someone else's, or your steps will count for them.</p>
  </div>
 </section>
 
@@ -283,7 +288,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 <section aria-labelledby="fix">
  <h2 id="fix">If something's off</h2>
  <table class="faq">
-  <tr><td>Show Result says "bad token"</td><td>The code is mistyped, or has a space at the end. Copy it again from Chad's text.</td></tr>
+  <tr><td>Show Result says "bad token"</td><td>The code is mistyped, or has a space at the end. Copy it again from this page.</td></tr>
   <tr><td>Steps show as 0</td><td>Zepp isn't writing steps to Health (step 1), the Source filter names a different app, or the strap hasn't synced yet. Open Zepp, wait for the sync, then run the Shortcut again. </td></tr>
   <tr><td>My name isn't on the board</td><td>Run the Shortcut by hand with Show Result added. If that says ok but you're still missing, text Chad, who can see the sheet.</td></tr>
   <tr><td>My number is lower than the Health app's</td><td>Today's number on the board is as of your last send. It catches up the next time a trigger app opens, and yesterday is topped up the next day. The Health app's own Steps total also includes steps your iPhone counted, so it is usually higher than the board's.</td></tr>
@@ -299,9 +304,22 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 <script>
 {
  const q=new URLSearchParams(location.hash.slice(1));
- const n=q.get("n"),c=q.get("c");
- if(n){document.getElementById("hello").textContent=`${n}, join the SLD step race`;document.getElementById("meName").textContent=n;document.title=`${n}: join the SLD step race`}
- if(c){const el=document.getElementById("code");el.textContent=c;document.getElementById("codeBtn").hidden=false}
+ const $=id=>document.getElementById(id);
+ const use=(n,c)=>{
+  if(n){$("hello").textContent=`${n}, join the SLD step race`;$("meName").textContent=n;document.title=`${n}: join the SLD step race`}
+  if(c){$("code").textContent=c;$("codeBtn").hidden=false}};
+ use(q.get("n"),q.get("c"));
+ /* group link: #g=Name.code_Name.code */
+ const g=(q.get("g")||"").split("_").map(x=>x.split(".")).filter(x=>x.length===2&&x[0]&&x[1]);
+ if(g.length){
+  $("pick").hidden=false;
+  let me=null;try{me=localStorage.getItem("joinName")}catch(e){}
+  const draw=()=>{$("names").querySelectorAll("button").forEach(b=>{const on=b.textContent===me;b.setAttribute("aria-pressed",on);b.style.cssText=`font:600 18px inherit;font-size:18px;min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer;border:1.5px solid currentColor;${on?"background:#1f6f5c;color:#fff":"background:transparent;color:inherit"}`});
+   $("pickH").textContent=me?`Set up for ${me}`:"Tap your name first"};
+  g.forEach(([n,c])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{me=n;try{localStorage.setItem("joinName",n)}catch(e){}use(n,c);draw()};$("names").append(b);if(n===me)use(n,c)});
+  if(!g.some(x=>x[0]===me))me=null;
+  draw();
+ }
  document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=document.getElementById(b.dataset.copy).textContent.trim();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)})});
 }
