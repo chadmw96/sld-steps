@@ -1926,8 +1926,8 @@ if (typeof module !== "undefined" && module.exports) module.exports = api; else 
     <div><b>Dinner</b><p>Each SLD trip resets the count. Whoever has the fewest total steps when the next trip starts pays for the first group dinner.</p></div>
     <div><b>Win the week</b><p>Most total steps Monday through Sunday, each on your own clock. Ties share the win.</p></div>
     <div><b>Travel</b><p>Your day follows your phone's clock, so it moves with you. A flight east makes that day a few hours shorter, west a few longer, and a round trip evens out.</p></div>
-    <div><b>Where steps come from</b><p>Your strap syncs to Apple Health through the Zepp app. A Shortcut on your iPhone sends today's total to one shared sheet.</p></div>
-    <div><b>Send before midnight</b><p>Your total updates when you open your phone. Steps after your last update of the day don't count.</p></div>
+    <div><b>Where steps come from</b><p>Your strap syncs to Apple Health through the Zepp app. A Shortcut on your iPhone sends it to one shared sheet.</p></div>
+    <div><b>Late steps count</b><p>Your total updates when you open one of your chosen apps. Your next send also tops up the last few days.</p></div>
    </div>
   </section>
  </section>
@@ -2666,8 +2666,11 @@ if(live){
   getBoard:()=>{call({api:"board"}).then(ok,bad)},
   markTrip:(pin,date,name)=>{call({api:"trip",pin,date,name}).then(ok,bad)}});
  const start=()=>{const s=document.createElement("script");s.textContent=document.getElementById("app").textContent;document.body.append(s)};
- const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- if(today<START&&new URLSearchParams(location.search).get("live")!=="1"){start();return}
+ const day=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const today=day();
+ if(today<START&&new URLSearchParams(location.search).get("live")!=="1"){start();
+  /* left open over the starting line: load the real board */
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&day()>=START)location.reload()});return}
  window.google={script:{run:runner(()=>{},()=>{})}};
  let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(old&&old.rows){window.LIVE=old;window.PULL_NOW=true;start();return}

@@ -106,6 +106,7 @@ table.faq{width:100%;border-collapse:collapse;margin-top:14px}
 .lane i{position:absolute;left:0;top:0;bottom:0;width:58%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--sage))}
 .lane b{position:absolute;left:58%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 25%,transparent)}
 footer{margin-top:60px;font-size:14px;color:var(--mute)}
+.act .row span .vr,.act .row .vr{color:#fff!important}
 </style>
 </head>
 <body>
@@ -113,7 +114,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 
 <header>
  <h1 id="hello">Join the SLD step race</h1>
- <p class="lede">Your Helio Strap already counts your steps. This one-time setup takes about 20 minutes and sends your daily total to the group board, so everyone can see who's buying the first dinner on the next trip.</p>
+ <p class="lede">Your Helio Strap already counts your steps. This one-time setup takes <span id="mins">about 45 minutes</span> and sends your daily total to the group board, so everyone can see who's buying the first dinner on the next trip.</p>
 </header>
 <section class="panel" id="pick" hidden aria-labelledby="pickH" style="margin-top:22px">
  <h3 id="pickH">Tap your name first</h3>
@@ -127,21 +128,21 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
   <div><b>Your Helio Strap</b><span>Paired with the Zepp app on your iPhone, and worn.</span></div>
   <div><b>Your iPhone</b><span>The free Shortcuts app is built in. Nothing to buy or install.</span></div>
   <div><b>Your personal code</b><span>It appears below once you tap your name. It tells the board which steps are yours.</span></div>
-  <div><b>About 20 minutes</b><span>You do this once. After that it runs by itself.</span></div>
+  <div><b>A quiet moment</b><span>You do this once, before January 1. Your iPhone needs iOS 17 or later.</span></div>
  </div>
  <div class="panel" style="margin-top:14px">
-  <h3>Copy these into the Shortcut in step 2</h3>
-  <p class="muted" style="margin-top:4px">The board's address:</p>
-  <div class="copy"><code id="url">https://script.google.com/macros/s/AKfycbwQ9NguANkpDpZVzTasy1BF7xVRQ3-rWKZm9_SPdLYOFVUyVv3eTBOoGgs_XMMxy9sKug/exec</code><button type="button" data-copy="url">Copy</button></div>
-  <p class="muted" style="margin-top:12px">Your personal code:</p>
-  <div class="copy"><code id="code">Tap your name at the top of the page</code><button type="button" data-copy="code" id="codeBtn" hidden>Copy</button></div>
-  <p class="muted" style="font-size:14px">Check that this is your code and not someone else's, or your steps will count for them.</p>
+  <h3>You need these in step 2</h3>
+  <div id="addr"><p class="muted" style="margin-top:4px">The board's address:</p>
+  <div class="copy"><code id="url">https://script.google.com/macros/s/AKfycbwQ9NguANkpDpZVzTasy1BF7xVRQ3-rWKZm9_SPdLYOFVUyVv3eTBOoGgs_XMMxy9sKug/exec</code><button type="button" data-copy="url">Copy</button></div></div>
+  <p class="muted" style="margin-top:12px" id="codeFor">Your personal code:</p>
+  <div class="copy"><code id="code">No code yet. Open the full link from the group chat and tap your name.</code><button type="button" data-copy="code" id="codeBtn" hidden>Copy</button></div>
+  <p class="muted" style="font-size:14px">Your steps count for whoever's code you use, so check the name above it is yours.</p>
  </div>
 </section>
 
 <section aria-labelledby="how">
  <h2 id="how">How your steps reach the board</h2>
- <p>Your phone does the sending. Every time you open one of your everyday apps, it quietly sends your total for today and yesterday. Nobody logs into anything, and nothing reads your phone from outside.</p>
+ <p>Your phone does the sending. Every time you open one of your everyday apps, it quietly sends your totals for the last few days. Nobody logs into anything, and nothing reads your phone from outside.</p>
 
  <div class="flow donly" aria-hidden="true">
   <div class="node"><b>Helio Strap</b><span>counts steps on your wrist</span></div>
@@ -173,10 +174,10 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  </ol>
 
  <div class="sent">
-  <div class="panel"><h3>What gets sent</h3><ul><li>Your code</li><li>Today's and yesterday's dates</li><li>Your strap's step total for each of those two days</li><li>The time, and your phone's time zone</li></ul></div>
-  <div class="panel"><h3>What never leaves your phone</h3><ul><li>Heart rate, sleep and every other health reading</li><li>Your exact location (only your time zone is sent, so the board can show your local time)</li><li>Your Zepp or Apple login</li><li>Anything from before yesterday</li></ul></div>
+  <div class="panel"><h3>What gets sent</h3><ul><li>Your code</li><li>Your strap's step totals for the last few days</li><li>The time, and your phone's time zone</li></ul></div>
+  <div class="panel"><h3>What never leaves your phone</h3><ul><li>Heart rate, sleep and every other health reading</li><li>Your exact location (only your time zone is sent, so the board can show your local time)</li><li>Your Zepp or Apple login</li></ul></div>
  </div>
- <p class="muted" style="font-size:15px">The group sheet lives in Chad's Google account. Only the five step totals are in it.</p>
+ <p class="muted" style="font-size:15px">The group sheet lives in Chad's Google account. It holds each person's daily steps, send time and time zone.</p>
 </section>
 
 <section aria-labelledby="s1">
@@ -187,6 +188,7 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
     <li>Open the <span class="ui">Zepp</span> app, then go to <span class="ui">Profile</span> → <span class="ui">Add accounts</span> → <span class="ui">Apple Health</span>. Turn it on.</li>
     <li>When iPhone shows the Health permissions sheet, tap <span class="ui">Turn On All</span>, or make sure <span class="ui">Steps</span> is on. Then tap <span class="ui">Allow</span>.</li>
     <li>To check, open the <span class="ui">Health</span> app and tap your photo → <span class="ui">Apps</span> → <span class="ui">Zepp</span>. <span class="ui">Steps</span> should be switched on.</li>
+    <li>Open Zepp, pull down to sync, and wait for it to finish. Then open <span class="ui">Health</span> → <span class="ui">Steps</span> → <span class="ui">Data Sources &amp; Access</span>. <b>Zepp</b> should be listed. Don't start step 2 until it is.</li>
    </ol>
    <div class="tip">Only strap steps count, so the five of us are measured by the same device. Wear the strap on your <b>wrist</b> all day: on the upper arm it misses steps. Steps your iPhone counts on its own are left out on purpose.</div>
   </div>
@@ -201,33 +203,42 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
 </section>
 
 <section aria-labelledby="s2">
- <h2 id="s2"><span class="stepno">2</span>Build the "Send steps" Shortcut</h2>
+ <h2 id="s2"><span class="stepno">2</span>Get the "Send steps" Shortcut</h2>
+ <div id="easy" hidden>
+  <ol class="do">
+   <li>Copy your personal code from the top of this page.</li>
+   <li>Tap <a id="getSc" href="#">Get the Send steps Shortcut</a>, then <span class="ui">Get Shortcut</span> or <span class="ui">Add Shortcut</span>.</li>
+   <li>When it asks for your code, paste it and finish adding the Shortcut.</li>
+   <li>Open <b>Send steps</b> and tap ▶ once. iPhone asks to read Health: tap <b>Turn On All</b>, then <b>Allow</b>. If it asks to connect to a website, tap <b>Always Allow</b>.</li>
+  </ol>
+ </div>
+ <div id="manual">
  <div class="step">
   <div>
-   <p>Open <span class="ui">Shortcuts</span>, tap <span class="ui">+</span>, and name it <b>Send steps</b>. Add these actions in order. Use the search bar at the bottom to find each one by name. It sends today's total and yesterday's final total, so steps you take after your last send of the evening still count.</p>
+   <p>Open <span class="ui">Shortcuts</span>, tap <span class="ui">+</span>, and name it <b>Send steps</b>. Add these actions in order. Use the search bar at the bottom to find each one by name. It sends the last few days each time, so steps you take after your last send of the evening still count.</p>
    <ol class="do">
-    <li><span class="ui">Find Health Samples</span>. Set Type to <b>Steps</b>. Change the <b>Start Date</b> row to <b>is in the last 2 days</b>. Tap <span class="ui">Add Filter</span>, choose <b>Source</b>, and pick <b>Zepp</b> from the list. Then tap <span class="ui">Show More</span> and set <b>Group By</b> to <b>Day</b>. Don't skip Group By: it turns thousands of readings into one total per day. The Source filter keeps your iPhone's own steps out.</li>
-    <li><span class="ui">Format Date</span>. Date: <b>Current Date</b>. Format: <b>ISO 8601</b>, and turn on <b>Include ISO 8601 Time</b>.</li>
-    <li><span class="ui">Format Date</span> (a second one). Date: <b>Current Date</b>. Format: <b>Custom</b>. Type <code>VV</code> (two capital Vs). That gives your time zone, such as America/Chicago. If you see something like GMT-5 instead of a city, check that Settings → General → Date &amp; Time → <b>Set Automatically</b> is on.</li>
-    <li><span class="ui">Repeat with Each</span>. It should pick up <span class="vr">Health Samples</span> on its own. The next four actions go <b>inside</b> the repeat: drag each one between "Repeat with Each" and "End Repeat".</li>
+    <li><span class="ui">Find Health Samples</span>. Set Type to <b>Steps</b>. Change the <b>Start Date</b> row to <b>is in the last 3 days</b>. Tap <span class="ui">Add Filter</span>, choose <b>Source</b>, and pick <b>Zepp</b> from the list. Then tap <span class="ui">Show More</span> and set <b>Group By</b> to <b>Day</b>. If there is a <b>Fill Missing</b> switch, turn it off. Don't skip Group By: it turns thousands of readings into one total per day. The Source filter keeps your iPhone's own steps out.</li>
+    <li><span class="ui">Format Date</span>. Date: <b>Current Date</b>. Format: <b>ISO 8601</b>, and turn on <b>Include ISO 8601 Time</b>. Tap its result, choose <b>Rename</b>, and call it <b>Time now</b>.</li>
+    <li><span class="ui">Format Date</span> (a second one). Date: <b>Current Date</b>. Format: <b>Custom</b>. Type <code>VV</code> (two capital Vs). Rename this result <b>Time zone</b>. It should look like America/Chicago. If you see something like GMT-5 instead of a city, check that Settings → General → Date &amp; Time → <b>Set Automatically</b> is on.</li>
+    <li><span class="ui">Repeat with Each</span>. It should pick up <span class="vr">Health Samples</span> on its own. The next four actions go <b>inside</b> the repeat: drag each one between "Repeat with Each" and "End Repeat". All four should be indented.</li>
     <li><span class="ui">Get Details of Health Samples</span>. Choose <b>Start Date</b>, and set the input to <span class="vr">Repeat Item</span>.</li>
-    <li><span class="ui">Format Date</span>. Date: the <span class="vr">Start Date</span> from the step above. Format: <b>Custom</b>. Type <code>yyyy-MM-dd</code></li>
+    <li><span class="ui">Format Date</span>. Date: the <span class="vr">Start Date</span> from the step above. Format: <b>Custom</b>. Type <code>yyyy-MM-dd</code>. Rename this result <b>Day</b>.</li>
     <li><span class="ui">Get Details of Health Samples</span> (a second one). Choose <b>Value</b>, and set the input to <span class="vr">Repeat Item</span>.</li>
     <li><span class="ui">Get Contents of URL</span>. Paste the board's address. Tap the arrow to expand it, set Method to <b>POST</b> and Request Body to <b>JSON</b>, then add five <b>Text</b> fields:
      <div class="act" style="margin-top:8px">
       <div class="row"><span>token</span><span>your personal code</span></div>
-      <div class="row"><span>date</span><span><span class="vr">Formatted Date</span> from action 6</span></div>
+      <div class="row"><span>date</span><span><span class="vr">Day</span> from action 6</span></div>
       <div class="row"><span>steps</span><span><span class="vr">Value</span> from action 7</span></div>
-      <div class="row"><span>ts</span><span><span class="vr">Formatted Date</span> from action 2</span></div>
-      <div class="row"><span>tz</span><span><span class="vr">Formatted Date</span> from action 3</span></div>
+      <div class="row"><span>ts</span><span><span class="vr">Time now</span> from action 2</span></div>
+      <div class="row"><span>tz</span><span><span class="vr">Time zone</span> from action 3</span></div>
      </div>
-     <span class="muted" style="font-size:15px">To pick a variable, tap the field and choose from the bar above the keyboard. There are three "Formatted Date" choices, so check each one: long-press a variable to see which action it comes from. The board keeps the higher number for each day, so sending a day twice never hurts.</span></li>
+     <span class="muted" style="font-size:15px">To pick a variable, tap the field and choose from the bar above the keyboard. The board keeps the higher number for each day, so sending a day twice never hurts.</span></li>
    </ol>
-   <div class="tip">Test it now: tap ▶ at the bottom. The first time, iPhone shows a Health sheet: tap <b>Turn On All</b> (or switch on Steps), then <b>Allow</b>. Then it asks to connect to script.google.com: tap <b>Always Allow</b>. While you test, add <span class="ui">Show Result</span> at the end. It should say <code>"ok":true</code> with your name and step count. Delete Show Result afterwards.</div>
+   <div class="tip">Test it now. After End Repeat, add <span class="ui">Show Result</span> and set it to <b>Repeat Results</b>. Then tap ▶ at the bottom. The first time, iPhone shows a Health sheet: tap <b>Turn On All</b> (or switch on Steps), then <b>Allow</b>. Then it asks to connect to script.google.com: tap <b>Always Allow</b>. You should see one line per day, each with <code>"ok":true</code> and <b>your own name</b>. If it shows someone else's name, stop and text Chad. Then delete Show Result.</div>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen">
    <div class="scr-title">Send steps</div>
-   <div class="act"><span class="ic" style="background:#ff2d55">♥</span>Find <span class="tk">Steps</span> in the <span class="tk">last 2 days</span> from <span class="tk">Zepp</span>, grouped by <span class="tk">Day</span></div>
+   <div class="act"><span class="ic" style="background:#ff2d55">♥</span>Find <span class="tk">Steps</span> in the <span class="tk">last 3 days</span> from <span class="tk">Zepp</span>, grouped by <span class="tk">Day</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">⏱</span>Format <span class="tk">Current Date</span> as <span class="tk">ISO 8601</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">⏱</span>Format <span class="tk">Current Date</span> as <span class="tk">VV</span></div>
    <div class="act"><span class="ic" style="background:#8e8e93">↻</span>Repeat with each item in <span class="vr">Health Samples</span></div>
@@ -238,22 +249,31 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
    <div class="act">End Repeat</div>
   </div></div>
  </div>
+ </div>
 </section>
 
 <section aria-labelledby="s3">
  <h2 id="s3"><span class="stepno">3</span>Make it run by itself</h2>
+ <p>Find your iPhone's version in Settings → General → About, then follow the matching steps. Pick 5 or 6 apps you open all day, such as Messages, Safari, Mail and Instagram, and include <b>Zepp</b>.</p>
  <div class="step">
   <div>
+   <h3>iOS 27</h3>
    <ol class="do">
-    <li>In Shortcuts, open the <span class="ui">Automation</span> tab, tap <span class="ui">+</span> (or <span class="ui">New Automation</span> if it's your first), then choose <span class="ui">App</span>.</li>
-    <li>Tap <span class="ui">Choose</span> and pick 5 or 6 apps you open all day: Messages, Safari, Mail, WhatsApp, Instagram, and <b>Zepp</b>.</li>
+    <li>In Shortcuts, open <b>Send steps</b>, tap <span class="ui">Edit</span>, then <span class="ui">Automation</span>.</li>
+    <li>Choose <span class="ui">App</span> and pick your apps. Turn on both opened and closed. If an App automation is already there, open that one instead.</li>
+    <li>Tap the arrow beside it and make sure <span class="ui">Automation</span> is on. If the top of the Shortcut says "Automation is turned off", it won't run. Turn off any option to confirm first or notify you.</li>
+   </ol>
+   <h3 style="margin-top:18px">iOS 17, 18 or 26</h3>
+   <ol class="do">
+    <li>In Shortcuts, open the <span class="ui">Automation</span> tab, tap <span class="ui">+</span> (or <span class="ui">New Automation</span>), then choose <span class="ui">App</span>.</li>
+    <li>Tap <span class="ui">Choose</span> and pick your apps.</li>
     <li>Tick both <span class="ui">Is Opened</span> and <span class="ui">Is Closed</span>. Select <span class="ui">Run Immediately</span> and turn <span class="ui">Notify When Run</span> off.</li>
     <li>Tap <span class="ui">Next</span>, choose <span class="ui">Send steps</span>, then tap <span class="ui">Done</span>.</li>
    </ol>
-   <div class="tip">Opening Zepp makes the strap sync. Wait until the sync finishes, then <b>swipe back to the Home Screen</b>. Just locking the phone doesn't count as closing. That sends the fresh number. Late steps still count: the next day's first send tops up yesterday.</div>
+   <div class="tip">Now open one of those apps. If iPhone asks anything, tap <b>Allow</b> or <b>Always Allow</b>. From then on it runs by itself. <b>Open Zepp once a day</b> so your strap's steps reach your phone.</div>
   </div>
   <div class="phone" aria-hidden="true"><div class="screen">
-   <div class="scr-title">When</div>
+   <div class="scr-title">When</div><div class="scr-sub">iOS 17 TO 26</div>
    <div class="list"><div>App <span class="muted">Messages, Safari, Mail, Zepp +2</span></div></div>
    <div class="list" style="margin-top:10px"><div>Is Opened <span class="chk">✓</span></div><div>Is Closed <span class="chk">✓</span></div></div>
    <div class="list" style="margin-top:10px"><div>Run After Confirmation <span></span></div><div class="hl">Run Immediately <span class="chk">✓</span></div></div>
@@ -289,10 +309,11 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  <h2 id="fix">If something's off</h2>
  <table class="faq">
   <tr><td>Show Result says "bad token"</td><td>The code is mistyped, or has a space at the end. Copy it again from this page.</td></tr>
-  <tr><td>Steps show as 0</td><td>Zepp isn't writing steps to Health (step 1), the Source filter names a different app, or the strap hasn't synced yet. Open Zepp, wait for the sync, then run the Shortcut again. </td></tr>
+  <tr><td>I tapped the wrong name</td><td>Tap yours, put the new code in the Shortcut, and text Chad so the wrong entry can be removed.</td></tr>
+  <tr><td>Nothing happens, or steps show as 0</td><td>Zepp isn't writing steps to Health (step 1), the Source filter names a different app, or the strap hasn't synced yet. Open Zepp, wait for the sync, then run the Shortcut again. </td></tr>
   <tr><td>My name isn't on the board</td><td>Run the Shortcut by hand with Show Result added. If that says ok but you're still missing, text Chad, who can see the sheet.</td></tr>
   <tr><td>My number is lower than the Health app's</td><td>Today's number on the board is as of your last send. It catches up the next time a trigger app opens, and yesterday is topped up the next day. The Health app's own Steps total also includes steps your iPhone counted, so it is usually higher than the board's.</td></tr>
-  <tr><td>I flew east and my day looks high</td><td>Your day restarts at midnight in the new time zone, so a few evening hours can count on both days. It evens out on the way home.</td></tr>
+  <tr><td>I flew east and my day looks high</td><td>Your day follows your phone's time zone, so a day you fly can be a little high or low.</td></tr>
   <tr><td>Time zone shows as blank or odd</td><td>Check action 3 is set to Custom with exactly <code>VV</code>. If it still looks wrong, text Chad. Your steps still count; the board just can't follow you across time zones until it's fixed.</td></tr>
   <tr><td>I got a new phone</td><td>Rebuild the Shortcut and the automation. Your code stays the same.</td></tr>
   <tr><td>Zepp isn't in the Source list</td><td>Open Health → Steps → Data Sources &amp; Access and use the name shown there for the strap's app.</td></tr>
@@ -307,7 +328,10 @@ footer{margin-top:60px;font-size:14px;color:var(--mute)}
  const $=id=>document.getElementById(id);
  const use=(n,c)=>{
   if(n){$("hello").textContent=`${n}, join the SLD step race`;$("meName").textContent=n;document.title=`${n}: join the SLD step race`}
-  if(c){$("code").textContent=c;$("codeBtn").hidden=false}};
+  if(c){$("code").textContent=c;if(n)$("codeFor").textContent=`${n}'s personal code:`;$("codeBtn").hidden=false}};
+ /* paste the shared Shortcut link here to switch step 2 to the quick version */
+ const SHORTCUT_LINK="";
+ if(SHORTCUT_LINK){$("easy").hidden=false;$("manual").hidden=true;$("addr").hidden=true;$("getSc").href=SHORTCUT_LINK;$("mins").textContent="about 10 minutes"}
  use(q.get("n"),q.get("c"));
  /* group link: #g=Name~code,Name~code,ok */
  const g=(q.get("g")||"").split(",").map(x=>x.split("~")).filter(x=>x.length===2&&x[0]&&x[1]);
